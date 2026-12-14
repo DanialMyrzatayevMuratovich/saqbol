@@ -24,6 +24,8 @@ Asylbek Abdibay: mobile app, web dashboard, user research, real messages, device
 
 ## 13.3 MVP
 
+The supervisor has seen the MVP and has no objections (December 2026).
+
 | In the MVP | After the MVP, if there is time | Out of scope |
 |---|---|---|
 | Manual SMS check (KZ, RU, mixed): verdict, category, marked words, advice | Automatic check of new SMS on a real phone | Blocking of calls and messages |
