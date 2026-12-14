@@ -6,6 +6,7 @@ AI tools used in the project, their purpose and the key prompts. The team is res
 |---|---|---|---|
 | July 2026 | Claude Code (Anthropic) | Parts of the prototype code | 7 commits with the author `Claude` in `main` |
 | October 2026 | Claude Code | Search for sources, drafts of the analysis and design documents | `docs/01`–`docs/11` |
+| October 2026 | Claude Code | Code, tests and fixes in pull requests | Parts of PR #14–#28 |
 | 13 December 2026 | Claude Code | Test cases and their run on a local copy of `main` | 49 test cases, 15 defects |
 | 14 December 2026 | Claude Code | PA1: check of requirements and links, text of the report, course charter, this log | PA1 report, `docs/13-course-charter.md` |
 
