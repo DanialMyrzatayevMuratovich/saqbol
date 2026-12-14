@@ -71,6 +71,8 @@ Use-case IDs (UC-n) refer to the [use case diagram](../diagrams/export/use-case.
 
 ## 6.3 Traceability
 
+Acceptance tests for every requirement and NFR-11 (added on 14 December 2026) are in [14-acceptance-and-backlog.md](14-acceptance-and-backlog.md).
+
 | Objective ([proposal](01-project-proposal.md)) | Requirements |
 |---|---|
 | O1 Corpus | NFR-2 (provenance-verified received-SMS test set) |

@@ -20,6 +20,12 @@ and client agreement are still pending.
 | 10 | [Project management and risks](10-project-management.md) | Roles, workflow, milestones, task plan, risks, dependencies |
 | 11 | [Supervisor feedback](11-supervisor-feedback.md) | Review log |
 | 13 | [Course charter](13-course-charter.md) | Prior-work snapshot, MVP, research questions, success criteria |
+| 14 | [Acceptance tests and backlog](14-acceptance-and-backlog.md) | Requirement → test → result, prioritised backlog |
+| 15 | [Standards check](15-standards-check.md) | ISO 29148, ISO 42010, national requirements |
+| 16 | [Project plan](16-project-plan.md) | Effort estimate, sprints |
+| 17 | [Risk register](17-risk-register.md) | Probability, impact, cost, owner, response |
+| 18 | [Proof of concept](18-proof-of-concept.md) | Disguised scam texts, tests and measurement |
+| | [Architecture decisions](adr/README.md) | Three ADRs |
 | | [AI log](ai-log.md) | AI tools, purposes and key prompts |
 
 Diagram sources: [`diagrams/src/`](../diagrams/src) · exports: [`diagrams/export/`](../diagrams/export)

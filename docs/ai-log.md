@@ -9,6 +9,7 @@ AI tools used in the project, their purpose and the key prompts. The team is res
 | October 2026 | Claude Code | Code, tests and fixes in pull requests | Parts of PR #14–#28 |
 | 13 December 2026 | Claude Code | Test cases and their run on a local copy of `main` | 49 test cases, 15 defects |
 | 14 December 2026 | Claude Code | PA1: check of requirements and links, text of the report, course charter, this log | PA1 report, `docs/13-course-charter.md` |
+| 14 December 2026 | Claude Code | PA2: code and tests of the proof of concept, ADRs, plan, risk register, standards check, report | `saqbol-ml/app/classifier/normalize.py`, `docs/14`–`docs/18`, `docs/adr` |
 
 The exact prompts of July and October 2026 were not saved, so they are not reconstructed here.
 
@@ -23,5 +24,7 @@ The prompts were written in Russian. The translation is shortened.
 3. *PA1, form of submission.* "Asylbek is in another group, so only my part."
 4. *PA1, user evidence.* Notes of the conversation with older women, written by Danial, with the request to add
    them. AI translated and shortened the notes (I3 in `docs/02`). AI did not invent any answers.
+5. *PA2.* "Do everything and divide the tasks between me and Asylbek." AI proposed the proof of concept, the estimates and the
+   probabilities of the risks; the team checks and corrects them.
 
 Asylbek Abdibay keeps the entries about his own use of AI.

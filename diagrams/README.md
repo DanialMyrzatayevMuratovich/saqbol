@@ -8,6 +8,7 @@
 | Sequence: SMS check | [src/04-sequence-sms-check.puml](src/04-sequence-sms-check.puml) | [SVG](export/sequence-sms-check.svg) · [PNG](export/sequence-sms-check.png) |
 | Sequence: live call analysis | [src/05-sequence-live-call.puml](src/05-sequence-live-call.puml) | [SVG](export/sequence-live-call.svg) · [PNG](export/sequence-live-call.png) |
 | Data model | [src/06-data-model.puml](src/06-data-model.puml) | [SVG](export/data-model.svg) · [PNG](export/data-model.png) |
+| Deployment | [src/07-deployment.puml](src/07-deployment.puml) | [SVG](export/deployment.svg) · [PNG](export/deployment.png) |
 
 The sources are plain-text [PlantUML](https://plantuml.com). They open in the PlantUML plugin for
 VS Code or IntelliJ, or at https://www.plantuml.com/plantuml.
