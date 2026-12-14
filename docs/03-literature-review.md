@@ -53,7 +53,7 @@ Type: J = journal, C = conference, A = extended / student abstract.
 | [21] | Li et al., 2024 | C | ASR, KZ | Whisper + LM fusion + pseudo-label fine-tuning | Fleurs, KSC | Off-the-shelf Whisper-large WER 43.58% (Fleurs), 56.18% (KSC); best 32.36% | Read speech, not calls | Off-the-shelf Kazakh STT is weak → measure WER, tolerate noise |
 | [22] | Doğruöz et al., 2021 | C | Code-switching survey | Literature survey | Not applicable | Language technologies handle code-switching poorly | Survey | Code-switching as a separate challenge |
 | [23] | Ribeiro, Singh & Guestrin, 2016 | C | Explainability | LIME | Text and image classifiers | Explains single predictions of any classifier; users could choose the better model with its help | Local, approximate | Explanations for the transformer model |
-| [24] | Jain & Wallace, 2019 | C | Explainability | Attention vs gradient importance | Several NLP tasks | Attention weights often disagree with feature importance | Not assessed | Do not use raw attention as the explanation |
+| [24] | Jain & Wallace, 2019 | C | Explainability | Attention vs gradient importance | Several NLP tasks | Attention weights often disagree with feature importance | Recurrent models of 2019, not modern transformers | Do not use raw attention as the explanation |
 | [25] | Artetxe et al., 2023 | C | Cross-lingual classification | Translate-train vs translate-test | Several cross-lingual tasks | MT-based approaches "substantially better than previously assumed"; train/test mismatch matters | The best approach depends on the task; not tested on fraud | Translation augmentation; keep test set real |
 
 ## 3.3 Critical review
