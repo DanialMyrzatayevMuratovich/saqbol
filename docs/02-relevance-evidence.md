@@ -1,7 +1,7 @@
 # 2. Evidence of Relevance
 
 This page collects published statistics (secondary data), analysis of available data, and a
-protocol for interviews with potential users, with two informal conversations recorded so far.
+protocol for interviews with potential users, with three informal conversations recorded so far.
 No structured interview records or actual-client agreement are documented yet. The last section separates **verified findings** from
 **assumptions** that still need checking.
 
@@ -66,9 +66,9 @@ and documenting authentic messages (SAQ-19) remains necessary for the proposed e
 
 ## 2.3 Interviews with potential users
 
-**Status:** protocol prepared. Two informal conversations were held and are recorded in §2.3.4
-(I1, I2); they did not follow the full guide in §2.3.2. Structured interviews with at least three
-more participants are **pending evidence** (task SAQ-3, Asylbek Abdibay).
+**Status:** protocol prepared. Three informal conversations were held and are recorded in §2.3.4
+(I1–I3); they did not follow the full guide in §2.3.2. Structured interviews, first of all with
+relatives (P2) and young adults (P3), are **pending evidence** (task SAQ-3, Asylbek Abdibay).
 No substantive actual-client agreement is documented as an alternative.
 
 ### 2.3.1 Who we interview (3–5 people, at least one from each of the first three groups)
@@ -113,10 +113,11 @@ and say that no names or phone numbers will be published.
 |---|---|---|---|---|
 | I1 | P5: older woman, grandmother of a team member. Informal conversation in person, held by Danial Myrzatayev | Early October 2026 | Received WhatsApp messages and calls saying that her account was about to be hacked, and nearly followed the instructions; no money was lost. After a demonstration of the MVP she said that such a warning would have helped her. Agreed to support the project and to be mentioned anonymously | Fraud also comes through WhatsApp messages and calls, which the automatic SMS and call protection does not cover (out of scope, §1.6). For this channel the user needs a manual check: paste or share the message (FR-5; sharing from other apps, SAQ-52) and live analysis of a call on speakerphone (FR-9) |
 | I2 | P5: older woman, acquaintance of the family. Informal conversation in person, held by Danial Myrzatayev | Early October 2026 | Same scheme: WhatsApp messages and calls about an account that was "about to be hacked"; nearly deceived, no money was lost. After the MVP demonstration she said that the app would have helped her. Agreed to support the project and to be mentioned anonymously | Same as I1; supports raising the priority of sharing a message from other apps (SAQ-52) |
+| I3 | P1: older women from the neighbourhood. Informal conversation in the yard, held by Danial Myrzatayev; answers written down afterwards in his own words, not a transcript | Recorded on 14 December 2026 | A recent call "from the bank": someone is taking money from the card, tell us the code from the SMS. The hurry looked suspicious, the code was not given, a grandson was called. Protection now: unknown numbers are not answered, unclear messages are deleted, the family is asked. After the demonstration: the app is clear, the buttons are large, simple words are important. SMS access would be allowed if nobody else sees the messages. Listening to calls is "a little scary"; acceptable only for suspicious calls and if it is safe | Confirms the fake-bank category. Consent text (NFR-3) must say in simple words who can see the messages. Call analysis (FR-9) starts only by the user's action and shows clearly that it is listening. The SMS check stays the main function of the MVP |
 
 Relatives of the team have themselves nearly been deceived in this way, and protecting them is part of
-the motivation for SaqBol. Because I1 and I2 are the team's own relatives and acquaintances and the
-conversations were informal, these findings are anecdotal: they do not verify the assumptions in §2.4.
+the motivation for SaqBol. Because I1 and I2 are the team's own relatives and acquaintances, all
+participants are from one age group and the conversations were informal, these findings are anecdotal: they do not verify the assumptions in §2.4.
 Structured interviews following §2.3.2 with at least three more participants are planned (SAQ-3).
 
 ## 2.4 Verified findings vs assumptions
@@ -130,8 +131,8 @@ Structured interviews following §2.3.2 with at least three more participants ar
 | F5 | The team's 228 non-template examples are 184 course-project examples and 44 written seeds, not confirmed received SMS | Documented provenance limitation; an authentic evaluation corpus is still needed | §2.2 and the pinned PR #25 dataset card; this is not a claim that no public authentic corpus exists |
 | F6 | The reported expanded-corpus experiments score lower on the 228 non-template examples than on the template-heavy full corpus | Author-reported exploratory result; no real-world performance claim | §2.2, [versioned evaluation table](09-verification-plan.md#93-current-baseline); not rerun for this correction |
 | A1 | Users will paste a suspicious SMS into an app to check it | ❓ assumption | Interviews (Q6), usability test (SAQ-30) |
-| A2 | Users will grant SMS-reading permission for automatic checks | ❓ assumption | Interviews (Q7) |
-| A3 | Users will put a suspicious call on speakerphone so the app can listen | ❓ assumption, high risk | Interviews (Q8), usability test |
+| A2 | Users will grant SMS-reading permission for automatic checks | ❓ assumption; one positive answer with a condition (I3) | Interviews (Q7) |
+| A3 | Users will put a suspicious call on speakerphone so the app can listen | ❓ assumption, high risk; I3 shows doubt | Interviews (Q8), usability test |
 | A4 | An explanation (trigger phrases + advice) changes what the user does, compared with a bare "scam" label | ❓ assumption | Usability test: compare reactions to the verdict card with and without explanation |
 | A5 | Relatives would install SaqBol for elderly family members | ❓ assumption | Interviews (Q10, P2) |
 | A6 | A supported Kazakh recogniser is available on target phones and is accurate enough for classification | Unverified; unavailable where no supported Kazakh locale exists | Enumerate locales and verify recogniser/provider availability first; record explicit failure or a labelled fallback if absent. Only then measure Kazakh WER and end-to-end detection (SAQ-23); prepared transcripts do not verify ASR |
