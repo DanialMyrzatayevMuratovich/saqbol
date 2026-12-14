@@ -39,4 +39,20 @@ Data: `data/train.csv`, 2,248 rows. Every message is classified by a model that 
 - No new false alarms appeared on this data.
 - The recall itself is still low, 0.511 on the 47 scams that are not made from templates. This is the next risk (R2).
 - The corpus has no confirmed real SMS, so these numbers compare two versions of the code. They are not the quality in real life.
-- The next step is the same script on the first 50 real SMS (SAQ-50).
+
+## First check on real messages
+
+14 December 2026. 20 messages from a private collection (personal data removed, the texts are not published here) and 9 scam messages
+published by media in Kazakhstan and a security blog in 2021–2025. The labels were set before the check.
+
+| Group | Messages | Safe | Suspicious | Scam |
+| --- | --- | --- | --- | --- |
+| Normal | 16 | 5 | 8 | 3 |
+| Suspicious | 4 | 3 | 1 | 0 |
+| Scam, published | 9 | 1 | 8 | 0 |
+
+- No real scam got the verdict Scam, 8 of 9 got Suspicious (BUG-17).
+- 3 of 16 normal messages were marked as Scam, the goal is 10% or less. One reason: "kz" is in 453 training rows and 383 of them are scams,
+  so the model treats every .kz address as dangerous (BUG-16).
+- The group is small and five of the nine scams are one scheme. This is a first signal, not the final evaluation.
+- The next step is to correct BUG-16 and BUG-17 and to repeat the check on 50 real SMS (SAQ-50).

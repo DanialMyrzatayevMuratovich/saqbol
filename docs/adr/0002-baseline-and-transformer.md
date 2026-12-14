@@ -3,7 +3,7 @@
 **Status:** accepted, October 2026. **Requirements:** NFR-1, NFR-2, NFR-3, FR-3.
 
 ## Context
-Recall for scams must be at least 0.90. There is no test set of real SMS yet. The user must see the reason of a verdict.
+Recall for scams must be at least 0.90. There is no closed test set of real SMS yet. The user must see the reason of a verdict.
 
 ## Options
 | Option | Pros | Cons |

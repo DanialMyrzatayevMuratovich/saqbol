@@ -26,5 +26,9 @@ The prompts were written in Russian. The translation is shortened.
    them. AI translated and shortened the notes (I3 in `docs/02`). AI did not invent any answers.
 5. *PA2.* "Do everything and divide the tasks between me and Asylbek." AI proposed the proof of concept, the estimates and the
    probabilities of the risks; the team checks and corrects them.
+6. *First check on real messages.* "Find the rest on the Internet yourself." AI found nine published scam messages with their sources,
+   removed personal data from the messages provided by the student, ran the check and described BUG-16 and BUG-17.
+5. *PA2.* "Do everything and divide the tasks between me and Asylbek." AI proposed the proof of concept, the estimates and the
+   probabilities of the risks; the team checks and corrects them.
 
 Asylbek Abdibay keeps the entries about his own use of AI.

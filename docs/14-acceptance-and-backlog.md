@@ -33,7 +33,7 @@ local copy of `main` at `8f78a48`.
 | FR-20 | Should | Warning about a dangerous number | AT-20 | Test call | Not run |
 | FR-21 | Could | Training on feedback | AT-21 | — | Not started |
 | NFR-1 | Must | 95% of checks within 1 second | AT-31 | TC-48 | Pass locally: 0.12 s |
-| NFR-2 | Must | Recall ≥ 0.90, false positive rate ≤ 0.10 | AT-32 | evaluate_robustness.py, then real SMS | Not measured on real SMS |
+| NFR-2 | Must | Recall ≥ 0.90, false positive rate ≤ 0.10 | AT-32 | evaluate_robustness.py, then real SMS | Not met in the first check on 29 messages |
 | NFR-3 | Must | Consent and protected connection | AT-33 | Consent screen, TLS scan | Partly: consent works, no TLS |
 | NFR-4 | Must | Access control and limits | AT-34 | TC-09, TC-28, TC-33, TC-49 | Pass |
 | NFR-5 | Should | Two copies of a service | AT-35 | Load test | Not run |
@@ -55,21 +55,22 @@ NFR-11 is new, see [standards check](15-standards-check.md).
 | 3 | S1 | Must | Review comments in PR #21, #23, #25, merge of #22, #24 | NFR-1, NFR-4 | SAQ-20, 24, 26, 34, 82 |
 | 4 | S1 | Must | Text and its translation in one fold (PR #14) | NFR-2 | SAQ-17 |
 | 5 | S1 | Must | PA2 documents | — | New task |
-| 6 | S2 | Must | First evaluation on 50 real SMS | NFR-2 | SAQ-22, 50 |
-| 7 | S2 | Must | Training of XLM-RoBERTa and comparison with the baseline | NFR-2 | SAQ-21 |
-| 8 | S2 | Must | Demonstration of the MVP for MTR | All Must | New task |
-| 9 | S2 | Should | Input checks: phone, password, spaces, IDs (BUG-04, 06, 07, 11–13) | FR-15, NFR-4 | SAQ-100 |
-| 10 | S2 | Should | TLS and domain for the demo server | NFR-3 | SAQ-29 |
-| 11 | S2 | Should | Fixed Flutter version in CI | NFR-9 | New task |
-| 12 | S2 | Must | Release v0.3 and PA3 | NFR-8 | New task |
-| 13 | S3 | Must | Closed test set of real SMS and final evaluation | NFR-2 | SAQ-19, 22 |
-| 14 | S3 | Must | Latency on the demo server | NFR-1 | SAQ-24 |
-| 15 | S3 | Must | Security checks by OWASP Top 10 and of dependencies | NFR-4 | New task |
-| 16 | S3 | Must | Fixes after the evaluation | All Must | New task |
-| 17 | S3 | Must | PA4 report | — | New task |
-| 18 | S4 | Must | Deployment and installation from a clean copy | NFR-8 | New task |
-| 19 | S4 | Must | Final documents for ETR | — | New task |
-| 20 | S4 | Must | Rehearsal of the defence | — | New task |
+| 6 | S2 | Must | Links, .kz and new rules after the first check on real messages (BUG-16, BUG-17) | FR-1, NFR-2 | New task |
+| 7 | S2 | Must | Repeated check on 50 real SMS | NFR-2 | SAQ-22, 50 |
+| 8 | S2 | Must | Training of XLM-RoBERTa and comparison with the baseline | NFR-2 | SAQ-21 |
+| 9 | S2 | Must | Demonstration of the MVP for MTR | All Must | New task |
+| 10 | S2 | Should | Input checks: phone, password, spaces, IDs (BUG-04, 06, 07, 11–13) | FR-15, NFR-4 | SAQ-100 |
+| 11 | S2 | Should | TLS and domain for the demo server | NFR-3 | SAQ-29 |
+| 12 | S2 | Should | Fixed Flutter version in CI | NFR-9 | New task |
+| 13 | S2 | Must | Release v0.3 and PA3 | NFR-8 | New task |
+| 14 | S3 | Must | Closed test set of real SMS and final evaluation | NFR-2 | SAQ-19, 22 |
+| 15 | S3 | Must | Latency on the demo server | NFR-1 | SAQ-24 |
+| 16 | S3 | Must | Security checks by OWASP Top 10 and of dependencies | NFR-4 | New task |
+| 17 | S3 | Must | Fixes after the evaluation | All Must | New task |
+| 18 | S3 | Must | PA4 report | — | New task |
+| 19 | S4 | Must | Deployment and installation from a clean copy | NFR-8 | New task |
+| 20 | S4 | Must | Final documents for ETR | — | New task |
+| 21 | S4 | Must | Rehearsal of the defence | — | New task |
 
 ## 14.3 Backlog, Asylbek Abdibay
 
