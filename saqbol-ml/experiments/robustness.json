@@ -1,0 +1,222 @@
+[
+  {
+    "cohort": "all rows",
+    "attack": "original text",
+    "scams": 997,
+    "other": 1251,
+    "before": {
+      "recall": 0.799,
+      "recall_ci95": [
+        0.773,
+        0.823
+      ],
+      "false_positive_rate": 0.001
+    },
+    "after": {
+      "recall": 0.806,
+      "recall_ci95": [
+        0.781,
+        0.83
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "all rows",
+    "attack": "look-alike letters, all",
+    "scams": 997,
+    "other": 1251,
+    "before": {
+      "recall": 0.72,
+      "recall_ci95": [
+        0.691,
+        0.747
+      ],
+      "false_positive_rate": 0.025
+    },
+    "after": {
+      "recall": 0.795,
+      "recall_ci95": [
+        0.769,
+        0.819
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "all rows",
+    "attack": "look-alike letters, 30%",
+    "scams": 997,
+    "other": 1251,
+    "before": {
+      "recall": 0.688,
+      "recall_ci95": [
+        0.659,
+        0.716
+      ],
+      "false_positive_rate": 0.007
+    },
+    "after": {
+      "recall": 0.805,
+      "recall_ci95": [
+        0.78,
+        0.829
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "all rows",
+    "attack": "invisible characters",
+    "scams": 997,
+    "other": 1251,
+    "before": {
+      "recall": 0.365,
+      "recall_ci95": [
+        0.336,
+        0.395
+      ],
+      "false_positive_rate": 0.001
+    },
+    "after": {
+      "recall": 0.806,
+      "recall_ci95": [
+        0.781,
+        0.83
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "all rows",
+    "attack": "0 instead of o",
+    "scams": 997,
+    "other": 1251,
+    "before": {
+      "recall": 0.754,
+      "recall_ci95": [
+        0.727,
+        0.78
+      ],
+      "false_positive_rate": 0.024
+    },
+    "after": {
+      "recall": 0.806,
+      "recall_ci95": [
+        0.781,
+        0.83
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "non-template rows",
+    "attack": "original text",
+    "scams": 47,
+    "other": 181,
+    "before": {
+      "recall": 0.511,
+      "recall_ci95": [
+        0.372,
+        0.647
+      ],
+      "false_positive_rate": 0.0
+    },
+    "after": {
+      "recall": 0.511,
+      "recall_ci95": [
+        0.372,
+        0.647
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "non-template rows",
+    "attack": "look-alike letters, all",
+    "scams": 47,
+    "other": 181,
+    "before": {
+      "recall": 0.043,
+      "recall_ci95": [
+        0.012,
+        0.142
+      ],
+      "false_positive_rate": 0.0
+    },
+    "after": {
+      "recall": 0.511,
+      "recall_ci95": [
+        0.372,
+        0.647
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "non-template rows",
+    "attack": "look-alike letters, 30%",
+    "scams": 47,
+    "other": 181,
+    "before": {
+      "recall": 0.085,
+      "recall_ci95": [
+        0.034,
+        0.199
+      ],
+      "false_positive_rate": 0.0
+    },
+    "after": {
+      "recall": 0.511,
+      "recall_ci95": [
+        0.372,
+        0.647
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "non-template rows",
+    "attack": "invisible characters",
+    "scams": 47,
+    "other": 181,
+    "before": {
+      "recall": 0.021,
+      "recall_ci95": [
+        0.004,
+        0.111
+      ],
+      "false_positive_rate": 0.0
+    },
+    "after": {
+      "recall": 0.511,
+      "recall_ci95": [
+        0.372,
+        0.647
+      ],
+      "false_positive_rate": 0.0
+    }
+  },
+  {
+    "cohort": "non-template rows",
+    "attack": "0 instead of o",
+    "scams": 47,
+    "other": 181,
+    "before": {
+      "recall": 0.191,
+      "recall_ci95": [
+        0.104,
+        0.325
+      ],
+      "false_positive_rate": 0.0
+    },
+    "after": {
+      "recall": 0.511,
+      "recall_ci95": [
+        0.372,
+        0.647
+      ],
+      "false_positive_rate": 0.0
+    }
+  }
+]
