@@ -1,7 +1,8 @@
 // Package integration runs the HTTP API end to end against real PostgreSQL and
 // Redis with the mock classifier. It needs TEST_DATABASE_URL and
-// TEST_REDIS_URL; without them the tests are skipped. Every test wipes both
-// stores, so the database name must contain "test".
+// TEST_REDIS_URL; without them the API tests are skipped. Every test wipes both
+// stores, so the database the connection actually uses must be named as a test
+// database (for example saqbol_test).
 package integration
 
 import (
@@ -12,7 +13,6 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"os"
 	"strings"
 	"testing"
@@ -51,8 +51,9 @@ var (
 func TestMain(m *testing.M) {
 	databaseURL, redisURL := os.Getenv("TEST_DATABASE_URL"), os.Getenv("TEST_REDIS_URL")
 	if databaseURL == "" || redisURL == "" {
+		// The connection-free tests still run; every API test skips in newAPI.
 		fmt.Println("integration tests skipped: set TEST_DATABASE_URL and TEST_REDIS_URL")
-		os.Exit(0)
+		os.Exit(m.Run())
 	}
 	if err := requireTestDatabase(databaseURL); err != nil {
 		fmt.Println(err)
@@ -63,6 +64,16 @@ func TestMain(m *testing.M) {
 	var err error
 	if pool, err = store.Connect(ctx, databaseURL); err != nil {
 		fmt.Println("connect postgres:", err)
+		os.Exit(1)
+	}
+	// Check the server's answer too, before anything is migrated or wiped.
+	var current string
+	if err = pool.QueryRow(ctx, `SELECT current_database()`).Scan(&current); err != nil {
+		fmt.Println("read current database:", err)
+		os.Exit(1)
+	}
+	if !isTestDatabaseName(current) {
+		fmt.Printf("connected to database %q, which is not a test database; refusing to wipe it\n", current)
 		os.Exit(1)
 	}
 	if err = store.Migrate(ctx, pool); err != nil {
@@ -83,16 +94,30 @@ func TestMain(m *testing.M) {
 }
 
 // requireTestDatabase refuses to wipe a database whose name does not say it is
-// for tests, so a dev or demo database cannot be truncated by accident.
+// for tests, so a dev or demo database cannot be truncated by accident. It
+// checks the database that pgx will really connect to: store.Connect parses the
+// URL with pgxpool.ParseConfig, which lets the dbname and database query
+// parameters override the path, so the path alone is not enough.
 func requireTestDatabase(databaseURL string) error {
-	parsed, err := url.Parse(databaseURL)
+	config, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
 		return fmt.Errorf("TEST_DATABASE_URL: %w", err)
 	}
-	if name := strings.TrimPrefix(parsed.Path, "/"); !strings.Contains(name, "test") {
-		return fmt.Errorf("TEST_DATABASE_URL points at %q; the integration tests truncate every table, so the database name must contain \"test\"", name)
+	if name := config.ConnConfig.Database; !isTestDatabaseName(name) {
+		return fmt.Errorf("TEST_DATABASE_URL connects to database %q; the integration tests truncate every table, so the database name must contain \"test\" as a separate word, for example saqbol_test", name)
 	}
 	return nil
+}
+
+// isTestDatabaseName reports whether name has "test" as one of its words
+// (separated by "_" or "-"), so saqbol_test passes but latest does not.
+func isTestDatabaseName(name string) bool {
+	for _, word := range strings.FieldsFunc(strings.ToLower(name), func(r rune) bool { return r == '_' || r == '-' }) {
+		if word == "test" {
+			return true
+		}
+	}
+	return false
 }
 
 type api struct {
@@ -104,6 +129,9 @@ type api struct {
 // limiter, as in a local run with RATE_LIMIT_PER_MIN=0.
 func newAPI(t *testing.T, rateLimit int) *api {
 	t.Helper()
+	if pool == nil {
+		t.Skip("integration tests skipped: set TEST_DATABASE_URL and TEST_REDIS_URL")
+	}
 	ctx := context.Background()
 	if _, err := pool.Exec(ctx, `TRUNCATE users, messages, detections, call_sessions, reports, numbers, model_versions CASCADE`); err != nil {
 		t.Fatalf("truncate: %v", err)

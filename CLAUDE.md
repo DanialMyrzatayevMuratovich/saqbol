@@ -124,7 +124,9 @@ cd saqbol-web && npm test
 
 The backend API integration tests (`saqbol-backend/internal/integration`) are skipped unless
 `TEST_DATABASE_URL` and `TEST_REDIS_URL` are set. They wipe both stores, so use throwaway
-containers (the database name must contain `test`); CI starts the same services itself:
+containers. The tests refuse to start unless the database they actually connect to (after any
+`?dbname=` / `?database=` override) has `test` as a separate word in its name, e.g. `saqbol_test`;
+CI starts the same services itself:
 
 ```bash
 docker run -d --name saqbol-test-pg -e POSTGRES_USER=saqbol -e POSTGRES_PASSWORD=saqbol \
