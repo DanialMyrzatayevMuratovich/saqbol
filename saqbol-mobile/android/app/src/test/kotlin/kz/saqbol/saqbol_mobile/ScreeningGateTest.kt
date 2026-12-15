@@ -2,6 +2,7 @@ package kz.saqbol.saqbol_mobile
 
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.Closeable
@@ -18,6 +19,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.ThreadLocalRandom
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
@@ -225,7 +227,94 @@ class ScreeningGateTest {
     }
 
     @Test
+    fun `slow warning does not hold back the deadline answer`() {
+        // Review of PR #18, round two: the lookup returns at once, but posting
+        // the warning blocks. The deadline must still answer on time.
+        val gate = Gate()
+        val warningStarted = CountDownLatch(1)
+        val releaseWarning = CountDownLatch(1)
+        val warningFinished = CountDownLatch(1)
+        val warningInterrupted = AtomicBoolean(false)
+
+        val call = gate.screen(
+            onResult = { probe, result: String ->
+                probe.result(result)
+                warningStarted.countDown()
+                try {
+                    releaseWarning.await()
+                    warningFinished.countDown()
+                } catch (error: InterruptedException) {
+                    warningInterrupted.set(true)
+                    throw error
+                }
+            },
+        ) { _, _ -> RISKY }
+        assertTrue(warningStarted.await(deadline, TimeUnit.MILLISECONDS))
+        assertTrue(call.answered.await(deadline + 1000, TimeUnit.MILLISECONDS))
+        val answeredWhileWarning = warningFinished.count == 1L
+        releaseWarning.countDown()
+        gate.drain()
+
+        report("slow warning", "warning blocked; answered at ${call.answeredAt} ms by ${call.answerThread?.name}")
+        assertTrue("answered while the warning was still blocked", answeredWhileWarning)
+        assertAnsweredAtDeadline(call)
+        assertEquals(DEADLINE_THREAD, call.answerThread?.name)
+        // The warning in progress is left to finish, and the call is not answered twice.
+        assertTrue(warningFinished.await(1, TimeUnit.SECONDS))
+        assertFalse("the warning must not be interrupted", warningInterrupted.get())
+        assertFalse(logged.contains("could not act on the reputation"))
+        assertEquals(listOf<Any>(RISKY), call.results)
+        assertEquals(1, call.answers.get())
+    }
+
+    @Test
+    fun `lookup that returns first answers and disarms the deadline`() {
+        // A deadline far away: only the lookup can answer this call.
+        val gate = Gate(deadlineMillis = 60_000)
+
+        val call = gate.screen { _, _ -> RISKY }
+        assertTrue(call.answered.await(5, TimeUnit.SECONDS))
+        gate.drain()
+        val drainedAt = call.now()
+
+        assertEquals(1, call.answers.get())
+        assertEquals(listOf<Any>(RISKY), call.results)
+        assertTrue("the warning must come before the answer", call.resultBeforeAnswer)
+        assertTrue(call.answerThread!!.name.startsWith(LOOKUP_THREAD))
+        // Draining would wait a minute for a deadline that was still armed.
+        assertTrue("drained at $drainedAt ms", drainedAt < 5_000)
+    }
+
+    @Test
+    fun `deadline that fires first answers and the later result is dropped`() {
+        val gate = Gate(deadlineMillis = 50)
+        val call = Probe()
+
+        // The lookup returns a result, but only after the call was answered,
+        // and it ignores interrupts: the result has to lose the race.
+        gate.screen(call = call) { _, _ ->
+            while (true) {
+                try {
+                    call.answered.await()
+                    break
+                } catch (_: InterruptedException) {
+                }
+            }
+            RISKY
+        }
+        gate.drain()
+
+        assertEquals(1, call.answers.get())
+        assertTrue(call.results.isEmpty())
+        assertEquals(DEADLINE_THREAD, call.answerThread?.name)
+        assertTrue(call.lookupEndedAt >= call.answeredAt)
+    }
+
+    @Test
     fun `lookup and deadline racing still give exactly one answer`() {
+        // A stress test: which side wins each call depends on scheduling, so
+        // only exactly-once is asserted. Each winner is covered on its own by
+        // the two tests above.
         val gate = Gate(lookupThreads = 8, deadlineMillis = 20)
 
         val calls = (1..300).map {
@@ -243,7 +332,6 @@ class ScreeningGateTest {
             // A result is used only before the answer, never after it.
             if (call.results.isNotEmpty()) assertTrue(call.resultBeforeAnswer)
         }
-        assertTrue(byLookup in 1 until 300)
     }
 
     // ------------------------------------------------------------- helpers
@@ -263,8 +351,11 @@ class ScreeningGateTest {
     }
 
     private inner class Gate(lookupThreads: Int = 2, deadlineMillis: Long = deadline) {
-        val lookups: ExecutorService = Executors.newFixedThreadPool(lookupThreads).also { pools += it }
-        val deadlines = ScheduledThreadPoolExecutor(1)
+        private val lookupCount = AtomicInteger()
+        val lookups: ExecutorService = Executors
+            .newFixedThreadPool(lookupThreads) { task -> Thread(task, "$LOOKUP_THREAD-${lookupCount.incrementAndGet()}") }
+            .also { pools += it }
+        val deadlines = ScheduledThreadPoolExecutor(1) { task -> Thread(task, DEADLINE_THREAD) }
             .apply { removeOnCancelPolicy = true } // as in CallGuardService
             .also { pools += it }
         val gate = ScreeningGate(lookups, deadlines, deadlineMillis) { message, _ ->
@@ -275,9 +366,9 @@ class ScreeningGateTest {
         fun <R : Any> screen(
             number: String? = NUMBER,
             onResult: ((Probe, R) -> Unit)? = null,
+            call: Probe = Probe(),
             lookup: (String, Cancellation) -> R?,
         ): Probe {
-            val call = Probe()
             gate.screen(
                 number,
                 lookup = { n, cancellation ->
@@ -450,5 +541,7 @@ class ScreeningGateTest {
         const val NUMBER = "+77770001100"
         const val TOKEN = "test-token"
         const val RISKY = """{"known":true,"risk_score":0.93,"reports_count":12}"""
+        const val LOOKUP_THREAD = "lookup"
+        const val DEADLINE_THREAD = "deadline"
     }
 }

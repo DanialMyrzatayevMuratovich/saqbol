@@ -24,6 +24,12 @@ import kotlin.concurrent.thread
  *   any moment, so a late warning could not be relied on and might even show
  *   up after the call is over.
  *
+ * Which of the two answers is decided only when the answer is given, not when
+ * the lookup returns. So the deadline stays armed while `onResult` runs: if
+ * posting the warning takes longer than the deadline, the deadline still
+ * answers in time, and the warning that is already being posted is allowed to
+ * finish (it is not interrupted).
+ *
  * Either way the answer is "allow". The call itself is never blocked.
  *
  * The class has no Android dependencies, so the timing is tested on the JVM.
@@ -43,7 +49,8 @@ class ScreeningGate(
      * whichever comes first. A failed lookup counts as "no result".
      *
      * [lookup] runs on the lookup pool and should stop when its [Cancellation]
-     * fires. [onResult] runs only if the lookup beat the deadline.
+     * fires. [onResult] runs only if the lookup returned before the call was
+     * answered; the deadline keeps running while it does.
      */
     fun <R : Any> screen(
         number: String?,
@@ -66,12 +73,11 @@ class ScreeningGate(
                 TimeUnit.MILLISECONDS,
             )
             val task = lookups.submit { finish(call, number, lookup, onResult) }
-            call.cancellation.onCancel { task.cancel(true) }
+            call.cancellation.onCancel { call.interruptLookup(task) }
         } catch (error: RejectedExecutionException) {
             // The service is shutting down and nothing can run the lookup.
             log("screening rejected, allowing at once", error)
-            call.deadline?.cancel(false)
-            if (call.claim()) respond()
+            call.answer()
         }
     }
 
@@ -100,18 +106,23 @@ class ScreeningGate(
             // Offline or backend down: screening is best-effort.
             if (!call.cancellation.isCancelled) log("reputation lookup failed", error)
             null
+        } finally {
+            // From here on this thread runs onResult and the answer, which a
+            // late deadline must not interrupt.
+            call.lookupReturned()
         }
 
         // The deadline answered first, so this result is too late to use.
-        if (!call.claim()) return
-        call.deadline?.cancel(false)
+        if (call.isAnswered) return
 
         try {
+            // The deadline is still armed: if this takes too long, the
+            // deadline answers and the answer below is skipped.
             if (result != null) onResult(number, result)
         } catch (error: Exception) {
             log("could not act on the reputation", error)
         } finally {
-            call.respond()
+            call.answer()
         }
     }
 
@@ -141,8 +152,37 @@ class ScreeningGate(
 
         private val answered = AtomicBoolean(false)
 
+        /** Guarded by `this`: true until the lookup has returned or thrown. */
+        private var lookupRunning = true
+
+        val isAnswered: Boolean get() = answered.get()
+
         /** True for exactly one caller: the one that answers the call. */
         fun claim(): Boolean = answered.compareAndSet(false, true)
+
+        /** Answers the call unless the deadline already has, and disarms the deadline. */
+        fun answer() {
+            if (!claim()) return
+            deadline?.cancel(false)
+            respond()
+        }
+
+        /**
+         * Interrupts the lookup, or drops it if it is still queued. Does
+         * nothing once the lookup has returned: the same thread then runs
+         * `onResult`, which must not be interrupted halfway.
+         */
+        fun interruptLookup(task: Future<*>) = synchronized(this) {
+            if (lookupRunning) task.cancel(true)
+        }
+
+        /** Called on the lookup thread as soon as the lookup has returned. */
+        fun lookupReturned() {
+            synchronized(this) { lookupRunning = false }
+            // An interrupt that arrived just as the lookup returned was meant
+            // for the lookup, not for what runs next on this thread.
+            Thread.interrupted()
+        }
     }
 
     companion object {
