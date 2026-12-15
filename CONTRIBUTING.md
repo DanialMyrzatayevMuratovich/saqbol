@@ -86,4 +86,10 @@ Run the commands for the parts you changed.
 AI assistants (Claude Code, ChatGPT, Copilot…) may help. The author of the commit is responsible
 for every line: you must understand the change and be able to explain it at the pre-defense.
 An assistant must follow this file: one task, one branch, `SAQ-<id>:` commit messages, never push
-to `main`, never merge pull requests, never commit secrets or personal data.
+to `main`, never commit secrets or personal data.
+
+An assistant may merge a pull request from its user's account only when the user asks, and only
+after the approval that §2 requires from the other team member, with a merge commit. It never
+bypasses or changes branch protection and never dismisses a review. A pull request whose base is
+another feature branch (a stacked PR) needs its own approval before it is merged, even though
+GitHub does not enforce this outside `main`.
