@@ -1,6 +1,6 @@
 # SaqBol Mobile — запуск в Android Studio (macOS)
 
-Backend уже развёрнут на сервере: **http://89.167.96.246:8082**
+Backend уже развёрнут на сервере: **http://<SERVER_IP>:8082**
 Приложение запускается на твоём Mac и ходит на этот адрес.
 
 ---
@@ -73,7 +73,7 @@ Android Studio → **Tools → Device Manager** → **Create Device**
 поле **Additional run args** вставить:
 
 ```
---dart-define=API_BASE_URL=http://89.167.96.246:8082
+--dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 ```
 
 → Apply → OK
@@ -95,8 +95,8 @@ Android Studio → **Tools → Device Manager** → **Create Device**
 
 | Поле | Значение |
 |---|---|
-| Телефон | `+77075201006` |
-| Пароль | `danial0001` |
+| Телефон | спросить у команды |
+| Пароль | спросить у команды |
 
 Номер вводить строго с `+7` — backend сравнивает строку посимвольно,
 вариант `7075201006` вернёт ошибку входа.
@@ -114,7 +114,7 @@ Android Studio → **Tools → Device Manager** → **Create Device**
 Проверь с Mac, что сервер виден:
 
 ```bash
-curl http://89.167.96.246:8082/health     # ожидается {"status":"ok"}
+curl http://<SERVER_IP>:8082/health     # ожидается {"status":"ok"}
 ```
 
 Если curl отвечает, а приложение нет — почти наверняка забыт флаг
@@ -143,13 +143,13 @@ flutter clean && flutter pub get
 
 ```bash
 cd ~/Desktop/saqbol/saqbol-mobile
-flutter run --dart-define=API_BASE_URL=http://89.167.96.246:8082
+flutter run --dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 ```
 
 Собрать APK, чтобы поставить на реальный телефон:
 
 ```bash
-flutter build apk --dart-define=API_BASE_URL=http://89.167.96.246:8082
+flutter build apk --dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 # готовый файл: build/app/outputs/flutter-apk/app-release.apk
 ```
 
