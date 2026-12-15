@@ -1,9 +1,12 @@
-"""Orchestrator logic: step selection, skipping, failure handling and exit codes (no real toolchains run)."""
+"""Orchestrator logic: step selection, skipping, failure handling, exit codes and executable resolution
+(no real toolchains run)."""
 
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from _load import load
 
@@ -148,6 +151,104 @@ class RealProcessTest(unittest.TestCase):
             self.assertIn("hello", log.read_text(encoding="utf-8"))
             slow = pl.Step("t:slow", (sys.executable, "-c", "import time; time.sleep(30)"), timeout=1)
             self.assertEqual(pl.run_process(slow, Path(tmp), log), 124)
+
+
+NPM_CMD = r"C:\Program Files\nodejs\npm.CMD"
+FLUTTER_BAT = r"C:\src\flutter\bin\flutter.bat"
+
+
+def windows_which(tool):
+    """shutil.which() as it answers on Windows, where npm and flutter are .CMD/.bat wrappers."""
+    return {"npm": NPM_CMD, "flutter": FLUTTER_BAT}.get(tool)
+
+
+class FakePopen:
+    """Stands in for subprocess.Popen in verbose mode: records argv and kwargs, prints one line."""
+
+    calls = []
+
+    def __init__(self, argv, **kwargs):
+        FakePopen.calls.append((argv, kwargs))
+        self.stdout = io.StringIO("fake output\n")
+
+    def wait(self):
+        return 0
+
+    def kill(self):
+        pass
+
+
+class WindowsWrapperTest(unittest.TestCase):
+    """Steps launch the executable shutil.which() resolved, not the bare name (npm.CMD, flutter.bat)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.log = self.dir / "x.log"
+        FakePopen.calls = []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_resolve_argv(self):
+        self.assertEqual(pl.resolve_argv(("npm", "run", "lint"), windows_which), (NPM_CMD, "run", "lint"))
+        self.assertEqual(pl.resolve_argv(("flutter", "analyze"), windows_which), (FLUTTER_BAT, "analyze"))
+        exe = str(self.dir / "venv" / "python")
+        self.assertEqual(pl.resolve_argv((exe, "-V"), windows_which), (exe, "-V"))  # a path is kept as is
+        with self.assertRaises(FileNotFoundError):
+            pl.resolve_argv(("go", "vet"), windows_which)
+
+    def test_normal_mode_launches_resolved_wrapper(self):
+        step = pl.Step("web:lint", ("npm", "run", "lint"))
+        with mock.patch.object(pl.subprocess, "run", return_value=mock.Mock(returncode=0)) as run:
+            self.assertEqual(pl.run_process(step, self.dir, self.log, which=windows_which), 0)
+        argv = run.call_args.args[0]
+        self.assertEqual(tuple(argv), (NPM_CMD, "run", "lint"))
+        self.assertFalse(run.call_args.kwargs.get("shell", False))
+        self.assertIn(f"$ {NPM_CMD} run lint", self.log.read_text(encoding="utf-8"))
+
+    def test_verbose_mode_launches_resolved_wrapper(self):
+        step = pl.Step("mobile:analyze", ("flutter", "analyze"))
+        with mock.patch.object(pl.subprocess, "Popen", FakePopen), mock.patch("builtins.print"):
+            self.assertEqual(pl.run_process(step, self.dir, self.log, verbose=True, which=windows_which), 0)
+        argv, kwargs = FakePopen.calls[0]
+        self.assertEqual(tuple(argv), (FLUTTER_BAT, "analyze"))
+        self.assertFalse(kwargs.get("shell", False))
+
+    def test_arguments_are_passed_unchanged(self):
+        step = pl.Step("mobile:apk", ("flutter", "build", "apk", "--dart-define=API_BASE_URL=http://a b&c"))
+        with mock.patch.object(pl.subprocess, "run", return_value=mock.Mock(returncode=0)) as run:
+            pl.run_process(step, self.dir, self.log, which=windows_which)
+        self.assertEqual(tuple(run.call_args.args[0])[1:], step.cmd[1:])
+
+    def test_missing_executable_is_exit_127(self):
+        step = pl.Step("backend:vet", ("go", "vet"))
+        for verbose in (False, True):
+            def runner(s, cwd, log, verbose=verbose):
+                return pl.run_process(s, cwd, log, verbose=verbose, which=windows_which)
+            with self.subTest(verbose=verbose), mock.patch.object(pl.subprocess, "run") as run, \
+                    mock.patch.object(pl.subprocess, "Popen", FakePopen):
+                results = pl.run_pipeline(pl.Pipeline("demo", "", (step,)), [step], self.dir, self.dir,
+                                          runner=runner, out=lambda line: None)
+            run.assert_not_called()
+            self.assertEqual(FakePopen.calls, [])
+            self.assertEqual((results[0].status, results[0].detail), ("fail", "exit 127"))
+
+    def test_probe_launches_resolved_wrapper(self):
+        with mock.patch.object(pl.subprocess, "run", return_value=mock.Mock(returncode=0)) as run:
+            self.assertTrue(pl.probe_ok(("npm", "--version"), self.dir, which=windows_which))
+        self.assertEqual(tuple(run.call_args.args[0]), (NPM_CMD, "--version"))
+        self.assertFalse(pl.probe_ok(("go", "version"), self.dir, which=windows_which))
+
+    def test_real_process_runs_the_resolved_path_in_both_modes(self):
+        # "saq-wrapper" exists on no PATH; only the resolved interpreter path makes it runnable.
+        which = lambda tool: sys.executable if tool == "saq-wrapper" else None  # noqa: E731
+        step = pl.Step("t:wrapped", ("saq-wrapper", "-c", "print('wrapped ok')"))
+        self.assertEqual(pl.run_process(step, self.dir, self.log, which=which), 0)
+        self.assertIn("wrapped ok", self.log.read_text(encoding="utf-8"))
+        with mock.patch("builtins.print"):
+            self.assertEqual(pl.run_process(step, self.dir, self.log, verbose=True, which=which), 0)
+        self.assertIn("wrapped ok", self.log.read_text(encoding="utf-8"))
 
 
 class DefinitionsTest(unittest.TestCase):

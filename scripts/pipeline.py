@@ -18,6 +18,7 @@ failed, 1 when a step failed, 2 on a usage error.
 from __future__ import annotations
 
 import argparse
+import errno
 import os
 import shutil
 import subprocess
@@ -124,19 +125,38 @@ def pipelines(root: Path = ROOT, env: dict[str, str] | None = None) -> dict[str,
 Runner = Callable[[Step, Path, Path], int]
 
 
-def run_process(step: Step, cwd: Path, log_path: Path, verbose: bool = False) -> int:
+def resolve_argv(cmd: tuple[str, ...], which: Callable[[str], str | None] = shutil.which) -> tuple[str, ...]:
+    """The command with a bare executable name replaced by the path `which` finds.
+
+    On Windows `npm` and `flutter` are `npm.CMD` and `flutter.bat` wrappers: shutil.which() finds them
+    through PATHEXT, but CreateProcess does not, so launching the bare name fails with WinError 2.
+    Launching the resolved path works and keeps shell=False. A command given as a path is used as is.
+    Raises FileNotFoundError when a bare name is not on PATH (the pipeline reports it as exit 127).
+    """
+    exe = cmd[0]
+    if os.path.dirname(exe):
+        return cmd
+    resolved = which(exe)
+    if resolved is None:
+        raise FileNotFoundError(errno.ENOENT, f"{exe} not found on PATH", exe)
+    return (resolved, *cmd[1:])
+
+
+def run_process(step: Step, cwd: Path, log_path: Path, verbose: bool = False,
+                which: Callable[[str], str | None] = shutil.which) -> int:
     """Run one step, writing stdout+stderr to log_path. Returns the exit code (124 on timeout)."""
+    argv = resolve_argv(step.cmd, which)
     with log_path.open("w", encoding="utf-8", errors="replace") as log:
-        log.write(f"$ {' '.join(step.cmd)}\n# cwd: {cwd}\n\n")
+        log.write(f"$ {' '.join(argv)}\n# cwd: {cwd}\n\n")
         log.flush()
         if not verbose:
             try:
-                return subprocess.run(step.cmd, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
+                return subprocess.run(argv, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
                                       stdin=subprocess.DEVNULL, timeout=step.timeout).returncode
             except subprocess.TimeoutExpired:
                 log.write(f"\n# timed out after {step.timeout}s\n")
                 return 124
-        proc = subprocess.Popen(step.cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        proc = subprocess.Popen(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace")
         timer = threading.Timer(step.timeout, proc.kill)
         timer.start()
@@ -149,15 +169,17 @@ def run_process(step: Step, cwd: Path, log_path: Path, verbose: bool = False) ->
         finally:
             timed_out = not timer.is_alive()
             timer.cancel()
+            if proc.stdout is not None:
+                proc.stdout.close()
         if timed_out:
             log.write(f"\n# timed out after {step.timeout}s\n")
             return 124
         return code
 
 
-def probe_ok(cmd: tuple[str, ...], cwd: Path) -> bool:
+def probe_ok(cmd: tuple[str, ...], cwd: Path, which: Callable[[str], str | None] = shutil.which) -> bool:
     try:
-        return subprocess.run(cmd, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        return subprocess.run(resolve_argv(cmd, which), cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                               stdin=subprocess.DEVNULL, timeout=60).returncode == 0
     except (OSError, subprocess.SubprocessError):
         return False
