@@ -1,7 +1,7 @@
 # SaqBol Mobile — как запустить (Flutter)
 
 Инструкция под текущее развёртывание. Общий ранбук лежит в `../CLAUDE.md`,
-состояние сервера — в `../HANDOFF.md`.
+состояние сервера смотрите у команды, в репозитории его нет.
 
 ## Главное, что отличается от README
 
@@ -18,13 +18,13 @@
 ## Адрес backend
 
 ```
-http://89.167.96.246:8082
+http://<SERVER_IP>:8082
 ```
 
 Проверить доступность со своей машины перед запуском приложения:
 
 ```bash
-curl http://89.167.96.246:8082/health     # ожидается {"status":"ok"}
+curl http://<SERVER_IP>:8082/health     # ожидается {"status":"ok"}
 ```
 
 Если не отвечает — читай раздел «Безопасность» ниже, возможно порт стоит
@@ -49,13 +49,13 @@ flutter devices         # список подключённых устройст
 
 ```bash
 # Android-эмулятор или физический телефон (в одной сети / через интернет)
-flutter run --dart-define=API_BASE_URL=http://89.167.96.246:8082
+flutter run --dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 
 # iOS-симулятор
-flutter run -d iphone --dart-define=API_BASE_URL=http://89.167.96.246:8082
+flutter run -d iphone --dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 
 # браузер (в проекте есть web/)
-flutter run -d chrome --dart-define=API_BASE_URL=http://89.167.96.246:8082
+flutter run -d chrome --dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 ```
 
 Если backend запущен локально у тебя же, а не на сервере:
@@ -65,7 +65,7 @@ flutter run -d chrome --dart-define=API_BASE_URL=http://89.167.96.246:8082
 ## Сборка APK
 
 ```bash
-flutter build apk --dart-define=API_BASE_URL=http://89.167.96.246:8082
+flutter build apk --dart-define=API_BASE_URL=http://<SERVER_IP>:8082
 # результат: build/app/outputs/flutter-apk/app-release.apk
 ```
 
@@ -78,8 +78,8 @@ flutter build apk --dart-define=API_BASE_URL=http://89.167.96.246:8082
 задаётся в run configuration:
 
 - **Android Studio:** Run → Edit Configurations → поле *Additional run args*:
-  `--dart-define=API_BASE_URL=http://89.167.96.246:8082`
-- **VS Code:** в `.vscode/launch.json` → `"args": ["--dart-define=API_BASE_URL=http://89.167.96.246:8082"]`
+  `--dart-define=API_BASE_URL=http://<SERVER_IP>:8082`
+- **VS Code:** в `.vscode/launch.json` → `"args": ["--dart-define=API_BASE_URL=http://<SERVER_IP>:8082"]`
 
 ## Тесты
 
@@ -94,7 +94,7 @@ flutter test
   `http://` работает без правок.
 - **iOS:** исключений ATS в `ios/Runner/Info.plist` **нет**. iOS по умолчанию
   блокирует незашифрованный HTTP, поэтому на симуляторе/устройстве запросы
-  к `http://89.167.96.246:8082` упадут. Нужен либо HTTPS на backend, либо
+  к `http://<SERVER_IP>:8082` упадут. Нужен либо HTTPS на backend, либо
   ручное исключение ATS в `Info.plist` (правка не внесена — это ослабление
   безопасности приложения, делать осознанно).
 - **Web:** браузер пойдёт с другого origin, поэтому нужен CORS на backend.
@@ -118,6 +118,6 @@ API открыт всему интернету, а пароли и токены 
 закрыть порт на `127.0.0.1` и ходить через SSH-туннель:
 
 ```bash
-ssh -L 8082:localhost:8082 root@89.167.96.246
+ssh -L 8082:localhost:8082 root@<SERVER_IP>
 # затем в приложении: API_BASE_URL=http://localhost:8082
 ```
