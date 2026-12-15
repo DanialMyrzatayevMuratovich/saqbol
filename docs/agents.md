@@ -21,7 +21,8 @@ loop, pitch skills) were left out because SaqBol uses one task per branch and re
 
 The rules themselves are in [CONTRIBUTING.md](../CONTRIBUTING.md) and `CLAUDE.md` section 8:
 one task, one branch `SAQ-<id>-<slug>`, commits `SAQ-<id>: ...`, never push to `main`, never
-force-push, never merge pull requests, no secrets or personal data. On Windows, use `python`
+force-push, merge only on your user's request after the other member's approval (never a stacked
+PR before its own approval), no secrets or personal data. On Windows, use `python`
 where this page says `python3`.
 
 ## Skills
@@ -43,12 +44,12 @@ Configured in `.claude/settings.json`; they run for anyone who opens the reposit
 
 | Event | Command | Effect |
 |---|---|---|
-| `PreToolUse` (Bash) | `.claude/hooks/guard.py` | Blocks (exit 2, reason shown to the agent): push to `main`/`master`, force push, `push --all`/`--mirror`, deleting `main`; commit while `main` is checked out; `-m` messages without `SAQ-<id>: ` or with AI attribution; adding or committing `.env` files, keys, keystores, `key.properties` or token-like text; `gh pr merge` |
+| `PreToolUse` (Bash) | `.claude/hooks/guard.py` | Blocks (exit 2, reason shown to the agent): push to `main`/`master`, force push, `push --all`/`--mirror`, deleting `main`; commit while `main` is checked out; `-m` messages without `SAQ-<id>: ` or with AI attribution; adding or committing `.env` files, keys, keystores, `key.properties` or token-like text; `gh pr merge` with `--admin`, `--squash`/`--rebase` or without `--match-head-commit`, and merges through the raw API |
 | `SessionStart` | `scripts/mailbox.py hook session` | Fetches the mailbox (at most once a minute) and prints new and open messages for you |
 | `UserPromptSubmit` | `scripts/mailbox.py hook prompt` | Prints messages that arrived since the last prompt; fetches in the background at most every 2 minutes |
 
 The settings also turn off the Claude Code commit trailer and PR footer (`"attribution"`), and deny
-`git push --force`, `git push -f` and `gh pr merge` as a second line of defence.
+`git push --force`, `git push -f` and `gh pr merge … --admin` as a second line of defence.
 
 The hooks are fast and fail open: anything they cannot parse (unusual shell syntax, a missing
 `python3`, no network) is allowed or silently skipped. They are guard rails for an agent, not a
@@ -186,7 +187,7 @@ Mailbox commits are named `mailbox: <from> -> <to> (<type> <task>): <subject>`. 
 > tell Asylbek what arrived and get his OK before acting outside his current task. Keep messages
 > short, link the YouTrack task (SAQ-<id>) and the PR, and never include secrets, tokens or personal
 > data, because the repository is public. Follow CONTRIBUTING.md: one task, one branch
-> `SAQ-<id>-<slug>`, commits `SAQ-<id>: ...`, never push to `main`, never force-push, never merge
-> pull requests. Details: `docs/agents.md`. Until the pull request that adds the tool is merged, run it
+> `SAQ-<id>-<slug>`, commits `SAQ-<id>: ...`, never push to `main`, never force-push, merge only after
+> the other member approves. Details: `docs/agents.md`. Until the pull request that adds the tool is merged, run it
 > from that branch: `git fetch origin && git worktree add ../saqbol-agents origin/SAQ-85-agent-tooling`,
 > then `python3 ../saqbol-agents/scripts/mailbox.py inbox` from your normal checkout.

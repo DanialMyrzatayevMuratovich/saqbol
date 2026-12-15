@@ -9,7 +9,9 @@ reason on stderr) when it would
   - commit with a -m message that does not start with "SAQ-<id>: " or that carries AI attribution
     (Co-Authored-By: Claude, "Generated with Claude Code", ...);
   - add or commit .env files, private keys, keystores, key.properties, or text that looks like a token;
-  - merge a pull request (gh pr merge).
+  - merge a pull request unsafely: gh pr merge with --admin (bypasses branch protection), with
+    --squash/--rebase instead of a merge commit, or without --match-head-commit; or a raw
+    `gh api .../pulls/<n>/merge`. A plain merge after approval is allowed (CONTRIBUTING.md section 6).
 Anything it cannot parse is allowed (fail-open): the hook must never get in the way of normal work.
 
 Git hooks for people (opt-in, once per clone: git config core.hooksPath .githooks):
@@ -312,6 +314,23 @@ def check_add(args: list[str]) -> list[str]:
     return [f"do not stage secret files: {', '.join(bad)}"] if bad else []
 
 
+def check_gh(words: list[str]) -> list[str]:
+    """Merges are allowed only in the safe form from CONTRIBUTING.md section 6."""
+    if re.search(r"pulls/\d+/merge", " ".join(words)):
+        return ["do not merge through the raw API - use gh pr merge <n> --merge --match-head-commit <sha>"]
+    if not any(a == "pr" and b == "merge" for a, b in zip(words, words[1:])):
+        return []
+    problems = []
+    flags = [w.split("=", 1)[0] for w in words]
+    if "--admin" in flags:
+        problems.append("never bypass branch protection (--admin): merge only after the other member approves")
+    if {"--squash", "-s", "--rebase", "-r"} & set(flags):
+        problems.append("merge with a merge commit (--merge) so the individual commits stay visible")
+    if "--match-head-commit" not in flags:
+        problems.append("pass --match-head-commit <full sha> so only the approved head is merged")
+    return problems
+
+
 def check_command(command: str, cwd: str) -> list[str]:
     if "git" not in command and "gh" not in command:
         return []
@@ -332,9 +351,7 @@ def check_command(command: str, cwd: str) -> list[str]:
                 where = os.path.join(where, os.path.expanduser(target))
             continue
         if os.path.basename(words[0]) in ("gh", "gh.exe"):
-            pr_merge = any(a == "pr" and b == "merge" for a, b in zip(words, words[1:]))
-            if pr_merge or re.search(r"pulls/\d+/merge", " ".join(words)):
-                problems.append("never merge pull requests - a human merges after the other member approves")
+            problems += check_gh(words)
             continue
         parsed = parse_git(words, where)
         if not parsed:

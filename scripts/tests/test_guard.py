@@ -153,10 +153,20 @@ class GuardTest(unittest.TestCase):
         self.assertBlocked('git commit -m "SAQ-3: Oops"', "secret files must never be committed", cwd=repo)
 
     # ---- gh
-    def test_merging_prs_is_blocked(self):
-        self.assertBlocked("gh pr merge 28 --merge", "never merge pull requests")
-        self.assertBlocked("gh -R DanialMyrzatayevMuratovich/saqbol pr merge 28", "never merge")
-        self.assertBlocked("gh api -X PUT repos/o/r/pulls/28/merge", "never merge")
+    def test_unsafe_merges_are_blocked(self):
+        sha = "f589449a9e77a04d80a006f3ebd2a645417dae3b"
+        self.assertBlocked("gh pr merge 28 --merge", "--match-head-commit")
+        self.assertBlocked("gh -R DanialMyrzatayevMuratovich/saqbol pr merge 28", "--match-head-commit")
+        self.assertBlocked(f"gh pr merge 28 --merge --admin --match-head-commit {sha}", "--admin")
+        self.assertBlocked(f"gh pr merge 28 --squash --match-head-commit {sha}", "merge commit")
+        self.assertBlocked(f"gh pr merge 28 -r --match-head-commit={sha}", "merge commit")
+        self.assertBlocked("gh api -X PUT repos/o/r/pulls/28/merge", "raw API")
+
+    def test_safe_merges_and_other_gh_commands_are_allowed(self):
+        sha = "f589449a9e77a04d80a006f3ebd2a645417dae3b"
+        self.assertAllowed(f"gh pr merge 28 --merge --delete-branch --match-head-commit {sha}")
+        self.assertAllowed('gh pr merge 28 -R o/r --merge --match-head-commit "$SHA"')
+        self.assertAllowed(f"gh pr merge 28 --auto --merge --match-head-commit={sha}")
         self.assertAllowed("gh pr create --base main --title 'SAQ-85: x' --body-file -")
         self.assertAllowed("gh pr view 28")
 
