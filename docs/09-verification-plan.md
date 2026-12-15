@@ -37,7 +37,8 @@ not identify a particular training corpus or saved model artifact.
 **Version boundary.** The reviewed main checkout `91862dc` contains **2,248** training rows:
 2,020 template-generated Kazakh/Russian examples, 184 unique examples from the
 `Yerassyl04/Spam-kazakh` student course project, and 44 Russian seeds written by the team.
-The latter two sources form the **228 course/seed examples**, of which 47 are labelled `scam`.
+The latter two sources form the **228 course/seed examples selected by source metadata**
+([dataset card §12.4](12-dataset-card.md#124-what-real-means-in-the-scripts)), of which 47 are labelled `scam`.
 The experiment code calls this source-filtered cohort "non-template"; that label establishes
 neither human authorship of the 184 imported examples nor receipt as an SMS. None of the 228 has
 established provenance as an SMS somebody actually received. They are not the authentic test

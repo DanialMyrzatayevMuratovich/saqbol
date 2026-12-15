@@ -21,7 +21,11 @@ Columns of `train.csv`:
 - `text`, `label`, `category`;
 - `lang`: `ru`, `kk` or `en`; empty for seed rows;
 - `source`;
-- `translated_from`: for English rows, the original text.
+- `translated_from`: for English rows, the original text. When several originals translate into
+  the same English sentence, the sentence is stored once and names only the first of them;
+- `family`: rows that must stay in one cross-validation fold share this id. It joins rows of the
+  same template and every original → English mapping in `translations_en.csv`, including the
+  mappings whose English sentence was deduplicated (1,184 families).
 
 ## 12.2 Composition of `train.csv`
 
