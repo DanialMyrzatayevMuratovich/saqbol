@@ -9,10 +9,14 @@ Binary task on data/train.csv: scam vs the rest.
     C2  as C1 at the deployed threshold, model only
     C3  as C1, deployed pipeline: max(model, rules) at the deployed threshold
 
-"Non-template" rows are the ones docs/09 calls real: every source that does not start with
-`synthetic` (the 44 seed messages and 184 Yerassyl04/Spam-kazakh sentences). They are human-written,
-but none of them is a confirmed received SMS. For C1-C3 the training set leaves out every row in the
-same template family as a test row, so English translations of the test messages are never trained on.
+"Non-template" rows are selected by source metadata: every source that does not start with
+`synthetic` (the 44 team-written seed messages and 184 Yerassyl04/Spam-kazakh course-project
+examples). The selection is source-based and their provenance is unverified: neither human
+authorship of the imported rows nor receipt as an SMS is established (docs/12-dataset-card.md, 12.4).
+Rows are grouped by connected family: template, `translated_from` and the `family` column, which
+merge_datasets.py computes from every original -> English mapping. For C1-C3 the training set leaves
+out every row in the same family as a test row, so English translations of the test messages are
+never trained on.
 
 Run from saqbol-ml/:
 
@@ -47,8 +51,18 @@ def load(path: str):
     texts = [row["text"] for row in rows]
     labels = np.array([1 if row["label"] == "scam" else 0 for row in rows])
     non_template = np.array([not row["source"].startswith("synthetic") for row in rows])
-    groups = np.array(template_families(texts, [row.get("translated_from") or "" for row in rows]))
+    groups = np.array(template_families(
+        texts,
+        [row.get("translated_from") or "" for row in rows],
+        [row.get("family") or "" for row in rows],
+    ))
     return texts, labels, non_template, groups
+
+
+def synthetic_training_index(non_template: np.ndarray, groups: np.ndarray) -> np.ndarray:
+    """C1-C3 training rows: synthetic rows that share no family with any test row."""
+    test_families = set(groups[non_template])
+    return np.array([i for i in np.flatnonzero(~non_template) if groups[i] not in test_families], dtype=int)
 
 
 def recall_interval(labels: np.ndarray, predicted: np.ndarray) -> tuple[float, float]:
@@ -95,8 +109,7 @@ def main() -> None:
 
     # C: train on synthetic rows that share no family with any test row.
     test_index = np.flatnonzero(non_template)
-    test_families = set(groups[test_index])
-    train_index = np.array([i for i in np.flatnonzero(~non_template) if groups[i] not in test_families])
+    train_index = synthetic_training_index(non_template, groups)
     model = build_pipeline().fit([texts[i] for i in train_index], labels[train_index])
     test_texts = [texts[i] for i in test_index]
     model_probabilities = model.predict_proba(test_texts)[:, 1]
@@ -107,7 +120,7 @@ def main() -> None:
     results["C3"] = score(test_labels, deployed_probabilities, DEPLOYED_THRESHOLD)
 
     excluded = int((~non_template).sum()) - len(train_index)
-    print(f"Data: {len(texts)} rows, {len(set(groups))} template families, {int(non_template.sum())} non-template rows "
+    print(f"Data: {len(texts)} rows, {len(set(groups))} families, {int(non_template.sum())} non-template rows "
           f"({int(labels[non_template].sum())} scams).")
     print(f"C1-C3 train on {len(train_index)} synthetic rows; {excluded} rows in the test rows' families are left out.\n")
     print("| Protocol | n | Precision | Recall (scam) | F1 | FPR | ROC-AUC |")
