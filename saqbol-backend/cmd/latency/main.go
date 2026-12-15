@@ -86,6 +86,32 @@ type checkResponse struct {
 	Verdict string `json:"verdict"`
 }
 
+// validVerdicts are the verdicts the backend may return (internal/ml). Anything else, including
+// an empty verdict, means the check did not produce a result.
+var validVerdicts = map[string]bool{"safe": true, "suspicious": true, "scam": true}
+
+// batchSize is the number of messages in one inbox-scan request (the API maximum).
+const batchSize = 100
+
+// batchItem is one entry of the batch response. The backend answers HTTP 200 even when some
+// items fail: a failed item carries "error" and no verdict.
+type batchItem struct {
+	ExternalID string `json:"external_id"`
+	Error      string `json:"error"`
+	Verdict    string `json:"verdict"`
+}
+
+// batchRun is the outcome of one inbox-scan request. Only a complete run (err == nil and no
+// failed items) counts as a successful scan, and only successful scans are timed in the report.
+type batchRun struct {
+	duration    time.Duration
+	items       int // items the response accounted for
+	failedItems int // items with an error, an unknown verdict, or missing from the response
+	err         error
+}
+
+func (r batchRun) ok() bool { return r.err == nil && r.failedItems == 0 }
+
 type alertFrame struct {
 	Verdict     string  `json:"verdict"`
 	Probability float64 `json:"probability"`
@@ -109,6 +135,12 @@ func main() {
 	sequential, seqErrors := measureSequential(client, *api, token, *n)
 	parallel, parErrors, wall := measureParallel(client, *api, token, *n, *workers)
 	batches := measureBatches(client, *api, token, 3)
+	scansOK := 0
+	for _, b := range batches {
+		if b.ok() {
+			scansOK++
+		}
+	}
 
 	fmt.Printf("## Latency run %s\n\n", time.Now().Format("2006-01-02 15:04 MST"))
 	fmt.Printf("Client: %s/%s, %d CPUs, Go %s. API: %s\n\n", runtime.GOOS, runtime.GOARCH, runtime.NumCPU(), runtime.Version(), *api)
@@ -121,12 +153,12 @@ func main() {
 	printRow(fmt.Sprintf("Parallel, %d workers", *workers), parallel, parErrors)
 	fmt.Printf("\nParallel run: %d requests in %s (%.0f req/s).\n\n", *n, wall.Round(time.Millisecond), float64(*n)/wall.Seconds())
 
-	fmt.Println("### Inbox scan (`POST /api/v1/sms/check/batch`, 100 messages)")
+	fmt.Printf("### Inbox scan (`POST /api/v1/sms/check/batch`, %d messages)\n", batchSize)
 	fmt.Println()
-	for i, d := range batches {
-		fmt.Printf("- Run %d: %s\n", i+1, d.Round(time.Millisecond))
+	for i, b := range batches {
+		fmt.Printf("- Run %d: %s\n", i+1, describeBatch(b))
 	}
-	fmt.Println()
+	fmt.Printf("\nSuccessful scans: %d of %d. Only complete scans with a verdict for every message are timed.\n\n", scansOK, len(batches))
 
 	fmt.Println("### Call alert, server part (`/ws/call`)")
 	fmt.Println()
@@ -173,8 +205,8 @@ func checkOnce(client *http.Client, api, token, text string) (time.Duration, err
 		return 0, err
 	}
 	elapsed := time.Since(start)
-	if resp.StatusCode != http.StatusOK || decoded.Verdict == "" {
-		return 0, fmt.Errorf("HTTP %d", resp.StatusCode)
+	if resp.StatusCode != http.StatusOK || !validVerdicts[decoded.Verdict] {
+		return 0, fmt.Errorf("HTTP %d, verdict %q", resp.StatusCode, decoded.Verdict)
 	}
 	return elapsed, nil
 }
@@ -225,34 +257,96 @@ func measureParallel(client *http.Client, api, token string, n, workers int) ([]
 	return durations, errors, time.Since(start)
 }
 
-func measureBatches(client *http.Client, api, token string, runs int) []time.Duration {
-	items := make([]map[string]string, 100)
+// batchBody builds the inbox-scan request: batchSize messages with external ids "0".."99".
+func batchBody() ([]byte, []string) {
+	items := make([]map[string]string, batchSize)
+	ids := make([]string, batchSize)
 	for i := range items {
-		items[i] = map[string]string{"external_id": fmt.Sprint(i), "text": messages[i%len(messages)]}
+		ids[i] = fmt.Sprint(i)
+		items[i] = map[string]string{"external_id": ids[i], "text": messages[i%len(messages)]}
 	}
 	body, _ := json.Marshal(map[string]any{"messages": items})
+	return body, ids
+}
 
-	results := make([]time.Duration, 0, runs)
+// measureBatches runs the inbox scan several times. A failed run is recorded, not fatal, so the
+// report shows how many scans failed instead of hiding them.
+func measureBatches(client *http.Client, api, token string, runs int) []batchRun {
+	body, ids := batchBody()
+	results := make([]batchRun, 0, runs)
 	for r := 0; r < runs; r++ {
-		req, _ := http.NewRequest("POST", api+"/api/v1/sms/check/batch", bytes.NewReader(body))
-		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Authorization", "Bearer "+token)
-		start := time.Now()
-		resp, err := client.Do(req)
-		if err != nil {
-			fail("batch: %v", err)
-		}
-		var decoded struct {
-			Results []json.RawMessage `json:"results"`
-		}
-		_ = json.NewDecoder(resp.Body).Decode(&decoded)
-		resp.Body.Close()
-		if resp.StatusCode != http.StatusOK || len(decoded.Results) != 100 {
-			fail("batch: HTTP %d, %d results", resp.StatusCode, len(decoded.Results))
-		}
-		results = append(results, time.Since(start))
+		results = append(results, scanOnce(client, api, token, body, ids))
 	}
 	return results
+}
+
+// scanOnce sends one inbox-scan request and checks every item of the answer.
+func scanOnce(client *http.Client, api, token string, body []byte, ids []string) batchRun {
+	req, _ := http.NewRequest("POST", api+"/api/v1/sms/check/batch", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+token)
+
+	start := time.Now()
+	resp, err := client.Do(req)
+	if err != nil {
+		return batchRun{failedItems: len(ids), err: err}
+	}
+	defer resp.Body.Close()
+	var decoded struct {
+		Results []batchItem `json:"results"`
+	}
+	decodeErr := json.NewDecoder(resp.Body).Decode(&decoded)
+	elapsed := time.Since(start)
+
+	switch {
+	case resp.StatusCode != http.StatusOK:
+		return batchRun{failedItems: len(ids), err: fmt.Errorf("HTTP %d", resp.StatusCode)}
+	case decodeErr != nil:
+		return batchRun{failedItems: len(ids), err: fmt.Errorf("decode response: %w", decodeErr)}
+	}
+	run := validateBatch(decoded.Results, ids)
+	run.duration = elapsed
+	return run
+}
+
+// validateBatch counts the items that did not get a verdict: an item with an error, an unknown
+// or empty verdict, a duplicate or unknown external id, and every expected id that is missing.
+func validateBatch(items []batchItem, ids []string) batchRun {
+	pending := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		pending[id] = true
+	}
+	run := batchRun{items: len(items)}
+	for _, item := range items {
+		if !pending[item.ExternalID] {
+			run.failedItems++ // duplicate or unknown id: it cannot stand for a requested message
+			continue
+		}
+		delete(pending, item.ExternalID)
+		if item.Error != "" || !validVerdicts[item.Verdict] {
+			run.failedItems++
+		}
+	}
+	run.failedItems += len(pending)
+	if len(items) != len(ids) {
+		run.err = fmt.Errorf("%d results for %d messages", len(items), len(ids))
+	}
+	return run
+}
+
+// describeBatch is the report line for one run. A failed or incomplete run shows no time, so it
+// cannot be read as a fast successful scan.
+func describeBatch(b batchRun) string {
+	switch {
+	case b.ok():
+		return fmt.Sprintf("%s, %d/%d messages checked", b.duration.Round(time.Millisecond), b.items, b.items)
+	case b.err != nil && b.failedItems > 0:
+		return fmt.Sprintf("FAILED (%v; %d messages without a verdict), not timed", b.err, b.failedItems)
+	case b.err != nil:
+		return fmt.Sprintf("FAILED (%v), not timed", b.err)
+	default:
+		return fmt.Sprintf("FAILED (%d of %d messages without a verdict), not timed", b.failedItems, b.items)
+	}
 }
 
 func runCall(api, token string, script callScript) {
