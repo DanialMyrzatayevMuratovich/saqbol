@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
+import '../../core/strings.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
@@ -52,6 +53,13 @@ class AuthController extends Notifier<AuthState> {
     state = state.copyWith(status: AuthStatus.unauthenticated);
   }
 
+  /// The server no longer accepts this session; the tokens are already cleared.
+  void sessionExpired() {
+    if (state.status == AuthStatus.authenticated) {
+      state = state.copyWith(status: AuthStatus.unauthenticated);
+    }
+  }
+
   Future<void> _run(Future<void> Function() action) async {
     state = state.copyWith(submitting: true, error: null);
     try {
@@ -62,12 +70,16 @@ class AuthController extends Notifier<AuthState> {
     }
   }
 
+  /// The server answers in English; the user gets the reason in their language.
   String _messageFrom(DioException error) {
-    final data = error.response?.data;
-    if (data is Map && data['error'] is String) {
-      return data['error'] as String;
-    }
-    return 'Не удалось выполнить запрос. Проверьте подключение.';
+    final strings = ref.read(stringsProvider);
+    return switch (error.response?.statusCode) {
+      401 => strings.invalidCredentials,
+      409 => strings.phoneTaken,
+      400 => strings.checkLoginInput,
+      429 => strings.tooManyRequests,
+      _ => strings.requestFailed,
+    };
   }
 }
 
