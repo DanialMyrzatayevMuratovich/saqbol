@@ -37,42 +37,53 @@ not identify a particular training corpus or saved model artifact.
 **Version boundary.** The reviewed main checkout `91862dc` contains **2,248** training rows:
 2,020 template-generated Kazakh/Russian examples, 184 unique examples from the
 `Yerassyl04/Spam-kazakh` student course project, and 44 Russian seeds written by the team.
-The latter two sources form the **228 course/seed examples**, of which 47 are labelled `scam`.
+The latter two sources form the **228 course/seed examples selected by source metadata**
+([dataset card §12.4](12-dataset-card.md#124-what-real-means-in-the-scripts)), of which 47 are labelled `scam`.
 The experiment code calls this source-filtered cohort "non-template"; that label establishes
 neither human authorship of the 184 imported examples nor receipt as an SMS. None of the 228 has
 established provenance as an SMS somebody actually received. They are not the authentic test
 set proposed in §9.4.
 
-The table below preserves the **revised author-reported exploratory results** in
-[PR #25 at `37305a21be70045ef60fb8e6d8077b6aea99690b`](https://github.com/DanialMyrzatayevMuratovich/saqbol/blob/37305a21be70045ef60fb8e6d8077b6aea99690b/docs/09-verification-plan.md#93-current-baseline),
-reported on 22 October 2026. That branch includes PR #14's expanded **4,457-row** corpus: the
-2,248 originals plus 2,209 deduplicated English translations. It also contains revised grouping
-and an evaluator that are **not present in main `91862dc`**. These numbers supersede the earlier
-documented table; they were not rerun or independently reproduced for this documentation change
-and must not be attributed to the 2,248-row checkout or presented as real-world performance.
+The table below was **re-measured on 15 December 2026** with `training/evaluate_real.py` at
+commit `3f1550af5e6bb127d1970fbcb7f594a122fa97b8` (PR #14), on the expanded **4,457-row** corpus:
+the 2,248 originals plus 2,209 deduplicated English translations (`saqbol-ml/data/train.csv`,
+sha256 `b8b161d81341dede3c1497318e011fd8ac42ac128925b1b5c23a40541fc0b85e`). These are exploratory
+diagnostics. They must not be attributed to the 2,248-row checkout `91862dc` or presented as
+real-world performance.
 
 | Protocol | n | Precision | Recall (scam) | F1 | FPR | ROC-AUC |
 |---|---|---|---|---|---|---|
-| A. 5-fold CV grouped by connected original/translation/template family; all expanded-corpus rows; model only, threshold 0.5 | 4,457 | 0.935 | 0.958 (0.95–0.97) | 0.946 | 0.053 | 0.976 |
-| B. Same predictions as A, scored only on the non-template examples | 228 | 1.000 | 0.468 (0.32–0.62) | 0.638 | 0.000 | 0.942 |
+| A. 5-fold CV grouped by connected original/translation/template family; all expanded-corpus rows; model only, threshold 0.5 | 4,457 | 0.926 | 0.957 (0.95–0.97) | 0.941 | 0.061 | 0.975 |
+| B. Same predictions as A, scored only on the non-template examples | 228 | 1.000 | 0.468 (0.32–0.62) | 0.638 | 0.000 | 0.949 |
 | C1. Train on synthetic rows outside the test examples' families; test on all non-template examples; model only, threshold 0.5 | 228 | 0.677 | 0.447 (0.30–0.60) | 0.538 | 0.055 | 0.821 |
 | C2. As C1; configured threshold 0.8; model only | 228 | 1.000 | 0.021 (0.00–0.06) | 0.042 | 0.000 | 0.821 |
 | C3. As C1; combined pipeline: max(model, rules), threshold 0.8 | 228 | 1.000 | **0.511 (0.36–0.66)** | **0.676** | 0.000 | 0.876 |
 
-The author reports 95% bootstrap intervals for scam recall: 2,000 resamples, seed 42, using the
+The intervals are 95% bootstrap intervals for scam recall: 2,000 resamples, seed 42, using the
 labelled scam rows of each cohort (47 for B and C1–C3). The binary task is `scam` versus the rest;
 `suspicious` and `safe` are both in the negative class.
 
-**Reproduction and isolation.** The pinned branch's
-[evaluator](https://github.com/DanialMyrzatayevMuratovich/saqbol/blob/37305a21be70045ef60fb8e6d8077b6aea99690b/saqbol-ml/training/evaluate_real.py)
-defines A–C3 and can be invoked as `python training/evaluate_real.py` from `saqbol-ml/` in that
-revision after installing its dependencies. It groups connected source/translation/template
-families and explicitly excludes C1–C3 test families from training. Its variable name `real`
-or source-prefix test identifies the non-template cohort; it does not authenticate received SMS.
-These safeguards must be assessed against the data and retained split records; they are not a
-claim that all semantic duplicates are detected. To accept a reproduced result, record the exact
-commit, input-data hash, model/rule configuration, split membership, overlap checks, environment,
-command and output. Running main's older trainer does not reproduce this whole table.
+**What changed since the 22 October table.** The author-reported table in
+[PR #25 at `37305a2`](https://github.com/DanialMyrzatayevMuratovich/saqbol/blob/37305a21be70045ef60fb8e6d8077b6aea99690b/docs/09-verification-plan.md#93-current-baseline)
+kept only the first original of an English sentence that several originals translate to. The
+other links were lost before grouping, and in the PR #14 review 28 original/translation pairs
+crossed GroupKFold folds. `merge_datasets.py` now writes a `family` id computed from every
+original → English mapping before deduplication, and the trainers group by template,
+`translated_from` and `family` (1,184 groups instead of 1,214). Regrouping changed A (precision
+0.935 → 0.926, F1 0.946 → 0.941, FPR 0.053 → 0.061, ROC-AUC 0.976 → 0.975) and B's ROC-AUC
+(0.942 → 0.949). C1–C3 did not change: their 4,001 training rows already excluded every test
+family. The Colab notebook is pinned to the same commit and hash; XLM-R has not been run on this
+data, so no XLM-R result is reported.
+
+**Reproduction and isolation.** Run `python training/evaluate_real.py` from `saqbol-ml/` at the
+commit above (measured with Python 3.10, scikit-learn 1.5.2 and NumPy 1.26.4). `tests/test_grouping.py`
+checks that all 2,248 mappings in `translations_en.csv`, duplicate English strings included,
+share a fold, that none crosses the C1–C3 split, and that `train.csv` equals the merge of its
+sources. The variable name `real` or source-prefix test identifies the non-template cohort; it
+does not authenticate received SMS. These safeguards cover exact templates and recorded
+translation links; they are not a claim that all semantic duplicates are detected. To accept a
+reproduced result, record the exact commit, input-data hash, model/rule configuration, split
+membership, overlap checks, environment, command and output.
 
 **Reading the table**
 
