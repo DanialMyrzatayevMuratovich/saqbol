@@ -218,6 +218,13 @@ and a maximum of 36 ms (the first call).
 
 **Inbox scan (`POST /api/v1/sms/check/batch`, 100 messages):** 142, 134 and 132 ms in three runs.
 
+> **Caveat.** These three batch timings were recorded with the first version of the tool, which
+> accepted a batch when the answer was HTTP 200 with 100 entries and did not check each entry.
+> The backend reports per-message failures inside an HTTP 200 answer, so these runs are not
+> verified as complete scans. The tool now checks every entry's error and verdict, reports failed
+> messages and failed runs separately, and times only complete scans; the batch measurement must
+> be repeated with it before these numbers are used.
+
 **Call alert, server part (`/ws/call`).** Five scripted calls were sent phrase by phrase, as speech
 recognition would deliver them. Each time is from sending a phrase to the server's answer.
 
@@ -231,8 +238,9 @@ recognition would deliver them. Each time is from sending a phrase to the server
 
 **Reading.**
 - The server and model are far below the NFR-1 targets (SMS p95 < 1 s, call alert < 3 s).
-  These are lower bounds. The demo server adds network time, and a call adds on-device speech
-  recognition and rendering.
+  These are lower bounds. The demo server adds network time, and a call adds the OS/platform
+  speech recognition and rendering on the phone (SAQ-86: the client uses the platform recogniser;
+  local-only audio processing is not enforced).
 - Still to measure:
   - the same tool against the demo server once it has TLS (SAQ-29);
   - the full time-to-alert with speech on real phones (§9.5, SAQ-23, SAQ-51).
