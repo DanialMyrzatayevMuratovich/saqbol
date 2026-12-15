@@ -7,7 +7,7 @@
     <!-- Android 13+ requires an explicit grant before local alerts can be shown. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
-        android:label="saqbol_mobile"
+        android:label="SaqBol"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">
@@ -43,6 +43,17 @@
                 <action android:name="android.telecom.CallScreeningService"/>
             </intent-filter>
         </service>
+        <!-- Delivers incoming SMS to the guard (another_telephony). Without it the
+             plugin never hears about new messages, in the foreground or in the
+             background; only the manual inbox scan works. -->
+        <receiver
+            android:name="com.shounakmulay.telephony.sms.IncomingSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+            </intent-filter>
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

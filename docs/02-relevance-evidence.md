@@ -1,9 +1,9 @@
 # 2. Evidence of Relevance
 
-This page collects what we know about the problem and how we know it. It has three kinds of
-evidence: published statistics (secondary data), our own analysis of available data, and
-interviews with potential users (primary data). The last section separates **verified findings**
-from **assumptions** that still need checking.
+This page collects published statistics (secondary data), analysis of available data, and a
+protocol for interviews with potential users, with three informal conversations recorded so far.
+No structured interview records or actual-client agreement are documented yet. The last section separates **verified findings** from
+**assumptions** that still need checking.
 
 ## 2.1 Published statistics for Kazakhstan
 
@@ -48,19 +48,28 @@ sources count differently, so the figures are not added up or compared directly.
 
 | Data | What we found |
 |---|---|
-| Public Kazakh spam dataset (GitHub `Yerassyl04/Spam-kazakh`) | 184 real Kazakh messages. It is small, and it is spam-oriented rather than fraud-oriented |
+| Public Kazakh spam dataset (GitHub `Yerassyl04/Spam-kazakh`) | 184 unique Kazakh examples from a student course project, not confirmed received SMS. The source is spam-oriented; imported labels do not establish authentic fraud incidents |
 | Published Kazakh spam corpus (Kumisbek & Shormakova, 2026; Zenodo) | 5,466 messages, but translated from the English SMS Spam Collection (advertising spam), so it does not show local fraud schemes |
-| Our training corpus (`saqbol-ml/data/train.csv`, 2026-10-10) | 4,457 rows, but only **228 real** messages, of which 47 are scams. The rest are templates (2,020) and English translations (2,209) |
-| Baseline model on real vs synthetic data | Recall (scam) is 0.97 on the full corpus but **0.47–0.51** on real messages only (see [verification plan](09-verification-plan.md#93-current-baseline)) |
+| Tracked training corpus at `91862dc` (`saqbol-ml/data/train.csv`) | 2,248 rows: 2,020 template-generated examples plus **228 course/seed examples** (184 course-project examples and 44 team-written Russian seeds). Of those 228, 47 are labelled scam; none has established provenance as a received SMS |
+| Expanded corpus reported in PR #25 at `37305a2` | 4,457 rows: the same 2,248 originals plus 2,209 deduplicated English translations. This branch data is not the 2,248-row main checkout above |
+| Author-reported exploratory baseline on PR #25's expanded corpus | Revised grouped-CV recall is about **0.96** on all rows; protocols B and C3 report **0.47–0.51** on the 228 non-template examples. These are different protocols, not an accuracy interval or a measurement on authentic SMS traffic. See the versioned table and limitations in the [verification plan](09-verification-plan.md#93-current-baseline) |
 
-Conclusion: the lack of real Kazakh/Russian fraud data is not an assumption. We measured it, and
-it directly limits detection quality. Collecting real messages (task SAQ-19) is therefore part
-of the project, not a side activity.
+The provenance account is documented in the [PR #25 dataset-card revision](https://github.com/DanialMyrzatayevMuratovich/saqbol/blob/37305a21be70045ef60fb8e6d8077b6aea99690b/docs/12-dataset-card.md#124-what-real-means-in-the-scripts).
+The source-filter name `real` in experiment code selects examples outside sources prefixed
+`synthetic`; it verifies neither human authorship nor receipt as an SMS. The 184 course examples'
+creation method is not independently established. The reported scores identify a limitation of the current
+diagnostic data, not real-world recall. They were not rerun for this documentation correction.
+
+The team has not established an authentic received-SMS evaluation corpus. This does not prove
+that no such resource exists: the literature includes a 189-message multilingual pilot. Collecting
+and documenting authentic messages (SAQ-19) remains necessary for the proposed evaluation.
 
 ## 2.3 Interviews with potential users
 
-**Status:** the guide is ready; interviews are being conducted (task SAQ-3, Asylbek Abdibay).
-Results go in the table in §2.3.4.
+**Status:** protocol prepared. Three informal conversations were held and are recorded in §2.3.4
+(I1–I3); they did not follow the full guide in §2.3.2. Structured interviews, first of all with
+relatives (P2) and young adults (P3), are **pending evidence** (task SAQ-3, Asylbek Abdibay).
+No substantive actual-client agreement is documented as an alternative.
 
 ### 2.3.1 Who we interview (3–5 people, at least one from each of the first three groups)
 
@@ -102,11 +111,14 @@ and say that no names or phone numbers will be published.
 
 | ID | Profile | Date | Key findings (facts the participant reported) | Impact on requirements |
 |---|---|---|---|---|
-| I1 | | | | |
-| I2 | | | | |
-| I3 | | | | |
-| I4 | | | | |
-| I5 | | | | |
+| I1 | P5: older woman, grandmother of a team member. Informal conversation in person, held by Danial Myrzatayev | Early October 2026 | Received WhatsApp messages and calls saying that her account was about to be hacked, and nearly followed the instructions; no money was lost. After a demonstration of the MVP she said that such a warning would have helped her. Agreed to support the project and to be mentioned anonymously | Fraud also comes through WhatsApp messages and calls, which the automatic SMS and call protection does not cover (out of scope, §1.6). For this channel the user needs a manual check: paste or share the message (FR-5; sharing from other apps, SAQ-52) and live analysis of a call on speakerphone (FR-9) |
+| I2 | P5: older woman, acquaintance of the family. Informal conversation in person, held by Danial Myrzatayev | Early October 2026 | Same scheme: WhatsApp messages and calls about an account that was "about to be hacked"; nearly deceived, no money was lost. After the MVP demonstration she said that the app would have helped her. Agreed to support the project and to be mentioned anonymously | Same as I1; supports raising the priority of sharing a message from other apps (SAQ-52) |
+| I3 | P1: older women from the neighbourhood. Informal conversation in the yard, held by Danial Myrzatayev; answers written down afterwards in his own words, not a transcript | Recorded on 14 December 2026 | A recent call "from the bank": someone is taking money from the card, tell us the code from the SMS. The hurry looked suspicious, the code was not given, a grandson was called. Protection now: unknown numbers are not answered, unclear messages are deleted, the family is asked. After the demonstration: the app is clear, the buttons are large, simple words are important. SMS access would be allowed if nobody else sees the messages. Listening to calls is "a little scary"; acceptable only for suspicious calls and if it is safe | Confirms the fake-bank category. Consent text (NFR-3) must say in simple words who can see the messages. Call analysis (FR-9) starts only by the user's action and shows clearly that it is listening. The SMS check stays the main function of the MVP |
+
+Relatives of the team have themselves nearly been deceived in this way, and protecting them is part of
+the motivation for SaqBol. Because I1 and I2 are the team's own relatives and acquaintances, all
+participants are from one age group and the conversations were informal, these findings are anecdotal: they do not verify the assumptions in §2.4.
+Structured interviews following §2.3.2 with at least three more participants are planned (SAQ-3).
 
 ## 2.4 Verified findings vs assumptions
 
@@ -115,15 +127,15 @@ and say that no names or phone numbers will be published.
 | F1 | Internet and phone fraud is a large and growing problem in Kazakhstan | ✅ verified | S1, S2 |
 | F2 | Calls and messages in the name of banks are the most common scheme | ✅ verified | S3, S4, S7, S9 |
 | F3 | Pensioners and young people are the main risk groups | ✅ verified | S5, S6 |
-| F4 | No consumer product available in Kazakhstan analyses Kazakh or Russian message content | ✅ verified (documentation review) | [Existing systems](04-existing-systems-comparison.md); hands-on test planned (SAQ-15) |
-| F5 | There is no public corpus of authentic Kazakh/Russian fraud messages; the existing Kazakh spam corpus is translated from English | ✅ verified (literature and data search) | §2.2, [Literature review](03-literature-review.md#35-gaps-the-project-addresses) |
-| F6 | A model trained on synthetic templates performs much worse on real messages | ✅ verified (our experiment) | §2.2, [verification plan](09-verification-plan.md#93-current-baseline) |
+| F4 | Reviewed product documentation leaves gaps in evidence about local Kazakh/Russian content-detection coverage | Provisional comparison finding; absence of capability is not verified from UI language or a store listing alone | [Existing systems](04-existing-systems-comparison.md); provider evidence and hands-on checks still needed (SAQ-15) |
+| F5 | The team's 228 non-template examples are 184 course-project examples and 44 written seeds, not confirmed received SMS | Documented provenance limitation; an authentic evaluation corpus is still needed | §2.2 and the pinned PR #25 dataset card; this is not a claim that no public authentic corpus exists |
+| F6 | The reported expanded-corpus experiments score lower on the 228 non-template examples than on the template-heavy full corpus | Author-reported exploratory result; no real-world performance claim | §2.2, [versioned evaluation table](09-verification-plan.md#93-current-baseline); not rerun for this correction |
 | A1 | Users will paste a suspicious SMS into an app to check it | ❓ assumption | Interviews (Q6), usability test (SAQ-30) |
-| A2 | Users will grant SMS-reading permission for automatic checks | ❓ assumption | Interviews (Q7) |
-| A3 | Users will put a suspicious call on speakerphone so the app can listen | ❓ assumption, high risk | Interviews (Q8), usability test |
+| A2 | Users will grant SMS-reading permission for automatic checks | ❓ assumption; one positive answer with a condition (I3) | Interviews (Q7) |
+| A3 | Users will put a suspicious call on speakerphone so the app can listen | ❓ assumption, high risk; I3 shows doubt | Interviews (Q8), usability test |
 | A4 | An explanation (trigger phrases + advice) changes what the user does, compared with a bare "scam" label | ❓ assumption | Usability test: compare reactions to the verdict card with and without explanation |
 | A5 | Relatives would install SaqBol for elderly family members | ❓ assumption | Interviews (Q10, P2) |
-| A6 | On-device speech recognition is accurate enough in Kazakh for classification | ❓ assumption, high risk | WER test on target phones (SAQ-23) |
+| A6 | A supported Kazakh recogniser is available on target phones and is accurate enough for classification | Unverified; unavailable where no supported Kazakh locale exists | Enumerate locales and verify recogniser/provider availability first; record explicit failure or a labelled fallback if absent. Only then measure Kazakh WER and end-to-end detection (SAQ-23); prepared transcripts do not verify ASR |
 | A7 | Advice should be in the same language as the message | ❓ assumption | Interviews (Q9) |
 
 Requirements that depend on an unverified assumption will be revisited after the interviews.
