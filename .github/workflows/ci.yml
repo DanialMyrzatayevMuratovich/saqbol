@@ -45,6 +45,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned to the team's local Flutter. Newer stable releases deprecate
+          # package:flutter/material.dart, and `flutter analyze` fails on those notices.
+          flutter-version: 3.41.5
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
