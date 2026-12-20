@@ -10,6 +10,7 @@ AI tools used in the project, their purpose and the key prompts. The team is res
 | 13 December 2026 | Claude Code | Test cases and their run on a local copy of `main` | 49 test cases, 15 defects |
 | 14 December 2026 | Claude Code | PA1: check of requirements and links, text of the report, course charter, this log | PA1 report, `docs/13-course-charter.md` |
 | 14 December 2026 | Claude Code | PA2: code and tests of the proof of concept, ADRs, plan, risk register, standards check, report | `saqbol-ml/app/classifier/normalize.py`, `docs/14`–`docs/18`, `docs/adr` |
+| 20 December 2026 | Claude Code (Claude Opus 5.5) | PA2: internal review of the draft, plan, requirements, risks, ADR 0002, diagram sources, guidelines check, report | `docs/06`, `07`, `09`, `14`–`19`, `diagrams/src` |
 
 The exact prompts of July and October 2026 were not saved, so they are not reconstructed here.
 
@@ -28,7 +29,8 @@ The prompts were written in Russian. The translation is shortened.
    probabilities of the risks; the team checks and corrects them.
 6. *First check on real messages.* "Find the rest on the Internet yourself." AI found nine published scam messages with their sources,
    removed personal data from the messages provided by the student, ran the check and described BUG-16 and BUG-17.
-5. *PA2.* "Do everything and divide the tasks between me and Asylbek." AI proposed the proof of concept, the estimates and the
-   probabilities of the risks; the team checks and corrects them.
+7. *PA2, review.* "The supervisor gave only positive feedback and no comments. The remarks were written by AI, write it like that.
+   Study the guidelines of the diploma project and align PA2 with them." AI applied its own 10 review points (docs/19) and checked
+   them against the code and the documents; Danial confirmed the supervisor's feedback and the AI-SANA registration.
 
 Asylbek Abdibay keeps the entries about his own use of AI.

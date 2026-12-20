@@ -97,6 +97,8 @@ test set under §9.4; never compare a new model's authentic-data score to C3's d
    them using the agreed guideline (SAQ-20). A second member independently re-labels at least
    20% (at least 100 at the minimum collection size); report Cohen's κ and resolve disagreements.
    The existing 228 course/seed examples do not count toward this collection target.
+   *Course target (PA2, 20 December 2026):* 150 new authentic messages, at least 60 of them scams, by 17 January 2027.
+   The 500/150 target is for the diploma. The 29 messages of the first check (14 December 2026, `docs/18`) are not used in the held-out test set.
 2. Freeze an **authentic held-out test set of about 30% of the collected messages**, stratified by
    label, language and category where counts permit. At the minimum collection size this is
    about 150 total test messages, not a promise of 150 test scams. Freeze it before model/rule

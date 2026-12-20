@@ -55,4 +55,4 @@ published by media in Kazakhstan and a security blog in 2021–2025. The labels 
 - 3 of 16 normal messages were marked as Scam, the goal is 10% or less. One reason: "kz" is in 453 training rows and 383 of them are scams,
   so the model treats every .kz address as dangerous (BUG-16).
 - The group is small and five of the nine scams are one scheme. This is a first signal, not the final evaluation.
-- The next step is to correct BUG-16 and BUG-17 and to repeat the check on 50 real SMS (SAQ-50).
+- The next step is to correct BUG-16 and BUG-17 and to check 150 new real SMS (SAQ-50). The 29 messages of this check are not used in the closed test set.

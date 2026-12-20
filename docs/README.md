@@ -25,6 +25,7 @@ and client agreement are still pending.
 | 16 | [Project plan](16-project-plan.md) | Effort estimate, sprints |
 | 17 | [Risk register](17-risk-register.md) | Probability, impact, cost, owner, response |
 | 18 | [Proof of concept](18-proof-of-concept.md) | Disguised scam texts, tests and measurement |
+| 19 | [Reviews of PA2](19-pa2-review.md) | Supervisor feedback, internal review of the draft |
 | | [Architecture decisions](adr/README.md) | Three ADRs |
 | | [AI log](ai-log.md) | AI tools, purposes and key prompts |
 

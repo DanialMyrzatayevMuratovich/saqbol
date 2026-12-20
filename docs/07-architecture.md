@@ -96,6 +96,9 @@ review at this audit, also selects `ru_RU` for the Kazakh UI.
 
 ![Deployment](../diagrams/export/deployment.svg)
 
+`/metrics` is served on the same port as the API (`internal/httpserver/server.go`). In the demo deployment the proxy must not
+forward `/metrics` (sprint S4, risk R14). The table `consents` for NFR-13 is planned and shown in the data model.
+
 | Environment | How | Notes |
 |---|---|---|
 | Local / demo | `docker compose up -d --build` — postgres, redis, ml, backend, web | Postgres and Redis are not exposed on the host; ports 3000 / 8080 / 8000 |

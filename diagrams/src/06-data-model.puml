@@ -85,7 +85,18 @@ entity call_sessions {
   ended_at : timestamptz
 }
 
+entity "consents (planned, NFR-13)" as consents #line.dashed {
+  * id : uuid <<PK>>
+  --
+  * user_id : uuid <<FK>>
+  * text_version : text
+  * locale : text
+  * given_at : timestamptz
+  withdrawn_at : timestamptz
+}
+
 users ||--o{ messages
+users ||..o{ consents
 users ||--o{ reports
 users ||--o{ call_sessions
 messages ||--o{ detections

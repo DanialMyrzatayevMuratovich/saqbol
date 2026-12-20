@@ -13,8 +13,11 @@ Recall for scams must be at least 0.90. There is no closed test set of real SMS 
 | C. LLM through an API | No training | Private messages go to another company; price; delay |
 
 ## Decision
-A works in the product and is the baseline. B is trained in sprint S2 and replaces A only if its recall on the same closed test set is
-higher by at least 0.05 and a check still takes less than 1 second. C is rejected because of privacy.
+A works in the product and is the baseline. B is trained in sprint S2 (stop after 14 hours of work or on 17 January) and replaces A
+only if it meets the success criterion of [09 §9.4](../09-verification-plan.md#94-ml-experiment-protocol) on the same closed test set
+(recall >= 0.90 at FPR <= 0.10 and its recall interval lies above the interval of A) and a check still takes less than 1 second.
+Only templates and anonymised texts are uploaded to Colab; the closed test set of real SMS is evaluated locally.
+C is rejected because of privacy.
 
 ## Consequences
 - The product does not depend on the training.
