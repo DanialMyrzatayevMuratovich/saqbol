@@ -59,6 +59,33 @@ func TestRegisterChecksPasswordAndName(t *testing.T) {
 	a.expect(a.call("POST", "/api/v1/auth/login", "", map[string]string{"phone": "+77000000501", "password": longest}), http.StatusOK)
 }
 
+// BUG-11: a text of only spaces was classified as safe. A batch reports such
+// a message for its item and still checks the rest.
+func TestSMSCheckRejectsBlankText(t *testing.T) {
+	a := newAPI(t, 0)
+	token, _ := a.register("+77000000511")
+
+	for _, text := range []string{"   ", "\t\n"} {
+		a.expect(a.call("POST", "/api/v1/sms/check", token, map[string]string{"text": text}), http.StatusBadRequest)
+	}
+	expectRows(t, "messages", 0)
+
+	a.expectBatchErrors(token, []map[string]string{
+		{"external_id": "2", "text": "   "},
+		{"external_id": "3", "text": ""},
+		{"external_id": "4"},
+	})
+}
+
+// A transcript of only spaces has nothing to classify either (see BUG-11).
+func TestCallRejectsBlankTranscript(t *testing.T) {
+	a := newAPI(t, 0)
+	token, _ := a.register("+77000000521")
+
+	a.expect(a.call("POST", "/api/v1/call/analyze", token, map[string]string{"transcript": "   "}), http.StatusBadRequest)
+	expectRows(t, "call_sessions", 0)
+}
+
 // Migration 0005 rewrites phones stored before normalisation, so their owners
 // can still log in. A phone whose +7 form is already taken is left as it is.
 func TestPhoneMigrationNormalisesStoredPhones(t *testing.T) {
@@ -98,6 +125,30 @@ func TestPhoneMigrationNormalisesStoredPhones(t *testing.T) {
 	a.expect(a.call("POST", "/api/v1/auth/login", "", map[string]string{"phone": "8 700 000 06 01", "password": "secret123"}), http.StatusOK)
 }
 
+// expectBatchErrors sends the messages after one good message in a batch and
+// expects an error, and no verdict, for each of them; the good one is checked.
+func (a *api) expectBatchErrors(token string, bad []map[string]string) {
+	a.t.Helper()
+	before := countRows(a.t, "messages")
+	messages := append([]map[string]string{{"external_id": "1", "text": scamText}}, bad...)
+	body := a.expect(a.call("POST", "/api/v1/sms/check/batch", token, map[string]any{"messages": messages}), http.StatusOK)
+
+	results, _ := body["results"].([]any)
+	if len(results) != len(messages) {
+		a.t.Fatalf("expected %d results, got %v", len(messages), body)
+	}
+	if first := results[0].(map[string]any); first["verdict"] != "scam" || first["error"] != nil {
+		a.t.Fatalf("expected the good message to be checked, got %v", first)
+	}
+	for i, item := range results[1:] {
+		result := item.(map[string]any)
+		if result["external_id"] != bad[i]["external_id"] || result["error"] == nil || result["verdict"] != "" {
+			a.t.Fatalf("expected an error and no verdict for item %s, got %v", bad[i]["external_id"], result)
+		}
+	}
+	expectRows(a.t, "messages", before+1)
+}
+
 // expectUserPhones checks the stored phones, in the order users were created.
 func expectUserPhones(t *testing.T, want ...string) {
 	t.Helper()
@@ -109,4 +160,20 @@ func expectUserPhones(t *testing.T, want ...string) {
 	if fmt.Sprintf("%q", phones) != fmt.Sprintf("%q", want) {
 		t.Fatalf("expected stored phones %q, got %q", want, phones)
 	}
+}
+
+func expectRows(t *testing.T, table string, want int) {
+	t.Helper()
+	if count := countRows(t, table); count != want {
+		t.Fatalf("expected %d rows in %s, got %d", want, table, count)
+	}
+}
+
+func countRows(t *testing.T, table string) int {
+	t.Helper()
+	var count int
+	if err := pool.QueryRow(context.Background(), `SELECT count(*) FROM `+table).Scan(&count); err != nil {
+		t.Fatalf("count %s: %v", table, err)
+	}
+	return count
 }

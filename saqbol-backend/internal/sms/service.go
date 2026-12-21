@@ -33,9 +33,13 @@ func (s *Service) CheckBatch(ctx context.Context, userID string, req BatchCheckR
 			SourceNumber: item.SourceNumber,
 		})
 		if err != nil {
+			message := "failed to check message"
+			if isInputError(err) {
+				message = err.Error()
+			}
 			results = append(results, BatchCheckResult{
 				ExternalID: item.ExternalID,
-				Error:      "failed to check message",
+				Error:      message,
 			})
 			continue
 		}
@@ -50,6 +54,10 @@ func (s *Service) CheckBatch(ctx context.Context, userID string, req BatchCheckR
 }
 
 func (s *Service) Check(ctx context.Context, userID string, req CheckRequest) (CheckResponse, error) {
+	if err := validate(req.Text); err != nil {
+		return CheckResponse{}, err
+	}
+
 	result, err := s.classifier.Classify(ctx, ml.Request{Text: req.Text, Channel: ml.ChannelSMS})
 	if err != nil {
 		return CheckResponse{}, err

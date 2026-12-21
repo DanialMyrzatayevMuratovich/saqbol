@@ -29,6 +29,10 @@ func (h *Handler) check(c *gin.Context) {
 	}
 
 	response, err := h.service.Check(c.Request.Context(), httpx.UserID(c), req)
+	if isInputError(err) {
+		httpx.Error(c, http.StatusBadRequest, err.Error())
+		return
+	}
 	if err != nil {
 		httpx.Error(c, http.StatusInternalServerError, "failed to check message")
 		return

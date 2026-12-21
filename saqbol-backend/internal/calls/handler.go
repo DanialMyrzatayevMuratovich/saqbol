@@ -45,6 +45,10 @@ func (h *Handler) analyze(c *gin.Context) {
 		httpx.Error(c, http.StatusBadRequest, err.Error())
 		return
 	}
+	if strings.TrimSpace(req.Transcript) == "" {
+		httpx.Error(c, http.StatusBadRequest, "transcript must not be empty")
+		return
+	}
 
 	ctx := c.Request.Context()
 	result, err := h.service.Classify(ctx, req.Transcript)
@@ -107,7 +111,7 @@ func (h *Handler) stream(c *gin.Context) {
 		if err := conn.ReadJSON(&frame); err != nil {
 			break
 		}
-		if frame.Text == "" {
+		if strings.TrimSpace(frame.Text) == "" {
 			continue
 		}
 

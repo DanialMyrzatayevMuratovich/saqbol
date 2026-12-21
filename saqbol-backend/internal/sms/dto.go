@@ -24,8 +24,10 @@ type BatchCheckRequest struct {
 type BatchCheckItem struct {
 	// ExternalID is the device-side message id, echoed back so the client can
 	// match results without relying on ordering.
-	ExternalID   string `json:"external_id" binding:"max=64"`
-	Text         string `json:"text" binding:"required,max=4000"`
+	ExternalID string `json:"external_id" binding:"max=64"`
+	// Text is not "required" here: an empty text, like one of only spaces, gets
+	// an error for its item instead of failing the whole batch.
+	Text         string `json:"text" binding:"max=4000"`
 	SourceNumber string `json:"source_number" binding:"max=32"`
 }
 
