@@ -39,7 +39,7 @@ comments or change requests. Recorded by Danial Myrzatayev on 20 December 2026 i
 | ID | Supervisor comment | Decision and reason | Action / evidence | Status |
 |---|---|---|---|---|
 | 2.1 | Positive feedback on the working application; no change requests | Accept; nothing to change | — | Closed |
-| 2.2 | (Team's own follow-up) The national requirements in [15-standards-check.md](15-standards-check.md#153-national-requirements) were prepared by the team, not by the supervisor | Confirm the list with the supervisor at the next meeting | [SAQ-14](https://saqbol.youtrack.cloud/issue/SAQ-14) | Open |
+| 2.2 | (Team's own follow-up) The national requirements in [15-standards-check.md](15-standards-check.md#153-national-requirements) were prepared by the team, not by the supervisor | Confirm the list with the supervisor at the next meeting | [SAQ-123](https://saqbol.youtrack.cloud/issue/SAQ-123) | Open |
 
 The pre-defense 1 commission's own feedback and our response to it are recorded separately in
 [reviews/2026-12-22-pre-defense-1-commission.md](reviews/2026-12-22-pre-defense-1-commission.md).
