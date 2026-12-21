@@ -3,6 +3,7 @@
 - [First review round, 22 October](2026-10-22-pre-defense-review.md)
 - [Second review round, 23 October](2026-10-23-round-two-review.md)
 - [Reproducible second-round diagnostics](round2/README.md)
+- [Pre-defense 1: commission feedback and our response, 22 December](2026-12-22-pre-defense-1-commission.md)
 
 ## SAQ-86 companion corrections for pending documents
 
