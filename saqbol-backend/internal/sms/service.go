@@ -7,8 +7,6 @@ import (
 	"github.com/saqbol/backend/internal/store"
 )
 
-const scamReputationIncrement = 0.2
-
 type Service struct {
 	classifier ml.Classifier
 	store      *store.Store
@@ -92,8 +90,9 @@ func (s *Service) Check(ctx context.Context, userID string, req CheckRequest) (C
 		return CheckResponse{}, err
 	}
 
+	// A scam verdict counts towards the sender's reputation once per user.
 	if result.Verdict == ml.VerdictScam && req.SourceNumber != "" {
-		if err := s.store.Numbers.RegisterScam(ctx, req.SourceNumber, scamReputationIncrement); err != nil {
+		if err := s.store.Numbers.ReportScam(ctx, req.SourceNumber, userID); err != nil {
 			return CheckResponse{}, err
 		}
 	}

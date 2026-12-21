@@ -98,6 +98,10 @@ func (s *Service) Refresh(ctx context.Context, req RefreshRequest) (TokenRespons
 	}
 
 	role, err := s.users.GetRole(ctx, claims.UserID)
+	if errors.Is(err, store.ErrNotFound) {
+		// The account was deleted: its sessions end with it.
+		return TokenResponse{}, ErrSessionExpired
+	}
 	if err != nil {
 		return TokenResponse{}, err
 	}

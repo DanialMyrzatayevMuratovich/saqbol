@@ -22,6 +22,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
+	"github.com/saqbol/backend/internal/account"
 	"github.com/saqbol/backend/internal/admin"
 	"github.com/saqbol/backend/internal/auth"
 	"github.com/saqbol/backend/internal/cache"
@@ -151,6 +152,7 @@ func newAPI(t *testing.T, rateLimit int) *api {
 		History: history.NewHandler(dataStore),
 		Calls:   calls.NewHandler(callsService, tokens),
 		Admin:   admin.NewHandler(dataStore),
+		Account: account.NewHandler(dataStore),
 	}
 
 	server := httptest.NewServer(httpserver.New(pool, redisClient, tokens, rateLimit, handlers))

@@ -22,6 +22,7 @@ type Store struct {
 	Categories    *CategoryRepo
 	Metrics       *MetricsRepo
 	ModelVersions *ModelVersionRepo
+	Consents      *ConsentRepo
 }
 
 func New(pool *pgxpool.Pool) *Store {
@@ -36,6 +37,7 @@ func New(pool *pgxpool.Pool) *Store {
 		Categories:    &CategoryRepo{pool: pool},
 		Metrics:       &MetricsRepo{pool: pool},
 		ModelVersions: &ModelVersionRepo{pool: pool},
+		Consents:      &ConsentRepo{pool: pool},
 	}
 }
 

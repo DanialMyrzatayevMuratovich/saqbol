@@ -12,6 +12,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/saqbol/backend/internal/account"
 	"github.com/saqbol/backend/internal/admin"
 	"github.com/saqbol/backend/internal/auth"
 	"github.com/saqbol/backend/internal/cache"
@@ -90,9 +91,14 @@ func run() error {
 		History: history.NewHandler(dataStore),
 		Calls:   calls.NewHandler(callsService, tokens),
 		Admin:   admin.NewHandler(dataStore),
+		Account: account.NewHandler(dataStore),
 	}
 
 	engine := httpserver.New(pool, redisClient, tokens, cfg.RateLimitPerMin, handlers)
+
+	if cfg.RetentionDays > 0 {
+		go purgeOldData(ctx, dataStore, cfg.RetentionDays)
+	}
 
 	server := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,
@@ -120,4 +126,25 @@ func run() error {
 	shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer shutdownCancel()
 	return server.Shutdown(shutdownCtx)
+}
+
+// purgeOldData deletes checked messages and call sessions older than the
+// retention period (NFR-12), at start and then once a day, until ctx ends.
+func purgeOldData(ctx context.Context, dataStore *store.Store, retentionDays int) {
+	ticker := time.NewTicker(24 * time.Hour)
+	defer ticker.Stop()
+	for {
+		cutoff := time.Now().AddDate(0, 0, -retentionDays)
+		purged, err := dataStore.PurgeOlderThan(ctx, cutoff)
+		if err != nil {
+			slog.Error("retention purge failed", "error", err)
+		} else if purged.Messages > 0 || purged.CallSessions > 0 {
+			slog.Info("retention purge", "messages", purged.Messages, "call_sessions", purged.CallSessions, "older_than_days", retentionDays)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
+	}
 }

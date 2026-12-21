@@ -8,6 +8,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 
+	"github.com/saqbol/backend/internal/account"
 	"github.com/saqbol/backend/internal/admin"
 	"github.com/saqbol/backend/internal/auth"
 	"github.com/saqbol/backend/internal/calls"
@@ -26,6 +27,7 @@ type Handlers struct {
 	History *history.Handler
 	Calls   *calls.Handler
 	Admin   *admin.Handler
+	Account *account.Handler
 }
 
 func New(pool *pgxpool.Pool, redisClient *redis.Client, tokens *auth.TokenManager, rateLimitPerMin int, handlers Handlers) *gin.Engine {
@@ -53,6 +55,7 @@ func New(pool *pgxpool.Pool, redisClient *redis.Client, tokens *auth.TokenManage
 	handlers.Reports.Register(protected)
 	handlers.History.Register(protected)
 	handlers.Calls.RegisterHTTP(protected)
+	handlers.Account.Register(protected)
 
 	adminGroup := protected.Group("")
 	adminGroup.Use(middleware.RequireAdmin())
