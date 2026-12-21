@@ -1,18 +1,13 @@
 package reports
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
 
 	"github.com/saqbol/backend/internal/httpx"
 	"github.com/saqbol/backend/internal/store"
-)
-
-const (
-	feedbackConfirmed     = "confirmed"
-	feedbackFalsePositive = "false_positive"
-	reputationStep        = 0.15
 )
 
 type CreateRequest struct {
@@ -34,6 +29,9 @@ func (h *Handler) Register(router gin.IRoutes) {
 	router.POST("/reports", h.create)
 }
 
+// create stores the caller's feedback on one of their messages. The first
+// feedback on a message is 201 Created; a repeated or changed one updates the
+// same report and is 200 OK with its id.
 func (h *Handler) create(c *gin.Context) {
 	var req CreateRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -41,34 +39,19 @@ func (h *Handler) create(c *gin.Context) {
 		return
 	}
 
-	ctx := c.Request.Context()
-	userID := httpx.UserID(c)
-
-	owns, err := h.store.Messages.BelongsToUser(ctx, req.MessageID, userID)
-	if err != nil {
-		httpx.Error(c, http.StatusInternalServerError, "failed to save report")
-		return
-	}
-	if !owns {
+	report, err := h.store.Reports.Save(c.Request.Context(), httpx.UserID(c), req.MessageID, req.Feedback)
+	if errors.Is(err, store.ErrNotFound) {
 		httpx.Error(c, http.StatusNotFound, "message not found")
 		return
 	}
-
-	reportID, err := h.store.Reports.Create(ctx, userID, req.MessageID, req.Feedback)
 	if err != nil {
 		httpx.Error(c, http.StatusInternalServerError, "failed to save report")
 		return
 	}
 
-	number, err := h.store.Messages.SourceNumber(ctx, req.MessageID)
-	if err == nil && number != "" {
-		switch req.Feedback {
-		case feedbackConfirmed:
-			_ = h.store.Numbers.RegisterScam(ctx, number, reputationStep)
-		case feedbackFalsePositive:
-			_ = h.store.Numbers.RegisterFalsePositive(ctx, number, reputationStep)
-		}
+	if !report.Created {
+		httpx.OK(c, gin.H{"id": report.ID})
+		return
 	}
-
-	httpx.Created(c, gin.H{"id": reportID})
+	httpx.Created(c, gin.H{"id": report.ID})
 }
