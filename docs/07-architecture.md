@@ -41,7 +41,7 @@ the product: the user sees *why* a message is dangerous.
 | **Backend router and middleware** | JWT auth, admin role check, Redis rate limit, Prometheus metrics, routing | `saqbol-backend/internal/httpserver` |
 | **auth** | Register, login, refresh tokens; bcrypt password hashes | `internal/auth` |
 | **sms** | Single and batch SMS check; stores message and detection; raises number risk on scam | `internal/sms` |
-| **calls** | WebSocket stream, sliding window (last 600 chars), alert flag, call session; offline transcript analysis | `internal/calls` |
+| **calls** | WebSocket stream, sliding window (last 2,000 chars, `CALL_WINDOW_CHARS`), alert flag, call session; offline transcript analysis | `internal/calls` |
 | **numbers / reports / history / admin** | Reputation lookup, user feedback, history, admin metrics and model versions | `internal/*` |
 | **ml client** | gRPC client to the ML service; a mock classifier for tests | `internal/ml` |
 | **store** | PostgreSQL access (pgx) and embedded migrations | `internal/store` |

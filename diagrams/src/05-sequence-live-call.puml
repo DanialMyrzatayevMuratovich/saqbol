@@ -1,6 +1,6 @@
 @startuml sequence-live-call
 ' SaqBol — live call analysis over WebSocket
-title SaqBol — Live call transcript path (UC-7; main 91862dc)
+title SaqBol — Live call transcript path (UC-7; window size from SAQ-122)
 autonumber
 
 actor "Mobile user" as U
@@ -21,7 +21,7 @@ loop while the call lasts
   App -> STT : request microphone recognition
   STT --> App : final recognised text fragment
   App -> WS : {"text": fragment}
-  WS -> WS : append to transcript,\ntake last 600 characters (sliding window)
+  WS -> WS : append to transcript,\ntake last 2,000 characters (sliding window)
   WS -> ML : Classify(window, channel="call")
   ML --> WS : probability, category, triggers
   WS --> App : {verdict, probability, category,\ntriggers, advice, alert}
