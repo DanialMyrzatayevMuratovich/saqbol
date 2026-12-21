@@ -76,15 +76,21 @@ func setNumberReport(ctx context.Context, tx pgx.Tx, number, userID string, scam
 	if err != nil || tag.RowsAffected() == 0 {
 		return err
 	}
+	return recountNumber(ctx, tx, number, true)
+}
 
-	// reports_count is the number of users who report the number as a scam;
-	// risk_score adds a step for each of them and takes one off for each user
-	// who says it is not a scam, kept within [0, 1].
-	_, err = tx.Exec(ctx, `
+// recountNumber sets a number's reputation from its number_reports rows. The
+// caller holds the lock on the numbers row. reports_count is the number of
+// users who report the number as a scam; risk_score adds a step for each of
+// them and takes one off for each user who says it is not a scam, kept within
+// [0, 1]. reported marks a new report; a recount after a deletion leaves
+// last_reported as it was.
+func recountNumber(ctx context.Context, tx pgx.Tx, number string, reported bool) error {
+	_, err := tx.Exec(ctx, `
 		UPDATE numbers SET
 			reports_count = s.scam,
 			risk_score = LEAST(1, GREATEST(0, $2::numeric * (s.scam - s.not_scam))),
-			last_reported = now()
+			last_reported = CASE WHEN $3 THEN now() ELSE last_reported END
 		FROM (
 			SELECT count(*) FILTER (WHERE scam) AS scam,
 			       count(*) FILTER (WHERE NOT scam) AS not_scam
@@ -92,7 +98,55 @@ func setNumberReport(ctx context.Context, tx pgx.Tx, number, userID string, scam
 			WHERE number = $1
 		) s
 		WHERE numbers.number = $1`,
-		number, reputationStep,
+		number, reputationStep, reported,
 	)
 	return err
+}
+
+// rebuildNumberReport sets userID's report on number from what the user still
+// has, the way migration 0004 built the reports: the newest feedback on a
+// message from the number decides; without feedback, a scam verdict on one of
+// the user's checks from it counts as a scam report; with neither, the user
+// has no report on the number. It then recounts the number. Callers that
+// delete a message lock it first, as feedback does (message, then number), so
+// the two cannot deadlock.
+func rebuildNumberReport(ctx context.Context, tx pgx.Tx, number, userID string) error {
+	if _, err := tx.Exec(ctx, `SELECT 1 FROM numbers WHERE number = $1 FOR UPDATE`, number); err != nil {
+		return err
+	}
+
+	var scam *bool
+	err := tx.QueryRow(ctx, `
+		SELECT COALESCE(
+			(SELECT r.feedback = 'confirmed'
+			 FROM reports r
+			 JOIN messages m ON m.id = r.message_id
+			 WHERE r.user_id = $2 AND m.source_number = $1
+			 ORDER BY r.created_at DESC, r.id DESC
+			 LIMIT 1),
+			(SELECT true
+			 FROM messages
+			 WHERE user_id = $2 AND source_number = $1 AND verdict = 'scam'
+			 LIMIT 1))`,
+		number, userID,
+	).Scan(&scam)
+	if err != nil {
+		return err
+	}
+
+	if scam == nil {
+		_, err = tx.Exec(ctx, `DELETE FROM number_reports WHERE number = $1 AND user_id = $2`, number, userID)
+	} else {
+		_, err = tx.Exec(ctx, `
+			INSERT INTO number_reports (number, user_id, scam) VALUES ($1, $2, $3)
+			ON CONFLICT (number, user_id) DO UPDATE
+				SET scam = EXCLUDED.scam, updated_at = now()
+				WHERE number_reports.scam <> EXCLUDED.scam`,
+			number, userID, *scam,
+		)
+	}
+	if err != nil {
+		return err
+	}
+	return recountNumber(ctx, tx, number, false)
 }
