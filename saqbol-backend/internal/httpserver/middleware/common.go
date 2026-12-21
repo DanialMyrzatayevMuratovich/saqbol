@@ -14,18 +14,29 @@ func Logger() gin.HandlerFunc {
 		c.Next()
 		slog.Info("request",
 			"method", c.Request.Method,
-			"path", c.Request.URL.Path,
+			"path", route(c),
 			"status", c.Writer.Status(),
 			"duration_ms", time.Since(start).Milliseconds(),
 		)
 	}
 }
 
+// route names the endpoint for the log: the matched route template, such as
+// /api/v1/numbers/:number/risk, or "unmatched". The raw path is not logged: a
+// call-screening lookup carries the caller's phone number in it, and the log
+// needs only which endpoint was called (data minimisation, Law No. 94-V).
+func route(c *gin.Context) string {
+	if template := c.FullPath(); template != "" {
+		return template
+	}
+	return "unmatched"
+}
+
 func Recover() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		defer func() {
 			if recovered := recover(); recovered != nil {
-				slog.Error("panic recovered", "error", recovered, "path", c.Request.URL.Path)
+				slog.Error("panic recovered", "error", recovered, "path", route(c))
 				c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "internal server error"})
 			}
 		}()
