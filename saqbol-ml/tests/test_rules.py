@@ -204,3 +204,28 @@ def test_investment_ad_without_a_request_is_only_suspicious():
 def test_percentages_that_are_not_returns(message):
     assert rules.find(message).weight == 0
 
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Kaspi Gold: код 720727. Никому не сообщайте. Если это не вы, звоните +7 704 887 50 94",
+        "Kaspi Gold: код 551234. Ешкімге айтпаңыз. Егер бұл сіз болмасаңыз +7 788 257 16 14 нөміріне қоңырау шалыңыз",
+        "Kaspi Gold: code 551234. Do not tell anyone. If it wasn't you, call +7 704 887 50 94",
+    ],
+)
+def test_code_with_a_call_back_number(message):
+    found = rules.find(message)
+    assert found.category == "fake_bank"
+    assert found.weight >= 1
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "Kaspi.kz: код 4821. Никому не сообщайте этот код",
+        "Если это были не вы, позвоните в банк по номеру 7111",
+        "BCC: код 9047. Если вы не входили, просто проигнорируйте сообщение",
+    ],
+)
+def test_genuine_code_or_short_bank_number_is_clean(message):
+    assert rules.find(message).weight == 0

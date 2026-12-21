@@ -43,6 +43,9 @@ REPLY_TO_ACTIVATE = _compile(
     rf"{_ANSWER}\s+деп\s+{_REPLY}{_GAP}{_ACTIVATE}",
 )
 
+# A full Kazakhstan number: +7 or 8, then 7xx and seven more digits.
+_MOBILE = r"(?:\+7|8)[\s()-]*7\d\d[\s()-]*\d{3}[\s()-]*\d\d[\s()-]*\d\d"
+
 _SUM = r"\$?\d(?:[\d\s.,]*\d)?\s*(?:тг|тенге|теңге|₸|kzt|tenge|\$|usd|долларов)?\s*"
 _AMOUNT = rf"(?:{_SUM})?"
 # "Скидка 20% в день рождения" is not a promised return. A return also needs an
@@ -63,6 +66,13 @@ CATEGORY_RULES = [
             "security department", "tell me the code", "tell us the code",
             "share the code", "dictate the code",
         ],
+        # "Если это не вы, звоните +7 7..": the call-back number after a code is
+        # the trap (docs/12 §12.5). A bank's short number (7111) does not count.
+        "patterns": _compile(
+            rf"(?:если\s+это\s+(?:были\s+)?не\s+вы|если\s+вы\s+не\s+\w+|не\s+вы\?){_GAP}{_MOBILE}",
+            rf"(?:егер\s+)?бұл\s+сіз\s+болмасаңыз{_GAP}{_MOBILE}",
+            rf"(?:if\s+(?:this|it)\s+(?:was|is)\s*(?:not|n't|n’t)\s+you|if\s+you\s+did\s+not\s+\w+|not\s+you\?){_GAP}{_MOBILE}",
+        ),
     },
     {
         "name": "phishing",
