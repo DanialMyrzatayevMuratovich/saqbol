@@ -153,7 +153,9 @@ This criterion is not met by any claim about the 228-example diagnostic. If no m
 ## 9.5 Real-time call evaluation
 
 **Status and test boundary.** These are planned evaluations. The reviewed main mobile code at
-`91862dc` requests Russian (`ru_RU`); Kazakh speech recognition has not been demonstrated.
+`91862dc` requests Russian (`ru_RU`); Kazakh speech recognition has not been demonstrated. Since
+SAQ-111 (PR #50) the app requests `kk_KZ` when the phone offers it and shows the requested locale
+on the call screen, which this test records.
 Classifying typed or prepared Kazakh transcripts can test the inference path without ASR, but
 cannot demonstrate Kazakh audio recognition, capture of a telephone conversation, or end-to-end
 call detection. Keep transcript-only and audio-to-alert results in separate reports.
