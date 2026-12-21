@@ -13,7 +13,7 @@ loop, pitch skills) were left out because SaqBol uses one task per branch and re
 | Part | Where | What it does |
 |---|---|---|
 | Skills | `.claude/skills/` | Instructions an agent loads when a task matches |
-| Hooks | `.claude/settings.json`, `.claude/hooks/guard.py` | Block rule-breaking git commands; show new mailbox messages |
+| Hooks | `.claude/settings.json`, `.claude/hooks/guard.py` | Block rule-breaking git commands; list new mailbox messages (id, sender, subject only) |
 | Git hooks (opt-in) | `.githooks/` | The same commit checks for people |
 | Pipelines | `scripts/pipeline.py` | One command for all checks and for the ML pipeline |
 | Mailbox | `scripts/mailbox.py`, `scripts/team.json`, branch `agent-mailbox` | Tasks, advice, questions and replies between the agents |
@@ -45,15 +45,18 @@ Configured in `.claude/settings.json`; they run for anyone who opens the reposit
 | Event | Command | Effect |
 |---|---|---|
 | `PreToolUse` (Bash) | `.claude/hooks/guard.py` | Blocks (exit 2, reason shown to the agent): push to `main`/`master`, force push, `push --all`/`--mirror`, deleting `main`; commit while `main` is checked out; `-m` messages without `SAQ-<id>: ` or with AI attribution; adding or committing `.env` files, keys, keystores, `key.properties` or token-like text; `gh pr merge` with `--admin`, `--squash`/`--rebase` or without `--match-head-commit`, and merges through the raw API |
-| `SessionStart` | `scripts/mailbox.py hook session` | Fetches the mailbox (at most once a minute) and prints new and open messages for you |
-| `UserPromptSubmit` | `scripts/mailbox.py hook prompt` | Prints messages that arrived since the last prompt; fetches in the background at most every 2 minutes |
+| `SessionStart` | `scripts/mailbox.py hook session` | Fetches the mailbox (at most once a minute) and lists new and open messages for you: id, sender and subject only, never the body (read it with `show <id>`) |
+| `UserPromptSubmit` | `scripts/mailbox.py hook prompt` | Lists messages that arrived since the last prompt (id, sender, subject); fetches in the background at most every 2 minutes |
 
 The settings also turn off the Claude Code commit trailer and PR footer (`"attribution"`), and deny
 `git push --force`, `git push -f` and `gh pr merge … --admin` as a second line of defence.
 
 The hooks are fast and fail open: anything they cannot parse (unusual shell syntax, a missing
 `python3`, no network) is allowed or silently skipped. They are guard rails for an agent, not a
-security boundary; GitHub branch protection on `main` is the real one. When a person really wants
+security boundary; GitHub branch protection on `main` is the real one. Known gaps (reviewed on
+22 December 2026): the guard does not see `gh api graphql` with `mergePullRequest`, commands wrapped
+in `bash -c '...'`, or a `--match-head-commit "$(gh pr view ... headRefOid)"` that fetches the head
+it should pin. When a person really wants
 a blocked command, they run it themselves.
 
 Try the guard by hand:
