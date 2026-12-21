@@ -38,7 +38,7 @@ the product: the user sees *why* a message is dangerous.
 |---|---|---|
 | **Mobile app** | UI for SMS check, guard, live call analysis, checked-SMS history; Android integration (SMS inbox, `CallScreeningService`); OS speech recognition requesting `ru_RU`, with processing location unverified | `saqbol-mobile/lib/src/features/*`, `android/.../CallGuardService.kt` |
 | **Web dashboard** | Admin pages: metrics, flagged messages, model versions | `saqbol-web/src/app/*` |
-| **Backend router and middleware** | JWT auth, admin role check, Redis rate limit, Prometheus metrics, routing | `saqbol-backend/internal/httpserver` |
+| **Backend router and middleware** | JWT auth, admin role check, Redis rate limit (each Redis call bounded by 50 ms; fails open if Redis is down), Prometheus metrics, routing | `saqbol-backend/internal/httpserver` |
 | **auth** | Register, login, refresh tokens; bcrypt password hashes | `internal/auth` |
 | **sms** | Single and batch SMS check; stores message and detection; raises number risk on scam | `internal/sms` |
 | **calls** | WebSocket stream, sliding window (last 600 chars), alert flag, call session; offline transcript analysis | `internal/calls` |
@@ -142,8 +142,9 @@ Decisions with options and consequences are in [adr/](adr/README.md). The table 
   access, recognition latency and the speech provider's processing location still require
   device evidence; no local-only audio-processing guarantee is established.
 - Call sessions are stored separately and are not exposed by the current history endpoint/UI.
-- `detections.model_version_id` is never filled: the backend does not yet map `model_version`
-  from the ML response to a `model_versions` row.
+- ~~`detections.model_version_id` is never filled~~ — fixed in SAQ-26: every detection points at
+  the `model_versions` row named in the ML response; a version nobody registered yet is added
+  on first use with empty metrics.
 - `FR-13` accepts a transcript only; audio upload is not implemented.
 - The original draft (`SaqBol_TZ.md`) mentions NestJS, pgvector and object storage. The
   implementation uses Go, and has neither pgvector nor object storage yet. This document
