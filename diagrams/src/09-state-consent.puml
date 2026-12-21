@@ -1,0 +1,18 @@
+@startuml state-consent
+' SaqBol - consent and data of one user (NFR-3, NFR-12, NFR-13)
+' "planned" marks parts that are not implemented on main yet
+!pragma layout smetana
+title SaqBol - Consent and data of a user
+[*] --> NoConsent : app is opened for the first time
+state "No consent" as NoConsent : no SMS is sent to the server
+state "Consent given" as Given : checks and history work\nrecord in consents (planned)
+state "Consent withdrawn (planned)" as Withdrawn : no new checks
+state "Data deleted (planned, NFR-12)" as Deleted : messages and account removed
+NoConsent --> Given : user accepts the consent screen
+NoConsent --> NoConsent : user declines
+Given --> Withdrawn : user withdraws consent
+Given --> Deleted : user deletes the account
+Withdrawn --> Given : user accepts again
+Withdrawn --> Deleted : user deletes the data
+Deleted --> [*]
+@enduml

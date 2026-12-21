@@ -1,0 +1,40 @@
+@startuml deployment
+' SaqBol — Deployment diagram
+' Reflects docker-compose.yml. TLS and the reverse proxy are planned (SAQ-29).
+!pragma layout smetana
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 50
+
+title SaqBol — Deployment (Docker Compose, demo server)
+
+node "Phone\nAndroid 10+ / iOS" as Phone {
+  artifact "saqbol-mobile" as Mobile
+}
+node "Administrator's computer" as Pc {
+  artifact "Browser" as Browser
+}
+node "Demo server or laptop\nDocker" as Server {
+  node "reverse proxy\nTLS (planned)" as Proxy #EEEEEE
+  node "container: backend\nGo :8080" as Backend
+  node "container: web\nNext.js :3000" as Web
+  node "container: ml\nPython gRPC :9090" as Ml
+  database "container: postgres\nvolume pgdata" as Pg
+  database "container: redis" as Redis
+}
+node "Google Colab\nGPU, training only\n(planned)" as Colab #EEEEEE
+
+Mobile --> Proxy : HTTPS / WSS
+Browser --> Proxy : HTTPS
+Proxy --> Backend
+Proxy --> Web
+Backend --> Ml : gRPC, internal network
+Backend --> Pg : SQL
+Backend --> Redis
+Colab ..> Ml : model file
+legend bottom
+  Planned: reverse proxy with TLS (SAQ-29) and training in Colab (SAQ-21).
+  Now the backend and the web panel are open directly on ports 8080 and 3000.
+  The ML service, PostgreSQL and Redis stay in the internal network.
+endlegend
+@enduml

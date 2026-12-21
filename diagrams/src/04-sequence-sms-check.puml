@@ -12,15 +12,29 @@ database "PostgreSQL" as DB
 U -> App : paste SMS text + sender number
 App -> API : POST /sms/check {text, source_number}\nAuthorization: Bearer JWT
 API -> API : validate JWT, rate limit (Redis)
-API -> ML : Classify(text, channel="sms")
-ML -> ML : TF-IDF + LogReg probability\n+ rule triggers / category
-ML --> API : verdict, probability, category,\ntriggers, advice, model_version
-API -> DB : insert message + detection
-opt verdict = scam and sender number given
-  API -> DB : raise number risk_score
+alt token missing or expired
+  API --> App : 401 Unauthorized
+  App --> U : login screen
+else limit of requests per minute exceeded
+  API --> App : 429 Too Many Requests
+  App --> U : "try again later"
+else request accepted
+  API -> ML : Classify(text, channel="sms")\ndeadline 3 s
+  alt ML service down or no answer within 3 s
+    ML --x API : error / deadline exceeded
+    API --> App : 500 "failed to check message"
+    App --> U : "Check failed. Try again." (no automatic retry)
+  else answer
+    ML -> ML : Normaliser, TF-IDF + LogReg probability\n+ rule triggers / category
+    ML --> API : verdict, probability, category,\ntriggers, advice, model_version
+    API -> DB : insert message + detection
+    opt verdict = scam and sender number given
+      API -> DB : raise number risk_score
+    end
+    API --> App : 200 {message_id, verdict, probability,\ncategory, triggers, advice, model_version}
+    App --> U : verdict card + highlighted trigger phrases
+  end
 end
-API --> App : 200 {message_id, verdict, probability,\ncategory, triggers, advice, model_version}
-App --> U : verdict card + highlighted trigger phrases
 
 opt user disagrees or confirms
   U -> App : "false alarm" / "this is scam"

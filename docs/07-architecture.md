@@ -47,6 +47,7 @@ the product: the user sees *why* a message is dangerous.
 | **store** | PostgreSQL access (pgx) and embedded migrations | `internal/store` |
 | **ML gRPC server** | `ScamClassifier.Classify` / `ClassifyStream` | `saqbol-ml/app/grpc_server.py`, `proto/ml/v1/ml.proto` |
 | **Classification pipeline** | Combines model probability and rule score, applies thresholds, builds verdict, category, triggers, advice | `saqbol-ml/app/classifier/pipeline.py` |
+| **Normaliser** | Restores look-alike letters, removes invisible characters, keeps the original spelling of triggers | `app/classifier/normalize.py` |
 | **Baseline model** | TF-IDF + Logistic Regression; top-weighted n-grams as explanation | `app/classifier/baseline.py` |
 | **Rule engine** | Category patterns, explicit triggers in Kazakh and Russian (e.g. "код из смс", "қауіпсіздік қызметі", look-alike domains such as `kaspii.kz`), advice texts | `app/classifier/rules.py` |
 
@@ -93,6 +94,11 @@ review at this audit, also selects `ru_RU` for the Kazakh UI.
 
 ## 7.6 Deployment
 
+![Deployment](../diagrams/export/deployment.svg)
+
+`/metrics` is served on the same port as the API (`internal/httpserver/server.go`). In the demo deployment the proxy must not
+forward `/metrics` (sprint S4, risk R14). The table `consents` for NFR-13 is planned and shown in the data model.
+
 | Environment | How | Notes |
 |---|---|---|
 | Local / demo | `docker compose up -d --build` — postgres, redis, ml, backend, web | Postgres and Redis are not exposed on the host; ports 3000 / 8080 / 8000 |
@@ -102,6 +108,8 @@ review at this audit, also selects `ru_RU` for the Kazakh UI.
 CI (`.github/workflows/ci.yml`) builds and checks all four apps on every push.
 
 ## 7.7 Architectural decisions
+
+Decisions with options and consequences are in [adr/](adr/README.md). The table is a short list.
 
 | # | Decision | Rationale |
 |---|---|---|
