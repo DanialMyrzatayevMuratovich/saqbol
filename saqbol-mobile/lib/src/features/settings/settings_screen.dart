@@ -5,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
 import '../../shared/brand.dart';
+import '../../shared/confirm_dialog.dart';
 import '../../shared/theme_controller.dart';
 import '../auth/auth_controller.dart';
 import '../guard/guard_controller.dart';
@@ -19,6 +20,9 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBindingObserver {
+  /// True while the account is being deleted on the server.
+  bool _deleting = false;
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +41,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _refresh();
+  }
+
+  /// Asks, then deletes the account and all its data (NFR-12). Success logs
+  /// out, and the app returns to the consent and login screens.
+  Future<void> _deleteAccount() async {
+    final strings = ref.read(stringsProvider);
+    final confirmed = await confirmDeletion(
+      context,
+      title: strings.deleteAccountTitle,
+      body: strings.deleteAccountBody,
+      confirm: strings.deleteAccountConfirm,
+      cancel: strings.cancel,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _deleting = true);
+    try {
+      await ref.read(authControllerProvider.notifier).deleteAccount();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(strings.deleteAccountFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _deleting = false);
+    }
   }
 
   void _refresh() {
@@ -184,6 +212,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                 Expanded(child: Text(strings.privacyBody, style: text.bodyMedium)),
               ],
             ),
+          ),
+        ),
+        const SizedBox(height: Gap.s),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.xs),
+            leading: _IconBubble(icon: Icons.delete_forever_rounded, color: c.scam),
+            title: Text(strings.deleteAccount, style: TextStyle(color: c.scam, fontWeight: FontWeight.w600)),
+            trailing: _deleting ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.5)) : null,
+            onTap: _deleting ? null : _deleteAccount,
           ),
         ),
         _SectionTitle(strings.sectionAccount),

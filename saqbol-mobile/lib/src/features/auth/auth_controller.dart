@@ -58,6 +58,26 @@ class AuthController extends Notifier<AuthState> {
     state = state.copyWith(status: AuthStatus.unauthenticated);
   }
 
+  /// Deletes the account and all its data on the server (NFR-12), then what
+  /// this phone keeps for it: the tokens, the remembered login and the
+  /// consent, so the next account agrees again before anything is sent.
+  /// Throws when the server could not delete it; the user stays logged in.
+  Future<void> deleteAccount() async {
+    try {
+      await ref.read(accountRepositoryProvider).deleteAccount();
+    } on DioException catch (error) {
+      // Already gone, e.g. deleted from another phone: finish the job here.
+      if (error.response?.statusCode != 404) rethrow;
+    }
+    try {
+      await ref.read(authRepositoryProvider).logout();
+      await ref.read(credentialsStorageProvider).clear();
+      await ref.read(consentStorageProvider).clear();
+    } finally {
+      state = state.copyWith(status: AuthStatus.unauthenticated);
+    }
+  }
+
   /// The server no longer accepts this session; the tokens are already cleared.
   void sessionExpired() {
     if (state.status == AuthStatus.authenticated) {

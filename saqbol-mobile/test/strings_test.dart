@@ -61,6 +61,11 @@ void main() {
       en.deleteMessageTitle,
       en.deleteMessageBody,
       en.deleteMessageFailed,
+      en.deleteAccount,
+      en.deleteAccountTitle,
+      en.deleteAccountBody,
+      en.deleteAccountConfirm,
+      en.deleteAccountFailed,
       en.modelVersion('v1'),
       en.onbBody1,
       en.onbFeature1Body,
@@ -138,6 +143,18 @@ void main() {
     expect(en.privacyBody, contains('SaqBol receives only the text'));
     expect(ru.privacyBody, contains('SaqBol получает только текст'));
     expect(kk.privacyBody, contains('SaqBol тек мәтінді алады'));
+  });
+
+  test('the account deletion dialog lists what is deleted', () {
+    for (final words in [
+      (en, ['checked messages', 'call transcripts', 'feedback', 'consent records', 'cannot be undone']),
+      (ru, ['проверенные сообщения', 'расшифровки звонков', 'отзывы', 'записи о согласии', 'Отменить это нельзя']),
+      (kk, ['тексерілген хабарламалар', 'қоңырау мәтіндері', 'пікірлеріңіз', 'келісім жазбалары', 'қайтару мүмкін емес']),
+    ]) {
+      for (final word in words.$2) {
+        expect(words.$1.deleteAccountBody, contains(word));
+      }
+    }
   });
 
   test('the consent text version fits the server field', () {

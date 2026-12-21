@@ -206,6 +206,19 @@ class AppStrings {
         'Хабарламаны өшіру мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.',
         'Could not delete the message. Check your connection and try again.',
       );
+  String get deleteAccount => _t('Удалить аккаунт и данные', 'Аккаунт пен деректерді өшіру', 'Delete my account and data');
+  String get deleteAccountTitle => _t('Удалить аккаунт?', 'Аккаунтты өшіру керек пе?', 'Delete your account?');
+  String get deleteAccountBody => _t(
+        'С сервера SaqBol удалится всё, что хранится для вашего аккаунта: все проверенные сообщения, расшифровки звонков, ваши отзывы и записи о согласии. Вы выйдете из аккаунта. Отменить это нельзя.',
+        'SaqBol серверінен аккаунтыңызға қатысты барлық дерек өшіріледі: барлық тексерілген хабарламалар, қоңырау мәтіндері, пікірлеріңіз және келісім жазбалары. Аккаунттан шығасыз. Мұны қайтару мүмкін емес.',
+        'Everything SaqBol keeps for your account is deleted from the server: all checked messages, call transcripts, your feedback and your consent records. You are logged out. This cannot be undone.',
+      );
+  String get deleteAccountConfirm => _t('Удалить всё', 'Барлығын өшіру', 'Delete everything');
+  String get deleteAccountFailed => _t(
+        'Не удалось удалить аккаунт. Проверьте подключение и попробуйте ещё раз.',
+        'Аккаунтты өшіру мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.',
+        'Could not delete the account. Check your connection and try again.',
+      );
 
   // --- Navigation -----------------------------------------------------------
   String get tabHome => _t('Главная', 'Басты', 'Home');
