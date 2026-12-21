@@ -35,6 +35,10 @@ func (h *Handler) register(c *gin.Context) {
 		httpx.Error(c, http.StatusConflict, err.Error())
 		return
 	}
+	if isInvalidInput(err) {
+		httpx.Error(c, http.StatusBadRequest, err.Error())
+		return
+	}
 	if err != nil {
 		httpx.Error(c, http.StatusInternalServerError, "failed to register")
 		return
@@ -53,6 +57,10 @@ func (h *Handler) login(c *gin.Context) {
 	tokens, err := h.service.Login(c.Request.Context(), req)
 	if errors.Is(err, ErrInvalidCredentials) {
 		httpx.Error(c, http.StatusUnauthorized, err.Error())
+		return
+	}
+	if isInvalidInput(err) {
+		httpx.Error(c, http.StatusBadRequest, err.Error())
 		return
 	}
 	if err != nil {
@@ -81,4 +89,9 @@ func (h *Handler) refresh(c *gin.Context) {
 	}
 
 	httpx.OK(c, tokens)
+}
+
+// isInvalidInput reports whether err is input the client has to correct.
+func isInvalidInput(err error) bool {
+	return errors.Is(err, ErrInvalidPhone)
 }

@@ -1,5 +1,7 @@
 package auth
 
+// The service normalises Phone to +7XXXXXXXXXX and checks what binding tags
+// cannot express; see Service.Register.
 type RegisterRequest struct {
 	Phone    string `json:"phone" binding:"required"`
 	Password string `json:"password" binding:"required,min=6"`

@@ -6,6 +6,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/saqbol/backend/internal/input"
 )
 
 type Config struct {
@@ -51,6 +53,16 @@ func Load() (*Config, error) {
 	}
 	if cfg.AccessSecret == "" || cfg.RefreshSecret == "" {
 		return nil, fmt.Errorf("JWT secrets are required")
+	}
+
+	// Phones are stored as +7XXXXXXXXXX, so the admin list is written the same
+	// way before it is compared with them.
+	for i, phone := range cfg.AdminPhones {
+		normalized, ok := input.NormalizePhone(phone)
+		if !ok {
+			return nil, fmt.Errorf("ADMIN_PHONES: %q is not a Kazakhstan phone number", phone)
+		}
+		cfg.AdminPhones[i] = normalized
 	}
 
 	return cfg, nil

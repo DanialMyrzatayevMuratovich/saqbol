@@ -8,6 +8,7 @@ import (
 	"github.com/redis/go-redis/v9"
 	"golang.org/x/crypto/bcrypt"
 
+	"github.com/saqbol/backend/internal/input"
 	"github.com/saqbol/backend/internal/store"
 )
 
@@ -15,6 +16,9 @@ var (
 	ErrPhoneTaken         = errors.New("phone already registered")
 	ErrInvalidCredentials = errors.New("invalid phone or password")
 	ErrSessionExpired     = errors.New("refresh session expired")
+
+	// Input the client has to correct; the handler answers 400 with the text.
+	ErrInvalidPhone = errors.New("phone must be a Kazakhstan number: +7, 8 or 7 and 10 digits")
 )
 
 type Service struct {
@@ -35,8 +39,15 @@ func NewService(users *store.UserRepo, redisClient *redis.Client, tokens *TokenM
 	}
 }
 
+// Register creates an account. The phone is stored as +7XXXXXXXXXX, so
+// "+7 700 ...", "8700..." and "7700..." are one account, not three.
 func (s *Service) Register(ctx context.Context, req RegisterRequest) (TokenResponse, error) {
-	exists, err := s.users.ExistsByPhone(ctx, req.Phone)
+	phone, ok := input.NormalizePhone(req.Phone)
+	if !ok {
+		return TokenResponse{}, ErrInvalidPhone
+	}
+
+	exists, err := s.users.ExistsByPhone(ctx, phone)
 	if err != nil {
 		return TokenResponse{}, err
 	}
@@ -54,7 +65,7 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (TokenRespo
 		locale = "ru"
 	}
 
-	user, err := s.users.Create(ctx, req.Phone, req.Name, locale, string(hash))
+	user, err := s.users.Create(ctx, phone, req.Name, locale, string(hash))
 	if err != nil {
 		return TokenResponse{}, err
 	}
@@ -62,8 +73,14 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (TokenRespo
 	return s.issueTokens(ctx, user.ID, user.Role)
 }
 
+// Login accepts the phone in any form Register does.
 func (s *Service) Login(ctx context.Context, req LoginRequest) (TokenResponse, error) {
-	user, err := s.users.GetByPhone(ctx, req.Phone)
+	phone, ok := input.NormalizePhone(req.Phone)
+	if !ok {
+		return TokenResponse{}, ErrInvalidPhone
+	}
+
+	user, err := s.users.GetByPhone(ctx, phone)
 	if errors.Is(err, store.ErrNotFound) {
 		return TokenResponse{}, ErrInvalidCredentials
 	}
