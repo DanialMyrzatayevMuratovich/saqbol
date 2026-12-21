@@ -145,6 +145,20 @@ void main() {
     expect(kk.privacyBody, contains('SaqBol тек мәтінді алады'));
   });
 
+  test('privacy texts say how long data is kept and that it can be deleted in the app', () {
+    expect(en.privacyBody, contains('kept for at most 12 months'));
+    expect(ru.privacyBody, contains('не дольше 12 месяцев'));
+    expect(kk.privacyBody, contains('12 айдан ұзақ сақталмайды'));
+    expect(en.privacyBody, contains('delete a message in History'));
+    expect(ru.privacyBody, contains('Сообщение можно удалить в истории'));
+    expect(kk.privacyBody, contains('Хабарламаны тарихта'));
+
+    // The consent page itself says it too.
+    expect(en.onbBody3, contains('kept for at most 12 months'));
+    expect(ru.onbBody3, contains('не дольше 12 месяцев'));
+    expect(kk.onbBody3, contains('12 айдан ұзақ сақталмайды'));
+  });
+
   test('the account deletion dialog lists what is deleted', () {
     for (final words in [
       (en, ['checked messages', 'call transcripts', 'feedback', 'consent records', 'cannot be undone']),

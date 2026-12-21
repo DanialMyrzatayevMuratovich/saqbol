@@ -264,11 +264,12 @@ class AppStrings {
   static const consentTextVersion = '2026-12-22';
 
   // The phone's recogniser (Google, Apple) may send the audio to its own
-  // servers; SaqBol itself only ever receives the recognised text.
+  // servers; SaqBol itself only ever receives the recognised text. The server
+  // deletes messages and call sessions after RETENTION_DAYS (365 by default).
   String get onbBody3 => _t(
-        'Чтобы проверить сообщение, SaqBol отправляет его текст на сервер SaqBol и сохраняет в вашей истории. Звонок SaqBol не записывает: речь в текст переводит сервис распознавания телефона (он может обрабатывать звук на своих серверах, например Google или Apple), а на сервер SaqBol уходит и хранится там только текст. SaqBol не передаёт ваши данные третьим лицам.',
-        'Хабарламаны тексеру үшін SaqBol оның мәтінін SaqBol серверіне жіберіп, тарихыңызда сақтайды. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады (ол дыбысты өз серверлерінде өңдеуі мүмкін, мысалы Google немесе Apple), ал SaqBol серверіне тек мәтін жіберіліп, сонда сақталады. SaqBol деректеріңізді үшінші тұлғаларға бермейді.',
-        "To check a message, SaqBol sends its text to the SaqBol server and keeps it in your history. SaqBol does not record calls: the phone's speech service turns speech into text (it may process the audio on its own servers, such as Google's or Apple's), and only the text is sent to the SaqBol server and stored there. SaqBol does not share your data with third parties.",
+        'Чтобы проверить сообщение, SaqBol отправляет его текст на сервер SaqBol и сохраняет в вашей истории. Звонок SaqBol не записывает: речь в текст переводит сервис распознавания телефона (он может обрабатывать звук на своих серверах, например Google или Apple), а на сервер SaqBol уходит и хранится там только текст. SaqBol не передаёт ваши данные третьим лицам. Сообщения и расшифровки звонков хранятся не дольше 12 месяцев, и в приложении можно в любой момент удалить сообщение или весь аккаунт.',
+        'Хабарламаны тексеру үшін SaqBol оның мәтінін SaqBol серверіне жіберіп, тарихыңызда сақтайды. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады (ол дыбысты өз серверлерінде өңдеуі мүмкін, мысалы Google немесе Apple), ал SaqBol серверіне тек мәтін жіберіліп, сонда сақталады. SaqBol деректеріңізді үшінші тұлғаларға бермейді. Хабарламалар мен қоңырау мәтіндері 12 айдан ұзақ сақталмайды, ал қолданбада кез келген уақытта хабарламаны немесе бүкіл аккаунтты өшіруге болады.',
+        "To check a message, SaqBol sends its text to the SaqBol server and keeps it in your history. SaqBol does not record calls: the phone's speech service turns speech into text (it may process the audio on its own servers, such as Google's or Apple's), and only the text is sent to the SaqBol server and stored there. SaqBol does not share your data with third parties. Messages and call transcripts are kept for at most 12 months, and you can delete a message or your whole account in the app at any time.",
       );
   String get onbConsent => _t(
         'Я согласен(на) на отправку текста сообщений и расшифровки звонков на проверку',
@@ -397,11 +398,11 @@ class AppStrings {
         'Find dangerous messages among the ones you already have',
       );
   // Calls are saved as call_sessions on the server; GET /history lists only
-  // checked messages.
+  // checked messages. The account can be deleted with the button under this text.
   String get privacyBody => _t(
-        'Текст проверяемых сообщений отправляется на сервер SaqBol, хранится там и показывается в вашей истории. Расшифровка разговора тоже хранится на сервере, но в истории пока не показывается. Запись звонка SaqBol не делает: речь в текст переводит сервис распознавания телефона, и он может обрабатывать звук на своих серверах (Google или Apple). SaqBol получает только текст.',
-        'Тексерілетін хабарламалардың мәтіні SaqBol серверіне жіберіледі, сонда сақталады және тарихыңызда көрсетіледі. Қоңыраудың мәтіні де серверде сақталады, бірақ тарихта әзірге көрсетілмейді. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады, ол дыбысты өз серверлерінде (Google немесе Apple) өңдеуі мүмкін. SaqBol тек мәтінді алады.',
-        "The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone's speech service turns speech into text and may process the audio on its own servers (Google's or Apple's). SaqBol receives only the text.",
+        'Текст проверяемых сообщений отправляется на сервер SaqBol, хранится там и показывается в вашей истории. Расшифровка разговора тоже хранится на сервере, но в истории пока не показывается. Запись звонка SaqBol не делает: речь в текст переводит сервис распознавания телефона, и он может обрабатывать звук на своих серверах (Google или Apple). SaqBol получает только текст. Сообщения и расшифровки звонков хранятся не дольше 12 месяцев. Сообщение можно удалить в истории, а аккаунт со всеми данными — кнопкой ниже.',
+        'Тексерілетін хабарламалардың мәтіні SaqBol серверіне жіберіледі, сонда сақталады және тарихыңызда көрсетіледі. Қоңыраудың мәтіні де серверде сақталады, бірақ тарихта әзірге көрсетілмейді. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады, ол дыбысты өз серверлерінде (Google немесе Apple) өңдеуі мүмкін. SaqBol тек мәтінді алады. Хабарламалар мен қоңырау мәтіндері 12 айдан ұзақ сақталмайды. Хабарламаны тарихта, ал аккаунтты барлық деректерімен төмендегі батырма арқылы өшіруге болады.',
+        "The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone's speech service turns speech into text and may process the audio on its own servers (Google's or Apple's). SaqBol receives only the text. Messages and call transcripts are kept for at most 12 months. You can delete a message in History; the button below deletes your account with all its data.",
       );
   String get androidOnly => _t('Только на Android', 'Тек Android-та', 'Android only');
   String get toggleTheme => _t('Сменить тему', 'Тақырыпты ауыстыру', 'Switch theme');
