@@ -43,6 +43,7 @@ services:
       SUSPICIOUS_THRESHOLD: "0.45"
       RATE_LIMIT_PER_MIN: "60"
       ADMIN_PHONES: ${ADMIN_PHONES:-}
+      CALL_WINDOW_CHARS: ${CALL_WINDOW_CHARS:-}
     ports:
       - "${BACKEND_BIND:-0.0.0.0}:${BACKEND_PORT:-8080}:8080"
     depends_on:

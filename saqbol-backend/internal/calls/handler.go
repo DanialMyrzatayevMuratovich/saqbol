@@ -15,10 +15,23 @@ type AnalyzeRequest struct {
 	Transcript string `json:"transcript" binding:"required,max=20000"`
 }
 
+// DefaultWindowRunes is how much of a live call transcript is classified after
+// each recognised phrase: about two to three minutes of speech. A scam call
+// names itself at the start and asks for the code a minute or two later; the
+// former 600 characters (under a minute) often put those cues in different
+// windows, so neither window looked like a scam.
+const DefaultWindowRunes = 2000
+
+const (
+	minWindowRunes = 200
+	maxWindowRunes = 20000 // the transcript limit of /call/analyze
+)
+
 type Handler struct {
-	service  *Service
-	tokens   *auth.TokenManager
-	upgrader websocket.Upgrader
+	service     *Service
+	tokens      *auth.TokenManager
+	upgrader    websocket.Upgrader
+	windowRunes int
 }
 
 func NewHandler(service *Service, tokens *auth.TokenManager) *Handler {
@@ -28,7 +41,25 @@ func NewHandler(service *Service, tokens *auth.TokenManager) *Handler {
 		upgrader: websocket.Upgrader{
 			CheckOrigin: func(r *http.Request) bool { return true },
 		},
+		windowRunes: DefaultWindowRunes,
 	}
+}
+
+// WithWindow sets how many characters of the live transcript are classified
+// (CALL_WINDOW_CHARS). Zero or a negative value keeps the default; other values
+// are kept between 200 and 20,000 characters.
+func (h *Handler) WithWindow(runes int) *Handler {
+	switch {
+	case runes <= 0:
+		h.windowRunes = DefaultWindowRunes
+	case runes < minWindowRunes:
+		h.windowRunes = minWindowRunes
+	case runes > maxWindowRunes:
+		h.windowRunes = maxWindowRunes
+	default:
+		h.windowRunes = runes
+	}
+	return h
 }
 
 func (h *Handler) RegisterHTTP(router gin.IRoutes) {
@@ -114,7 +145,7 @@ func (h *Handler) stream(c *gin.Context) {
 		transcript.WriteString(frame.Text)
 		transcript.WriteString(" ")
 
-		result, err := h.service.Classify(ctx, window(transcript.String()))
+		result, err := h.service.Classify(ctx, window(transcript.String(), h.windowRunes))
 		if err != nil {
 			continue
 		}
@@ -158,8 +189,8 @@ func (h *Handler) authenticate(c *gin.Context) string {
 	return claims.UserID
 }
 
-func window(text string) string {
-	const maxRunes = 600
+// window returns the last maxRunes characters of the transcript.
+func window(text string, maxRunes int) string {
 	runes := []rune(text)
 	if len(runes) <= maxRunes {
 		return text

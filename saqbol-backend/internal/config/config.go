@@ -23,6 +23,9 @@ type Config struct {
 	SuspiciousThreshold float64
 	AdminPhones         []string
 	RateLimitPerMin     int
+	// CallWindowChars is how many characters of a live call transcript are
+	// classified; 0 means the default of the calls package (2,000).
+	CallWindowChars int
 }
 
 func Load() (*Config, error) {
@@ -41,6 +44,7 @@ func Load() (*Config, error) {
 		SuspiciousThreshold: getEnvFloat("SUSPICIOUS_THRESHOLD", 0.45),
 		AdminPhones:         getEnvList("ADMIN_PHONES"),
 		RateLimitPerMin:     getEnvInt("RATE_LIMIT_PER_MIN", 60),
+		CallWindowChars:     getEnvInt("CALL_WINDOW_CHARS", 0),
 	}
 
 	if cfg.DatabaseURL == "" {
