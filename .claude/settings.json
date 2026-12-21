@@ -48,10 +48,10 @@
       "Bash(minikube version *)",
       "Bash(kubectl version *)",
       "Bash(minikube status *)",
-      "Bash(chmod +x \"/Users/danialmyrzatayev/Desktop/SaqBol /k8s/deploy.sh\")",
       "Bash(go test *)",
       "Bash(npm test *)",
-      "Bash(python3 scripts/pipeline.py *)",
+      "Bash(python3 scripts/pipeline.py run checks*)",
+      "Bash(python3 scripts/pipeline.py list*)",
       "Bash(python3 scripts/mailbox.py inbox*)",
       "Bash(python3 scripts/mailbox.py show *)",
       "Bash(python3 scripts/mailbox.py whoami)"

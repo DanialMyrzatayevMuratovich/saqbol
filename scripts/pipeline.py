@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import errno
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -79,6 +80,9 @@ def ml_python(root: Path) -> str:
     return sys.executable
 
 
+API_URL = re.compile(r"https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9._~/-]*)?")
+
+
 def pipelines(root: Path = ROOT, env: dict[str, str] | None = None) -> dict[str, Pipeline]:
     env = os.environ if env is None else env
     py = ml_python(root)
@@ -107,11 +111,15 @@ def pipelines(root: Path = ROOT, env: dict[str, str] | None = None) -> dict[str,
              timeout=1800),
     )
     api = env.get("API_BASE_URL", "")
+    # On Windows flutter is flutter.bat, and cmd.exe would read & | < > ^ in the
+    # argument as shell syntax; a value that is not a plain http(s) URL is refused.
+    api_probe = () if API_URL.fullmatch(api) else (py, "-c", "raise SystemExit(1)")
     apk = (
         Step("mobile:pub-get", ("flutter", "pub", "get"), "saqbol-mobile", needs=("flutter",),
              hint="install Flutter 3.41+"),
         Step("mobile:apk", ("flutter", "build", "apk", f"--dart-define=API_BASE_URL={api}"), "saqbol-mobile",
-             needs=("flutter",), hint="install Flutter 3.41+ and the Android SDK", timeout=1800),
+             needs=("flutter",), probe=api_probe, timeout=1800,
+             hint="API_BASE_URL must be a plain URL like http://10.0.2.2:8080; install Flutter 3.41+ and the Android SDK"),
     )
     return {
         "checks": Pipeline("checks", "vet, lint and test every app (run before opening a PR)", checks),

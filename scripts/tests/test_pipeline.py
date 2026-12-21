@@ -259,11 +259,20 @@ class DefinitionsTest(unittest.TestCase):
         self.assertTrue(ps["ml"].fail_fast)
         self.assertEqual(ps["apk"].required_env, ("API_BASE_URL",))
         self.assertIn("--dart-define=API_BASE_URL=http://10.0.2.2:8080", ps["apk"].steps[-1].cmd)
+        self.assertEqual(ps["apk"].steps[-1].probe, ())
         for p in ps.values():
             names = [s.name for s in p.steps]
             self.assertEqual(len(names), len(set(names)), p.name)
             for s in p.steps:
                 self.assertTrue((pl.ROOT / s.cwd).is_dir(), s.name)
+
+    def test_apk_refuses_an_api_url_with_shell_characters(self):
+        for bad in ("http://10.0.2.2:8080&calc", "http://a b", "http://x|y", "ftp://10.0.2.2", "10.0.2.2:8080"):
+            step = pl.pipelines(pl.ROOT, env={"API_BASE_URL": bad})["apk"].steps[-1]
+            self.assertNotEqual(step.probe, (), bad)
+            self.assertFalse(pl.probe_ok(step.probe, pl.ROOT), bad)
+        for good in ("http://10.0.2.2:8080", "https://saqbol.example.kz/api", "http://192.168.1.5:8080/"):
+            self.assertEqual(pl.pipelines(pl.ROOT, env={"API_BASE_URL": good})["apk"].steps[-1].probe, (), good)
 
     def test_cli_rejects_unknown_pipeline_and_missing_env(self):
         self.assertEqual(pl.main(["run", "nope"]), 2)
