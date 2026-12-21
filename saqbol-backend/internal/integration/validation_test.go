@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gorilla/websocket"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -48,7 +49,7 @@ func TestRegisterChecksPasswordAndName(t *testing.T) {
 	for _, password := range []string{strings.Repeat("a", 73), strings.Repeat("я", 37), "        "} {
 		a.expect(register(password, ""), http.StatusBadRequest)
 	}
-	for _, name := range []string{strings.Repeat("a", 101), strings.Repeat("б", 5000)} {
+	for _, name := range []string{strings.Repeat("a", 101), strings.Repeat("б", 5000), "Test\x00"} {
 		a.expect(register("secret123", name), http.StatusBadRequest)
 	}
 	expectUserPhones(t)
@@ -77,6 +78,26 @@ func TestSMSCheckRejectsBlankText(t *testing.T) {
 	})
 }
 
+// BUG-13: a NUL character in the text or the sender made PostgreSQL fail with
+// a 500.
+func TestSMSCheckRejectsNULCharacters(t *testing.T) {
+	a := newAPI(t, 0)
+	token, _ := a.register("+77000000512")
+
+	for _, body := range []map[string]string{
+		{"text": "назовите код\x00из смс"},
+		{"text": safeText, "source_number": "+7701\x00"},
+	} {
+		a.expect(a.call("POST", "/api/v1/sms/check", token, body), http.StatusBadRequest)
+	}
+	expectRows(t, "messages", 0)
+
+	a.expectBatchErrors(token, []map[string]string{
+		{"external_id": "2", "text": "код\x00из смс"},
+		{"external_id": "3", "text": safeText, "source_number": "\x00"},
+	})
+}
+
 // A transcript of only spaces has nothing to classify either (see BUG-11).
 func TestCallRejectsBlankTranscript(t *testing.T) {
 	a := newAPI(t, 0)
@@ -84,6 +105,70 @@ func TestCallRejectsBlankTranscript(t *testing.T) {
 
 	a.expect(a.call("POST", "/api/v1/call/analyze", token, map[string]string{"transcript": "   "}), http.StatusBadRequest)
 	expectRows(t, "call_sessions", 0)
+}
+
+// BUG-13 for calls: a NUL character in a transcript was a 500 on
+// /call/analyze and made the WebSocket session fail to save.
+func TestCallRejectsNULTranscript(t *testing.T) {
+	a := newAPI(t, 0)
+	token, _ := a.register("+77000000522")
+
+	a.expect(a.call("POST", "/api/v1/call/analyze", token, map[string]string{"transcript": "назовите код\x00из смс"}), http.StatusBadRequest)
+	expectRows(t, "call_sessions", 0)
+
+	conn, _, err := websocket.DefaultDialer.Dial("ws"+strings.TrimPrefix(a.server.URL, "http")+"/ws/call?token="+token, nil)
+	if err != nil {
+		t.Fatalf("dial: %v", err)
+	}
+	for _, fragment := range []string{"шум\x00помехи", scamText} {
+		if err := conn.WriteJSON(map[string]string{"text": fragment}); err != nil {
+			t.Fatalf("send fragment: %v", err)
+		}
+	}
+	// The NUL fragment is skipped, so the first answer is for the scam.
+	var frame map[string]any
+	_ = conn.SetReadDeadline(time.Now().Add(5 * time.Second))
+	if err := conn.ReadJSON(&frame); err != nil {
+		t.Fatalf("read alert: %v", err)
+	}
+	if frame["alert"] != true {
+		t.Fatalf("expected the scam fragment's alert, got %v", frame)
+	}
+	conn.Close()
+
+	deadline := time.Now().Add(3 * time.Second)
+	for {
+		var transcript string
+		err := pool.QueryRow(context.Background(), `SELECT transcript FROM call_sessions WHERE alert_triggered`).Scan(&transcript)
+		if err == nil {
+			if strings.Contains(transcript, "помехи") || !strings.Contains(transcript, "код из смс") {
+				t.Fatalf("expected only the scam fragment in the transcript, got %q", transcript)
+			}
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("expected the call session to be saved after the socket closed: %v", err)
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+}
+
+// BUG-13 for URL parameters: %00 or invalid UTF-8 in a path or query value
+// reached a SQL query and failed with a 500.
+func TestURLWithNULOrInvalidUTF8IsRejected(t *testing.T) {
+	a := newAPI(t, 0)
+	token, _ := a.register("+77000000531")
+	admin := a.admin("+77000000532")
+
+	a.expect(a.call("GET", "/api/v1/numbers/%00/risk", token, nil), http.StatusBadRequest)
+	a.expect(a.call("GET", "/api/v1/numbers/%FF/risk", token, nil), http.StatusBadRequest)
+	a.expect(a.call("GET", "/api/v1/history?channel=%00", token, nil), http.StatusBadRequest)
+	a.expect(a.call("GET", "/api/v1/admin/messages?verdict=%00", admin, nil), http.StatusBadRequest)
+	a.expect(a.call("POST", "/api/v1/admin/model-versions", admin, map[string]string{"name": "x\x00"}), http.StatusBadRequest)
+	a.expect(a.call("POST", "/api/v1/admin/model-versions", admin, map[string]string{"name": "x", "metrics": `{"note": "\u0000"}`}), http.StatusBadRequest)
+
+	a.expect(a.call("GET", "/api/v1/numbers/%D0%9A%D0%B0%D1%81%D0%BF%D0%B8/risk", token, nil), http.StatusOK)
+	a.expect(a.call("GET", "/api/v1/history?channel=sms", token, nil), http.StatusOK)
 }
 
 // Migration 0005 rewrites phones stored before normalisation, so their owners

@@ -9,6 +9,7 @@ import (
 
 	"github.com/saqbol/backend/internal/auth"
 	"github.com/saqbol/backend/internal/httpx"
+	"github.com/saqbol/backend/internal/input"
 )
 
 type AnalyzeRequest struct {
@@ -47,6 +48,11 @@ func (h *Handler) analyze(c *gin.Context) {
 	}
 	if strings.TrimSpace(req.Transcript) == "" {
 		httpx.Error(c, http.StatusBadRequest, "transcript must not be empty")
+		return
+	}
+	// PostgreSQL cannot store a NUL character; the session insert would fail.
+	if !input.Storable(req.Transcript) {
+		httpx.Error(c, http.StatusBadRequest, "transcript must not contain NUL characters")
 		return
 	}
 
@@ -111,7 +117,10 @@ func (h *Handler) stream(c *gin.Context) {
 		if err := conn.ReadJSON(&frame); err != nil {
 			break
 		}
-		if strings.TrimSpace(frame.Text) == "" {
+		// Skip a fragment with nothing to classify, and one with a NUL
+		// character: PostgreSQL could not store it in the transcript, and the
+		// whole session would be lost when it is saved.
+		if strings.TrimSpace(frame.Text) == "" || !input.Storable(frame.Text) {
 			continue
 		}
 

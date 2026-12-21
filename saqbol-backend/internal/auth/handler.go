@@ -93,5 +93,5 @@ func (h *Handler) refresh(c *gin.Context) {
 
 // isInvalidInput reports whether err is input the client has to correct.
 func isInvalidInput(err error) bool {
-	return errors.Is(err, ErrInvalidPhone) || errors.Is(err, ErrInvalidPassword)
+	return errors.Is(err, ErrInvalidPhone) || errors.Is(err, ErrInvalidPassword) || errors.Is(err, ErrInvalidName)
 }

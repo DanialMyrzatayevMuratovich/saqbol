@@ -5,6 +5,7 @@ package input
 import (
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 // NormalizePhone returns a Kazakhstan phone number in the one form the backend
@@ -38,4 +39,18 @@ func NormalizePhone(raw string) (phone string, ok bool) {
 		}
 	}
 	return "+7" + national, true
+}
+
+// Storable reports whether every value is text PostgreSQL can store and
+// compare: valid UTF-8 without NUL characters. Anything else fails inside the
+// database and would come back as a 500. JSON decoding already replaces
+// invalid UTF-8, but a NUL still arrives as \u0000, and URL parameters can
+// carry any byte.
+func Storable(values ...string) bool {
+	for _, value := range values {
+		if !utf8.ValidString(value) || strings.ContainsRune(value, 0) {
+			return false
+		}
+	}
+	return true
 }

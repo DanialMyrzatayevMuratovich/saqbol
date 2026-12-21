@@ -3,10 +3,12 @@ package admin
 import (
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
 	"github.com/saqbol/backend/internal/httpx"
+	"github.com/saqbol/backend/internal/input"
 	"github.com/saqbol/backend/internal/store"
 )
 
@@ -71,6 +73,11 @@ func (h *Handler) createModelVersion(c *gin.Context) {
 	var req createModelVersionRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		httpx.Error(c, http.StatusBadRequest, err.Error())
+		return
+	}
+	// PostgreSQL stores neither a NUL character in text nor \u0000 in jsonb.
+	if !input.Storable(req.Name, req.Metrics) || strings.Contains(req.Metrics, `\u0000`) {
+		httpx.Error(c, http.StatusBadRequest, "name and metrics must not contain NUL characters")
 		return
 	}
 

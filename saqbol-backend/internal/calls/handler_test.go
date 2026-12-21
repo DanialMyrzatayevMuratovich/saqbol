@@ -21,8 +21,9 @@ func TestAnalyzeRejectsBadTranscriptWith400(t *testing.T) {
 	NewHandler(NewService(nil, nil, 0.8), nil).RegisterHTTP(router)
 
 	for name, transcript := range map[string]string{
-		"spaces only": "   ",
-		"line breaks": "\n\n\t",
+		"spaces only":     "   ",
+		"line breaks":     "\n\n\t",
+		"NUL in the text": "назовите код\x00из смс",
 	} {
 		t.Run(name, func(t *testing.T) {
 			body, _ := json.Marshal(map[string]string{"transcript": transcript})

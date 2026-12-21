@@ -38,3 +38,22 @@ func TestNormalizePhone(t *testing.T) {
 		}
 	}
 }
+
+func TestStorable(t *testing.T) {
+	cases := []struct {
+		values []string
+		ok     bool
+	}{
+		{nil, true},
+		{[]string{""}, true},
+		{[]string{"Привет", "Сәлем", "+77015550111"}, true},
+		{[]string{"a\x00b"}, false},
+		{[]string{"ok", "\x00"}, false},
+		{[]string{"\xff"}, false},
+	}
+	for _, tc := range cases {
+		if got := Storable(tc.values...); got != tc.ok {
+			t.Errorf("Storable(%q) = %v, want %v", tc.values, got, tc.ok)
+		}
+	}
+}

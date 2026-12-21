@@ -21,6 +21,7 @@ var (
 	// Input the client has to correct; the handler answers 400 with the text.
 	ErrInvalidPhone    = errors.New("phone must be a Kazakhstan number: +7, 8 or 7 and 10 digits")
 	ErrInvalidPassword = errors.New("password must be at most 72 bytes and not only spaces")
+	ErrInvalidName     = errors.New("name must not contain NUL characters")
 )
 
 // maxPasswordBytes is the bcrypt limit: longer passwords are refused, not cut.
@@ -54,6 +55,9 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (TokenRespo
 	}
 	if len(req.Password) > maxPasswordBytes || strings.TrimSpace(req.Password) == "" {
 		return TokenResponse{}, ErrInvalidPassword
+	}
+	if !input.Storable(req.Name) {
+		return TokenResponse{}, ErrInvalidName
 	}
 
 	exists, err := s.users.ExistsByPhone(ctx, phone)

@@ -36,6 +36,7 @@ func TestAuthRejectsBadInputWith400(t *testing.T) {
 		{"password of 37 Cyrillic letters (74 bytes)", "/auth/register", register("+77000000001", strings.Repeat("я", 37), "", "")},
 		{"password of spaces only", "/auth/register", register("+77000000001", "        ", "", "")},
 		{"name of 5000 characters", "/auth/register", register("+77000000001", "secret123", strings.Repeat("a", 5000), "")},
+		{"name with a NUL character", "/auth/register", register("+77000000001", "secret123", "a\x00b", "")},
 		{"unknown locale", "/auth/register", register("+77000000001", "secret123", "", strings.Repeat("x", 600))},
 		{"login phone is any text", "/auth/login", map[string]string{"phone": "hello", "password": "secret123"}},
 	}

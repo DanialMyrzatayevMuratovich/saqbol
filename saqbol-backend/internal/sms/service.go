@@ -54,7 +54,7 @@ func (s *Service) CheckBatch(ctx context.Context, userID string, req BatchCheckR
 }
 
 func (s *Service) Check(ctx context.Context, userID string, req CheckRequest) (CheckResponse, error) {
-	if err := validate(req.Text); err != nil {
+	if err := validate(req.Text, req.SourceNumber); err != nil {
 		return CheckResponse{}, err
 	}
 
