@@ -29,6 +29,7 @@ class DashboardScreen extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
         children: [
           _StatusHero(
+            supported: ref.watch(guardSupportedProvider),
             smsOn: guard.watching,
             callsOn: guard.callGuard,
             strings: strings,
@@ -89,8 +90,17 @@ class DashboardScreen extends ConsumerWidget {
 }
 
 class _StatusHero extends StatelessWidget {
-  const _StatusHero({required this.smsOn, required this.callsOn, required this.strings, required this.onTurnOn});
+  const _StatusHero({
+    required this.supported,
+    required this.smsOn,
+    required this.callsOn,
+    required this.strings,
+    required this.onTurnOn,
+  });
 
+  /// False off Android, where there is nothing to turn on: the hero then says
+  /// why instead of reporting protection as off.
+  final bool supported;
   final bool smsOn;
   final bool callsOn;
   final AppStrings strings;
@@ -102,9 +112,18 @@ class _StatusHero extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final full = smsOn && callsOn;
     final none = !smsOn && !callsOn;
-    final title = full ? strings.protectedTitle : (none ? strings.offTitle : strings.partialTitle);
-    final body = full ? strings.protectedBody : (none ? strings.offBody : strings.partialBody);
-    final statusColor = full ? c.safe : c.suspicious;
+    final String title;
+    final String body;
+    if (!supported) {
+      title = strings.manualChecksTitle;
+      body = strings.guardAndroidOnlyBody;
+    } else {
+      title = full ? strings.protectedTitle : (none ? strings.offTitle : strings.partialTitle);
+      body = full ? strings.protectedBody : (none ? strings.offBody : strings.partialBody);
+    }
+    final calm = full || !supported;
+    final statusColor = full ? c.safe : (supported ? c.suspicious : c.accent);
+    final statusIcon = full ? Icons.check_circle_rounded : (supported ? Icons.error_rounded : Icons.info_rounded);
 
     return Card(
       child: Padding(
@@ -114,7 +133,7 @@ class _StatusHero extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                boxShadow: [BoxShadow(color: (full ? c.accent : c.suspicious).withValues(alpha: 0.30), blurRadius: 60, spreadRadius: 2)],
+                boxShadow: [BoxShadow(color: (calm ? c.accent : c.suspicious).withValues(alpha: 0.30), blurRadius: 60, spreadRadius: 2)],
               ),
               child: const SaqHeroShield(size: 150),
             ),
@@ -122,14 +141,14 @@ class _StatusHero extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(full ? Icons.check_circle_rounded : Icons.error_rounded, color: statusColor, size: 22),
+                Icon(statusIcon, color: statusColor, size: 22),
                 const SizedBox(width: Gap.s),
                 Flexible(child: Text(title, textAlign: TextAlign.center, style: text.headlineSmall)),
               ],
             ),
             const SizedBox(height: Gap.xs),
             Text(body, textAlign: TextAlign.center, style: text.bodyMedium?.copyWith(color: c.muted)),
-            if (!full) ...[
+            if (supported && !full) ...[
               const SizedBox(height: Gap.l),
               FilledButton.icon(onPressed: onTurnOn, icon: const Icon(Icons.shield_rounded), label: Text(strings.turnOn)),
             ],

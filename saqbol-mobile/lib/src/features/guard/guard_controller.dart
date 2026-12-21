@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
@@ -67,7 +68,11 @@ class GuardController extends Notifier<GuardState> {
   @override
   GuardState build() => const GuardState();
 
+  /// Off Android the SMS methods below do nothing: there is no SMS access.
+  bool get _unsupported => !ref.read(guardSupportedProvider);
+
   Future<void> requestPermission() async {
+    if (_unsupported) return;
     final reader = ref.read(smsReaderProvider);
     final granted = await reader.requestPermissions();
     state = state.copyWith(
@@ -78,6 +83,7 @@ class GuardController extends Notifier<GuardState> {
   /// Permission can be granted or revoked in system settings while the app is
   /// alive, so this both raises and clears [GuardStatus.needsPermission].
   Future<void> refreshPermission() async {
+    if (_unsupported) return;
     final granted = await ref.read(smsReaderProvider).hasPermission();
     if (!granted) {
       state = state.copyWith(status: GuardStatus.needsPermission);
@@ -89,6 +95,7 @@ class GuardController extends Notifier<GuardState> {
   /// Reads the inbox and classifies it in batches, publishing progress as it
   /// goes so a few hundred messages do not look like a frozen screen.
   Future<void> scanInbox({int limit = 200}) async {
+    if (_unsupported) return;
     final reader = ref.read(smsReaderProvider);
     if (!await reader.hasPermission()) {
       state = state.copyWith(status: GuardStatus.needsPermission);
@@ -145,6 +152,7 @@ class GuardController extends Notifier<GuardState> {
   /// Starts watching for new messages. Foreground arrivals are checked here;
   /// background ones go through [handleBackgroundSms] in its own isolate.
   Future<void> startWatching() async {
+    if (_unsupported) return;
     final reader = ref.read(smsReaderProvider);
     if (!await reader.hasPermission()) {
       state = state.copyWith(status: GuardStatus.needsPermission);
@@ -163,6 +171,7 @@ class GuardController extends Notifier<GuardState> {
   /// Starts the SMS listener again after a restart if the user had turned it on
   /// and the permission is still granted. Also refreshes the call-screening role.
   Future<void> restore() async {
+    if (_unsupported) return;
     await refreshCallGuard();
     if (state.watching) return;
     if (!await ref.read(guardPrefsProvider).isSmsGuardOn()) return;
@@ -206,6 +215,10 @@ class GuardController extends Notifier<GuardState> {
     }
   }
 }
+
+/// SMS access and call screening exist on Android only: iOS gives apps no
+/// access to SMS or incoming calls. Tests override it to act as an iPhone.
+final guardSupportedProvider = Provider<bool>((ref) => !kIsWeb && defaultTargetPlatform == TargetPlatform.android);
 
 final guardControllerProvider =
     NotifierProvider<GuardController, GuardState>(GuardController.new);

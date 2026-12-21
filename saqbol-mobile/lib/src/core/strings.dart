@@ -266,6 +266,14 @@ class AppStrings {
         'SMS автотексеруін және қоңырау тексеруін қосыңыз',
         'Turn on automatic SMS and call checks',
       );
+  // iOS (and the web) give apps no SMS or call access: shown instead of the
+  // protection status, which could never become "on" there.
+  String get manualChecksTitle => _t('Проверка по запросу', 'Сұраныс бойынша тексеру', 'Checks on request');
+  String get guardAndroidOnlyBody => _t(
+        'Автопроверка SMS и звонков работает только на Android: iOS не даёт приложениям доступа к SMS и входящим звонкам. На iPhone вставьте подозрительное сообщение, чтобы проверить его, или проанализируйте звонок по громкой связи.',
+        'SMS пен қоңырауларды автотексеру тек Android-та жұмыс істейді: iOS қолданбаларға SMS пен кіріс қоңырауларға рұқсат бермейді. iPhone-да күдікті хабарламаны тексеру үшін оны қойыңыз немесе қоңырауды динамик арқылы талдаңыз.',
+        'Automatic SMS and call checks work on Android only: iOS gives apps no access to SMS or incoming calls. On iPhone, paste a suspicious message to check it, or analyse a call on speaker.',
+      );
   String get turnOn => _t('Включить', 'Қосу', 'Turn on');
   String get statsTitle => _t('За 7 дней', 'Соңғы 7 күн', 'Last 7 days');
   String get statChecked => _t('Проверено', 'Тексерілді', 'Checked');

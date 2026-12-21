@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,9 +19,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBindingObserver {
-  /// SMS access and call screening exist on Android only.
-  bool get _android => defaultTargetPlatform == TargetPlatform.android;
-
   @override
   void initState() {
     super.initState();
@@ -44,7 +40,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
   }
 
   void _refresh() {
-    if (!_android || !mounted) return;
+    if (!mounted || !ref.read(guardSupportedProvider)) return;
     final controller = ref.read(guardControllerProvider.notifier);
     controller.refreshPermission();
     controller.refreshCallGuard();
@@ -55,6 +51,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     final strings = ref.watch(stringsProvider);
     final guard = ref.watch(guardControllerProvider);
     final controller = ref.read(guardControllerProvider.notifier);
+    // SMS access and call screening exist on Android only.
+    final android = ref.watch(guardSupportedProvider);
     final c = context.saq;
     final text = Theme.of(context).textTheme;
 
@@ -77,7 +75,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           ],
         ),
         _SectionTitle(strings.sectionProtection),
-        if (_android && guard.status == GuardStatus.needsPermission) ...[
+        if (!android) ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Gap.l),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _IconBubble(icon: Icons.info_rounded, color: c.accent),
+                  const SizedBox(width: Gap.l),
+                  Expanded(child: Text(strings.guardAndroidOnlyBody, style: text.bodyMedium)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: Gap.s),
+        ],
+        if (android && guard.status == GuardStatus.needsPermission) ...[
           _PermissionCard(
             strings: strings,
             onGrant: controller.requestPermission,
@@ -90,7 +104,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           title: strings.guardWatchTitle,
           subtitle: strings.guardWatchSubtitle,
           on: guard.watching,
-          available: _android,
+          available: android,
           strings: strings,
           // Once registered, the platform listener cannot be detached, so this
           // only ever turns on; it shows a badge instead of a locked switch.
@@ -102,11 +116,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           title: strings.guardCallTitle,
           subtitle: strings.guardCallSubtitle,
           on: guard.callGuard,
-          available: _android,
+          available: android,
           strings: strings,
           onTurnOn: controller.enableCallGuard,
         ),
-        if (_android) ...[
+        if (android) ...[
           const SizedBox(height: Gap.s),
           Card(
             clipBehavior: Clip.antiAlias,

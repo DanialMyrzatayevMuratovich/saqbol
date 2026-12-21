@@ -66,6 +66,8 @@ void main() {
       en.protectedBody,
       en.partialBody,
       en.offBody,
+      en.manualChecksTitle,
+      en.guardAndroidOnlyBody,
       en.checkMessageCtaBody,
       en.noThreats,
       en.checkIntro,
