@@ -28,7 +28,7 @@ All screenshots: [`screen/`](screen/README.md).
 | Delete a checked message or the whole account; the server keeps a record of consent; data older than 12 months is deleted | App, API | ✅ works (NFR-12, NFR-13) |
 | Interface in Kazakh, Russian and English | App | ✅ works |
 | Admin dashboard: statistics, flagged messages (phones masked), model versions | Web | ✅ works |
-| iPhone | App | ✅ builds in CI; SMS check by pasting, history, live call analysis through Apple speech recognition. No SMS inbox or call screening: iOS gives apps no access to SMS or incoming calls |
+| iPhone | App | 🟡 code ready: SMS check by pasting, history, live call analysis through Apple speech recognition; the iOS build job in CI and a run on an iPhone are pending. No SMS inbox or call screening: iOS gives apps no access to SMS or incoming calls |
 
 ## How it works
 
@@ -108,7 +108,8 @@ Before exposing the API to the internet read the security notes in [CLAUDE.md](C
 | Web dashboard | `cd saqbol-web && npm run lint && npm test && npm run build` |
 
 [GitHub Actions](https://github.com/DanialMyrzatayevMuratovich/saqbol/actions) runs the backend
-(with the integration tests), ML, mobile, web and iOS-simulator builds on every pull request. Test
+(with the integration tests), ML, mobile and web checks on every pull request, and an iOS-simulator
+build for changes in the app. Test
 plan, cases and results: [verification plan](docs/09-verification-plan.md),
 [acceptance tests](docs/14-acceptance-and-backlog.md).
 
