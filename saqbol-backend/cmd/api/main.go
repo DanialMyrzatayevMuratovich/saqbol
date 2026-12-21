@@ -88,7 +88,7 @@ func run() error {
 		Numbers: numbers.NewHandler(dataStore),
 		Reports: reports.NewHandler(dataStore),
 		History: history.NewHandler(dataStore),
-		Calls:   calls.NewHandler(callsService, tokens),
+		Calls:   calls.NewHandler(callsService, tokens).WithWindow(cfg.CallWindowChars),
 		Admin:   admin.NewHandler(dataStore),
 	}
 
