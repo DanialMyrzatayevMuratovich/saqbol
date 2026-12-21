@@ -1,119 +1,74 @@
-# SaqBol
+# SaqBol — scam SMS and call detection for Kazakh and Russian
 
-**SaqBol** (*сақ бол*, Kazakh for "stay alert") is a research prototype for detecting fraudulent
-SMS and telephone calls in **Kazakh and Russian**. It classifies message/transcript text and
-provides a risk verdict, category, matched trigger phrases where available, and advice.
-Kazakh live-speech recognition is a project target, not a verified capability: the current
-mobile speech path requests the Russian locale. [Implementation and evidence status](docs/implementation-evidence.md).
+**SaqBol** (*сақ бол*, Kazakh for "stay alert") checks SMS and phone-call speech for fraud in
+**Kazakh and Russian**. It gives a verdict (safe / suspicious / scam), the scheme (fake bank, fake
+delivery, relative in trouble…), the words that triggered it, and advice on what to do.
 
-Diploma project, Software Engineering
+Diploma project, Software Engineering, Astana IT University · Team: Danial Myrzatayev,
+Asylbek Abdibay · Supervisor: Zhibek Nurzhanovna Sarsenova
 
-## Problem
+| Check an SMS | Kazakh SMS | Live call alert | Admin dashboard |
+|---|---|---|---|
+| <img src="screen/app-dark/07-check-sms-ru-result.png" width="200"> | <img src="screen/app-dark/09-check-sms-kk-result.png" width="200"> | <img src="screen/app-dark/11-call-alert.png" width="200"> | <img src="screen/web/02-dashboard.png" width="320"> |
 
-Internet and phone fraud is about one in five registered crimes in Kazakhstan: 28.9 thousand cases
-in 2025. The most common scheme is a call or message in the name of a bank
-([sources](docs/02-relevance-evidence.md#21-published-statistics-for-kazakhstan)). Existing
-protection differs in its use of number reputation, message/call content, language support and
-regional availability ([comparison](docs/04-existing-systems-comparison.md)). The reviewed sources
-do not establish a sufficiently large, documented corpus of authentic Kazakh/Russian fraud SMS
-for this project's evaluation; a published 189-message pilot does exist
-([literature review](docs/03-literature-review.md)).
+All screenshots: [`screen/`](screen/README.md).
 
-**Target users:** people in Kazakhstan who receive SMS and calls in Kazakh and/or Russian,
-especially older people and the relatives who help them; administrators who monitor detection
-quality.
+## What it does
 
-**Expected outcomes:** a working mobile app + backend + ML service + web dashboard; a corpus of
-real Kazakh/Russian scam messages; an experimental comparison of a TF-IDF baseline and a
-fine-tuned XLM-RoBERTa on real data; a real-time call-analysis pipeline with measured latency.
+| Feature | Where | State |
+|---|---|---|
+| Check a pasted or shared SMS: verdict, probability, scheme, highlighted trigger words, advice | App, API | ✅ works |
+| Kazakh, Russian and mixed text; Latin look-alike letters restored before the check (`Kаspi` with a Latin `a`) | ML service | ✅ works |
+| Rules for real schemes: fake bank or delivery, relative in trouble, investments, `.apk` files, look-alike domains | ML service | ✅ works |
+| Sender-number reputation from users' checks and feedback (each user counts once) | API | ✅ works |
+| Android: scan the SMS inbox and check incoming SMS automatically | App | ✅ emulator; physical phone pending |
+| Android: warning on an incoming call from a risky number (call screening) | App | ✅ emulator; physical phone pending |
+| Live call analysis on speakerphone: speech → text by the phone's recogniser → risk of the last 2,000 characters after every phrase → alert with vibration | App, API | ✅ code and tests; Kazakh when the phone offers a Kazakh recogniser, otherwise Russian with a note on screen. Physical-phone check pending |
+| Feedback on a verdict, history of checks | App, API | ✅ works |
+| Delete a checked message or the whole account; the server keeps a record of consent; data older than 12 months is deleted | App, API | ✅ works (NFR-12, NFR-13) |
+| Interface in Kazakh, Russian and English | App | ✅ works |
+| Admin dashboard: statistics, flagged messages (phones masked), model versions | Web | ✅ works |
+| iPhone | App | ✅ builds in CI; SMS check by pasting, history, live call analysis through Apple speech recognition. No SMS inbox or call screening: iOS gives apps no access to SMS or incoming calls |
 
-## Team
-
-| Member | Responsibilities |
-|---|---|
-| **Danial Myrzatayev** (SE-2412) | Team lead; backend (Go); ML service and experiments; infrastructure and CI; architecture and documentation |
-| **Asylbek Abdibay** (SE-2427) | Mobile app (Flutter) features; web dashboard; user research and usability testing; real-data collection; device testing; code review |
-
-**Supervisor:** Zhibek Nurzhanovna Sarsenova
-
-**Supervisor review:** [written feedback and response log](docs/11-supervisor-feedback.md),
-recorded on 24 October 2026 after submission. The supervisor recommends a grade of "good";
-user-research evidence remains incomplete. This is not a final committee grade.
-
-## Links
-
-- **YouTrack:** [project SAQ](https://saqbol.youtrack.cloud/issues/SAQ) · [Kanban board](https://saqbol.youtrack.cloud/agiles/204-1/current).
-  Open to guests in read-only mode: tasks, comments and the board can be viewed without an account
-  or sign-in; creating or editing tasks requires a team account.
-- **Documentation:** [docs/](docs/README.md): proposal, relevance evidence, literature review,
-  system and technology comparisons, requirements, architecture, prototype, verification plan,
-  project management, supervisor feedback
-- **Diagrams:** [diagrams/](diagrams/README.md), PlantUML sources and SVG/PNG exports
-
-## Scope
-
-**In scope:** classification of SMS text (Kazakh, Russian, mixed) into safe / suspicious / scam,
-with category, trigger phrases and advice; sender-number reputation; Android inbox scan, incoming-SMS
-check and call screening; live call analysis via speakerphone and the OS speech-recognition service;
-feedback and history; Kazakh/Russian interface; admin web dashboard.
-
-The app sends recognised text to the SaqBol backend. The OS recogniser may use a remote service;
-the implementation does not enforce offline recognition. Kazakh text classification and a Kazakh
-interface must be assessed separately from Kazakh speech recognition.
-
-**Out of scope:** intercepting call audio, automatic SMS reading on iOS, voice deepfakes, messengers,
-integration with real banks or operators, blocking messages or calls.
-Details: [proposal §1.6](docs/01-project-proposal.md#16-scope).
-
-## Status (December 2026)
-
-| Part | Status |
-|---|---|
-| Backend: auth, SMS check (single and batch), reputation, feedback, history, admin, WebSocket call stream | ✅ implemented |
-| ML: TF-IDF + LogReg baseline with rule engine (gRPC + REST) | ✅ implemented; XLM-RoBERTa planned |
-| Mobile: SMS check, guard, live call analysis, message history | Prototype code available; speech uses `ru_RU` in `main`; Kazakh speech and physical-device behavior remain unverified |
-| Web dashboard: metrics, flagged messages, model versions | ✅ implemented |
-| Data in the reviewed `main` baseline | 2,248 rows: 2,020 template examples + 184 student-project examples + 44 team-authored seeds. The 228 original examples are not verified received SMS |
-| ML branch data | 4,457 rows after adding 2,209 deduplicated English translations; separate, unmerged snapshot ([versions](docs/implementation-evidence.md#dataset-provenance-and-versions)) |
-| Detection quality on real received SMS | Not established. The reported 0.511 recall is an exploratory result on the 228 course/seed examples, not real-world recall ([details](docs/09-verification-plan.md#93-current-baseline)) |
-| User evidence | Three informal conversations recorded ([details](docs/02-relevance-evidence.md#234-findings)); structured interviews with relatives and young adults are planned |
-| Supervisor feedback | Written review received in October 2026: [transcription and decisions](docs/11-supervisor-feedback.md) |
-
-## Architecture
+## How it works
 
 ![Components](diagrams/export/component.svg)
 
-Clients talk only to the backend. The backend calls the ML service over gRPC.
+The app and the dashboard call only the Go backend. The backend stores data in PostgreSQL, limits
+requests with Redis and calls the Python ML service over gRPC. The ML service restores disguised
+letters, runs a rule engine and a TF-IDF + logistic-regression model, and returns the higher
+probability with the reasons. During a call the phone's own speech recogniser turns speech into
+text; SaqBol sends and stores text only, never audio.
 
-| App | Stack | Purpose |
-|---|---|---|
-| [`saqbol-backend`](saqbol-backend) | Go, Gin, pgx, Redis, gRPC, JWT | REST + WebSocket API, business logic, number reputation |
-| [`saqbol-ml`](saqbol-ml) | Python, scikit-learn, FastAPI, gRPC; Transformers (XLM-R, planned) | Scam classifier (KZ/RU) and explanation |
-| [`saqbol-mobile`](saqbol-mobile) | Flutter, Riverpod, Dio, Kotlin (Android call screening) | SMS check, protection, live call analysis |
-| [`saqbol-web`](saqbol-web) | Next.js, TypeScript, Tailwind, Recharts | Admin dashboard |
-| Data | PostgreSQL, Redis | Persistent data; rate limiting |
-| Ops | Docker Compose, Kubernetes / k3s, GitHub Actions | Deployment and CI |
+| Part | Stack |
+|---|---|
+| [`saqbol-backend`](saqbol-backend) | Go 1.25, Gin, pgx, Redis, gRPC, JWT |
+| [`saqbol-ml`](saqbol-ml) | Python, scikit-learn, FastAPI, gRPC |
+| [`saqbol-mobile`](saqbol-mobile) | Flutter (Android, iOS), Riverpod, Dio, Kotlin for Android call screening |
+| [`saqbol-web`](saqbol-web) | Next.js, TypeScript, Tailwind, Recharts |
+| Ops | Docker Compose, k3s / Kubernetes, GitHub Actions |
 
-Why these technologies: [technology comparison](docs/05-technology-comparison.md).
+Why these choices: [technology comparison](docs/05-technology-comparison.md) and
+[architecture decisions](docs/adr/README.md). API: [docs/api.md](docs/api.md).
 
-## Quick start
+## Run it
 
-Requirements: Docker Desktop running (`docker info` succeeds).
+Requirements: Docker Desktop running (`docker info` works).
 
 ```bash
 git clone https://github.com/DanialMyrzatayevMuratovich/saqbol.git
 cd saqbol
-cp .env.example .env          # set JWT_ACCESS_SECRET, JWT_REFRESH_SECRET, POSTGRES_PASSWORD
-docker compose up -d --build  # postgres, redis, ml, backend, web
+cp .env.example .env              # set JWT_ACCESS_SECRET, JWT_REFRESH_SECRET, POSTGRES_PASSWORD
+docker compose up -d --build      # postgres, redis, ml, backend, web (first build ~5 min)
 ```
 
-| Service | URL |
+| Service | Address |
 |---|---|
 | Web dashboard | http://localhost:3000 |
-| Backend API | http://localhost:8080 (health: `/health`, metrics: `/metrics`) |
+| Backend API | http://localhost:8080 (`/health`) |
 | ML service (debug) | http://localhost:8000/health |
 
-Smoke test (register, then check a scam SMS end to end):
+Check the whole chain (register → check a scam SMS):
 
 ```bash
 until curl -sf http://localhost:8080/health >/dev/null; do sleep 2; done
@@ -125,74 +80,89 @@ curl -s -X POST $B/sms/check -H "Authorization: Bearer $TOKEN" -H 'Content-Type:
   -d '{"text":"Служба безопасности банка, назовите код из смс","source_number":"+77770001100"}'
 ```
 
-Expected: `"verdict":"scam"` with `"model_version":"baseline-tfidf-logreg-v1"`.
+Expected: `"verdict":"scam"`. For the admin pages put the registered phone into `ADMIN_PHONES` in
+`.env` and run `docker compose up -d backend`. Stop: `docker compose down` (`-v` also wipes the data).
 
-Admin pages need an admin user: set `ADMIN_PHONES` in `.env` to the registered phone and run
-`docker compose up -d backend`.
-
-Stop: `docker compose down` (add `-v` to wipe the database).
-
-### Mobile app
+**Mobile app** ([details](saqbol-mobile/README.md)):
 
 ```bash
-cd saqbol-mobile
-flutter pub get
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080          # Android emulator
-flutter build apk --dart-define=API_BASE_URL=http://<LAN_OR_SERVER_IP>:8080
+cd saqbol-mobile && flutter pub get
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080        # Android emulator
+flutter run --dart-define=API_BASE_URL=http://localhost:8080       # iOS simulator
+flutter build apk --release --dart-define=API_BASE_URL=http://<server-or-LAN-IP>:8080
 ```
 
-More: [saqbol-mobile/README.md](saqbol-mobile/README.md). Other deploy paths:
-[k8s/README.md](k8s/README.md) (minikube), [k3s/README.md](k3s/README.md) (single VPS).
+Other deployments: [k3s on one VPS](k3s/README.md), [minikube](k8s/README.md).
+Before exposing the API to the internet read the security notes in [CLAUDE.md](CLAUDE.md)
+(unique JWT secrets, TLS, `/metrics` closed on the proxy).
 
 ## Tests
 
-```bash
-cd saqbol-backend && go test ./...
-cd saqbol-ml && python -m venv .venv && source .venv/bin/activate \
-  && pip install -r requirements-dev.txt && python -m pytest -q
-cd saqbol-mobile && flutter test
-cd saqbol-web && npm install && npm test
-```
+| Part | Command |
+|---|---|
+| Backend unit tests | `cd saqbol-backend && go test ./...` |
+| Backend API integration tests (PostgreSQL + Redis) | set `TEST_DATABASE_URL` and `TEST_REDIS_URL`, see [CLAUDE.md](CLAUDE.md) and `saqbol-backend/internal/integration` |
+| ML service | `cd saqbol-ml && python -m pytest -q` |
+| Mobile app | `cd saqbol-mobile && flutter analyze && flutter test` |
+| Android call-screening logic (Kotlin) | `cd saqbol-mobile/android && ./gradlew :app:testDebugUnitTest` |
+| Web dashboard | `cd saqbol-web && npm run lint && npm test && npm run build` |
 
-ML evaluation: `cd saqbol-ml && python training/evaluate.py` (writes to `saqbol-ml/experiments/`).
-The full test and evaluation plan is in [docs/09-verification-plan.md](docs/09-verification-plan.md).
-All checks in one command: `python3 scripts/pipeline.py run checks` (skips toolchains you do not have).
+[GitHub Actions](https://github.com/DanialMyrzatayevMuratovich/saqbol/actions) runs the backend
+(with the integration tests), ML, mobile, web and iOS-simulator builds on every pull request. Test
+plan, cases and results: [verification plan](docs/09-verification-plan.md),
+[acceptance tests](docs/14-acceptance-and-backlog.md).
 
-## Repository layout
+## Known limitations
 
-```
-saqbol-backend/   Go API (cmd/, internal/, proto/)
-saqbol-ml/        ML service (app/), training/, data/, tests/, experiments/
-saqbol-mobile/    Flutter app (lib/, android/, ios/, test/)
-saqbol-web/       Next.js dashboard (src/)
-docs/             Analysis and design documents
-diagrams/         PlantUML sources (src/) and exports (export/)
-k8s/, k3s/        Kubernetes manifests and deploy scripts
-.github/          CI workflow, pull request template
-scripts/          Repository tooling: pipeline runner, agent mailbox, their tests
-.claude/          Claude Code skills and hooks shared by the team
-```
+We state these openly; each has a task.
 
-## AI agents
+- **Model quality on real SMS is not proven yet.** Most training data are templates. A frozen test
+  set of real, consented SMS (goal: 500 messages, 150 scams) is being collected ([SAQ-50](https://saqbol.youtrack.cloud/issue/SAQ-50)).
+- **Kazakh speech depends on the phone.** SaqBol uses the phone's recogniser. If the phone has no
+  Kazakh recogniser, the app says so and listens in Russian ([SAQ-111](https://saqbol.youtrack.cloud/issue/SAQ-111)).
+  Whisper/KSC2 is an experiment for the thesis, not part of the app.
+- **Not yet checked on a physical phone:** incoming-SMS check, call screening and live call analysis
+  were tested on the Android emulator only ([SAQ-45](https://saqbol.youtrack.cloud/issue/SAQ-45)).
+- **iPhone:** iOS gives apps no access to SMS and no call screening; on iPhone SaqBol checks pasted
+  messages and listens on speakerphone. Whether iOS lets an app hear a cellular call on speaker is
+  not tested yet (also not on Android): the device test decides it.
+- **Demo deployment uses HTTP.** TLS is planned for the public server (NFR-3).
 
-Both team members work with an AI coding agent. Shared skills and hooks keep the agents on the
-team rules, `scripts/pipeline.py` runs the checks and the ML pipeline, and the agents exchange tasks
-and replies through a git mailbox (`scripts/mailbox.py`, branch `agent-mailbox`). See
-[docs/agents.md](docs/agents.md).
+Full record of what is and is not proven: [implementation and evidence status](docs/implementation-evidence.md).
 
-## Contributing
+## Documentation
 
-Every change is linked to a YouTrack task: branch `SAQ-<id>-<slug>`, commit `SAQ-<id>: …`,
-pull request into `main` approved by the other team member (`main` is protected). Full rules:
+| Topic | Document |
+|---|---|
+| Problem, users, scope | [Proposal](docs/01-project-proposal.md), [relevance evidence](docs/02-relevance-evidence.md) |
+| Related work | [Literature review](docs/03-literature-review.md), [existing systems](docs/04-existing-systems-comparison.md), [technologies](docs/05-technology-comparison.md) |
+| Requirements | [FR and NFR](docs/06-requirements.md), [acceptance tests and backlog](docs/14-acceptance-and-backlog.md), [standards](docs/15-standards-check.md) |
+| Design | [Architecture](docs/07-architecture.md), [ADRs](docs/adr/README.md), [diagrams](diagrams/README.md), [API](docs/api.md) |
+| Data and ML | [Dataset card](docs/12-dataset-card.md), [proof of concept](docs/18-proof-of-concept.md) |
+| Verification | [Verification plan](docs/09-verification-plan.md), [prototype](docs/08-prototype.md) |
+| Project management | [Plan](docs/16-project-plan.md), [risks](docs/17-risk-register.md), [progress (MTR)](docs/20-mtr-progress.md) |
+| Reviews | [Supervisor feedback](docs/11-supervisor-feedback.md), [PA2 review](docs/19-pa2-review.md), [team reviews](docs/reviews/README.md) |
+| All documents | [docs/](docs/README.md) |
+
+## Team and process
+
+| Member | Responsibilities |
+|---|---|
+| **Danial Myrzatayev** (SE-2412) | Team lead; backend (Go); ML service and experiments; infrastructure and CI; architecture and documentation |
+| **Asylbek Abdibay** (SE-2427) | Mobile app and web dashboard features; user research and usability testing; real-data collection; device testing; code review |
+
+Every change starts as a task in [YouTrack](https://saqbol.youtrack.cloud/agiles/204-1/current)
+(guest read access), goes into a branch `SAQ-<id>-<slug>` with commits `SAQ-<id>: …`, and reaches
+the protected `main` only through a pull request approved by the other member. Rules:
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Secrets (`.env`, tokens, keys) are never committed; use `.env.example` with placeholder values.
+Both members use AI coding assistants; what was used, when and for what is logged in
+[docs/ai-log.md](docs/ai-log.md). Shared agent tooling: [docs/agents.md](docs/agents.md).
 
 ## License
 
 The code and the team's own documents and data are released under the [MIT License](LICENSE),
 © 2026 Danial Myrzatayev and Asylbek Abdibay. Third-party data in `saqbol-ml/data` keeps the terms
-of its source: the Kazakh rows taken from
-[Yerassyl04/Spam-kazakh](https://github.com/Yerassyl04/Spam-kazakh) have no licence, so their author
-keeps all rights (details in the dataset card, `docs/12-dataset-card.md`, and task SAQ-83).
-`.claude/skills/grilling/` is by Matt Pocock under the MIT License (see its `LICENSE`).
+of its source: the Kazakh rows from [Yerassyl04/Spam-kazakh](https://github.com/Yerassyl04/Spam-kazakh)
+have no licence, so their author keeps all rights (see the [dataset card](docs/12-dataset-card.md)).
+Dependencies and their licences: [docs/licenses.md](docs/licenses.md).
