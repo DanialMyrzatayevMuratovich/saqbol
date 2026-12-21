@@ -62,7 +62,7 @@ func TestDeleteAMessage(t *testing.T) {
 		t.Fatalf("history should keep only the other message, got %v", items)
 	}
 	expectReportRows(t, gone["message_id"], 0)
-	expectRows(t, `SELECT count(*) FROM detections WHERE message_id = $1`, gone["message_id"], 0)
+	expectQueryCount(t, `SELECT count(*) FROM detections WHERE message_id = $1`, gone["message_id"], 0)
 }
 
 // A deleted message no longer moves its sender's reputation, but the user's
@@ -126,9 +126,9 @@ func TestDeleteTheAccount(t *testing.T) {
 	a.expect(a.call("DELETE", "/api/v1/account", leaving, nil), http.StatusNoContent)
 
 	for _, table := range []string{"messages", "reports", "call_sessions", "consents", "number_reports"} {
-		expectRows(t, `SELECT count(*) FROM `+table+` WHERE user_id = $1`, userID, 0)
+		expectQueryCount(t, `SELECT count(*) FROM `+table+` WHERE user_id = $1`, userID, 0)
 	}
-	expectRows(t, `SELECT count(*) FROM users WHERE id = $1`, userID, 0)
+	expectQueryCount(t, `SELECT count(*) FROM users WHERE id = $1`, userID, 0)
 	a.expectReputation(staying, number, 0.2, 1)
 
 	a.expect(a.call("POST", "/api/v1/auth/refresh", "", map[string]string{"refresh_token": refresh}), http.StatusUnauthorized)
@@ -162,11 +162,11 @@ func TestRetentionPurgeDeletesOnlyOldData(t *testing.T) {
 	if purged.Messages != 1 || purged.CallSessions != 1 {
 		t.Fatalf("expected 1 message and 1 call session purged, got %+v", purged)
 	}
-	expectRows(t, `SELECT count(*) FROM messages WHERE id = $1`, recent["message_id"], 1)
-	expectRows(t, `SELECT count(*) FROM messages WHERE id = $1`, old["message_id"], 0)
+	expectQueryCount(t, `SELECT count(*) FROM messages WHERE id = $1`, recent["message_id"], 1)
+	expectQueryCount(t, `SELECT count(*) FROM messages WHERE id = $1`, old["message_id"], 0)
 }
 
-func expectRows(t *testing.T, query string, arg any, want int) {
+func expectQueryCount(t *testing.T, query string, arg any, want int) {
 	t.Helper()
 	var count int
 	if err := pool.QueryRow(context.Background(), query, arg).Scan(&count); err != nil || count != want {
