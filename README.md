@@ -28,7 +28,7 @@ All screenshots: [`screen/`](screen/README.md).
 | Delete a checked message or the whole account; the server keeps a record of consent; data older than 12 months is deleted | App, API | ✅ works (NFR-12, NFR-13) |
 | Interface in Kazakh, Russian and English | App | ✅ works |
 | Admin dashboard: statistics, flagged messages (phones masked), model versions | Web | ✅ works |
-| iPhone | App | 🟡 code ready: SMS check by pasting, history, live call analysis through Apple speech recognition; the iOS build job in CI and a run on an iPhone are pending. No SMS inbox or call screening: iOS gives apps no access to SMS or incoming calls |
+| iPhone | App | 🟡 builds for the iOS simulator in CI (first green run on 22 December 2026, PR #51); SMS check by pasting, history, live call analysis through Apple speech recognition; a run on a physical iPhone is pending. No SMS inbox or call screening: iOS gives apps no access to SMS or incoming calls |
 
 ## How it works
 
