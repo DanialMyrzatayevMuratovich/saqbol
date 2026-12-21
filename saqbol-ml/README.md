@@ -3,8 +3,11 @@
 Python ML service for SaqBol scam detection (KZ/RU). Serves the backend over **gRPC**
 (`proto/ml/v1/ml.proto`) and exposes a **FastAPI REST** interface for manual testing.
 
-Current model: hybrid **TF-IDF + Logistic Regression** baseline combined with KZ/RU
-keyword rules for category and trigger explainability. The XLM-RoBERTa fine-tune path
+Current model: hybrid **TF-IDF + Logistic Regression** baseline combined with KZ/RU/EN
+rules for category and trigger explainability. Before TF-IDF every link is replaced by its
+kind (official, look-alike, shortener, other; `app/classifier/links.py`), so a `.kz` domain
+is not evidence by itself; a look-alike domain, an `.apk` file or "reply 1 to activate the
+link" is enough for a scam verdict (`app/classifier/rules.py`). The XLM-RoBERTa fine-tune path
 lives in `training/train_transformer.py` (heavy deps in `requirements-transformer.txt`).
 
 ## Setup
