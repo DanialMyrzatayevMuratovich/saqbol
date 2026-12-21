@@ -1,0 +1,27 @@
+@startuml activity-classification
+' SaqBol - classification pipeline in the ML service
+' source: saqbol-ml/app/classifier/pipeline.py, normalize.py, rules.py
+title SaqBol - Classification pipeline in the ML service (FR-1, FR-2, FR-3, ADR 0003)
+start
+:Classify(text, channel) from the backend (gRPC);
+:Normaliser: restore look-alike Latin letters and zeros,\nremove invisible characters, join spaced letters;
+fork
+  :Model: TF-IDF + Logistic Regression\nprobability of scam;
+fork again
+  :Rules: trigger phrases, links, category, advice\nrule score from the number of triggers;
+end fork
+:probability = max(model, rules);
+if (probability >= 0.80?) then (yes)
+  :verdict = scam;
+elseif (probability >= 0.45?) then (yes)
+  :verdict = suspicious;
+else (no)
+  :verdict = safe\nno triggers, safe advice;
+  :return result;
+  stop
+endif
+:triggers = rule triggers + model explanation\nin the original spelling of the message (max 8);
+:category = rule category or "other";
+:return verdict, probability, category,\ntriggers, advice, latency, model version;
+stop
+@enduml

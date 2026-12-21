@@ -175,8 +175,12 @@ Two students work in this repository, each from their own GitHub account. Follow
 - Every change belongs to a YouTrack task `SAQ-<id>` (https://saqbol.youtrack.cloud/issues/SAQ).
   If the user has not named one, ask which task the work is for.
 - Branch from an up-to-date `main` as `SAQ-<id>-<slug>`; commit messages start with `SAQ-<id>: `.
-- Never commit or push to `main` (it is protected), never force-push, never merge a pull request.
-  Open a PR and request a review from the other team member; merging is done by a human after approval.
+- Never commit or push to `main` (it is protected) and never force-push. Open a PR and request a
+  review from the other team member.
+- Merge only when the user asks, and only after the other member's approval:
+  `gh pr merge <n> --merge --delete-branch --match-head-commit <full sha>`. Never bypass or change
+  branch protection. Do not merge a stacked PR (base is a feature branch) before its own approval:
+  outside `main` GitHub does not enforce it, and `gh pr merge --auto` merges such a PR at once.
 - Before committing, check that `git config user.name` / `user.email` belong to the person you are
   working for.
 - Never commit secrets (`.env`, tokens) or personal data (real SMS with names or numbers, interview

@@ -8,6 +8,12 @@
 | Sequence: SMS check | [src/04-sequence-sms-check.puml](src/04-sequence-sms-check.puml) | [SVG](export/sequence-sms-check.svg) · [PNG](export/sequence-sms-check.png) |
 | Sequence: live call analysis | [src/05-sequence-live-call.puml](src/05-sequence-live-call.puml) | [SVG](export/sequence-live-call.svg) · [PNG](export/sequence-live-call.png) |
 | Data model | [src/06-data-model.puml](src/06-data-model.puml) | [SVG](export/data-model.svg) · [PNG](export/data-model.png) |
+| Deployment | [src/07-deployment.puml](src/07-deployment.puml) | [SVG](export/deployment.svg) · [PNG](export/deployment.png) |
+| Activity: classification pipeline | [src/08-activity-classification.puml](src/08-activity-classification.puml) | [SVG](export/activity-classification.svg) · [PNG](export/activity-classification.png) |
+| State: consent and data of a user | [src/09-state-consent.puml](src/09-state-consent.puml) | [SVG](export/state-consent.svg) · [PNG](export/state-consent.png) |
+
+On 20 December 2026 the sources of the SMS-check sequence (errors, 401/429/500, 3 s deadline) and of the data model (planned table
+`consents`) were updated, diagrams 08 and 09 were added, and their exports were generated with PlantUML 1.2025.4.
 
 The sources are plain-text [PlantUML](https://plantuml.com). They open in the PlantUML plugin for
 VS Code or IntelliJ, or at https://www.plantuml.com/plantuml.
