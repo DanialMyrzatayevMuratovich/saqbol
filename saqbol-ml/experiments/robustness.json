@@ -2,111 +2,111 @@
   {
     "cohort": "all rows",
     "attack": "original text",
-    "scams": 997,
-    "other": 1251,
+    "scams": 2203,
+    "other": 3009,
     "before": {
-      "recall": 0.799,
+      "recall": 0.831,
       "recall_ci95": [
-        0.773,
-        0.823
+        0.815,
+        0.846
       ],
-      "false_positive_rate": 0.001
+      "false_positive_rate": 0.029
     },
     "after": {
-      "recall": 0.806,
+      "recall": 0.831,
       "recall_ci95": [
-        0.781,
-        0.83
+        0.815,
+        0.846
       ],
-      "false_positive_rate": 0.0
+      "false_positive_rate": 0.03
     }
   },
   {
     "cohort": "all rows",
     "attack": "look-alike letters, all",
-    "scams": 997,
-    "other": 1251,
+    "scams": 2203,
+    "other": 3009,
     "before": {
-      "recall": 0.72,
+      "recall": 0.791,
       "recall_ci95": [
-        0.691,
-        0.747
+        0.774,
+        0.808
       ],
-      "false_positive_rate": 0.025
+      "false_positive_rate": 0.038
     },
     "after": {
-      "recall": 0.795,
+      "recall": 0.829,
       "recall_ci95": [
-        0.769,
-        0.819
+        0.813,
+        0.844
       ],
-      "false_positive_rate": 0.0
+      "false_positive_rate": 0.029
     }
   },
   {
     "cohort": "all rows",
     "attack": "look-alike letters, 30%",
-    "scams": 997,
-    "other": 1251,
+    "scams": 2203,
+    "other": 3009,
     "before": {
-      "recall": 0.688,
+      "recall": 0.793,
       "recall_ci95": [
-        0.659,
-        0.716
+        0.776,
+        0.81
       ],
-      "false_positive_rate": 0.007
+      "false_positive_rate": 0.026
     },
     "after": {
-      "recall": 0.805,
+      "recall": 0.831,
       "recall_ci95": [
-        0.78,
-        0.829
+        0.815,
+        0.846
       ],
-      "false_positive_rate": 0.0
+      "false_positive_rate": 0.03
     }
   },
   {
     "cohort": "all rows",
     "attack": "invisible characters",
-    "scams": 997,
-    "other": 1251,
+    "scams": 2203,
+    "other": 3009,
     "before": {
-      "recall": 0.365,
+      "recall": 0.363,
       "recall_ci95": [
-        0.336,
-        0.395
-      ],
-      "false_positive_rate": 0.001
-    },
-    "after": {
-      "recall": 0.806,
-      "recall_ci95": [
-        0.781,
-        0.83
+        0.343,
+        0.383
       ],
       "false_positive_rate": 0.0
+    },
+    "after": {
+      "recall": 0.831,
+      "recall_ci95": [
+        0.815,
+        0.846
+      ],
+      "false_positive_rate": 0.03
     }
   },
   {
     "cohort": "all rows",
     "attack": "0 instead of o",
-    "scams": 997,
-    "other": 1251,
+    "scams": 2203,
+    "other": 3009,
     "before": {
-      "recall": 0.754,
+      "recall": 0.813,
       "recall_ci95": [
-        0.727,
-        0.78
+        0.797,
+        0.829
       ],
-      "false_positive_rate": 0.024
+      "false_positive_rate": 0.03
     },
     "after": {
-      "recall": 0.806,
+      "recall": 0.831,
       "recall_ci95": [
-        0.781,
-        0.83
+        0.815,
+        0.846
       ],
-      "false_positive_rate": 0.0
+      "false_positive_rate": 0.03
     }
   },
   {
@@ -137,10 +137,10 @@
     "scams": 47,
     "other": 181,
     "before": {
-      "recall": 0.043,
+      "recall": 0.064,
       "recall_ci95": [
-        0.012,
-        0.142
+        0.022,
+        0.172
       ],
       "false_positive_rate": 0.0
     },
@@ -159,10 +159,10 @@
     "scams": 47,
     "other": 181,
     "before": {
-      "recall": 0.085,
+      "recall": 0.106,
       "recall_ci95": [
-        0.034,
-        0.199
+        0.046,
+        0.226
       ],
       "false_positive_rate": 0.0
     },
