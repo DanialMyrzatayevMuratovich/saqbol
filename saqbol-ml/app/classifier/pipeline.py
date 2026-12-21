@@ -9,6 +9,7 @@ from .base import (
 )
 from . import rules
 from .baseline import BaselineModel
+from .normalize import normalize
 
 
 class ScamClassifier:
@@ -27,8 +28,9 @@ class ScamClassifier:
     def classify(self, text: str, channel: str = CHANNEL_SMS, locale: str = "") -> ClassificationResult:
         start = time.perf_counter()
 
-        model_probability = self.model.predict_proba(text)
-        category, rule_triggers, advice = rules.match(text)
+        normalized = normalize(text)
+        model_probability = self.model.predict_proba(normalized.text)
+        category, rule_triggers, advice = rules.match(normalized.text)
         rule_probability = rules.score(len(rule_triggers))
         probability = max(model_probability, rule_probability)
 
@@ -49,7 +51,9 @@ class ScamClassifier:
                 model_version=self.model_version,
             )
 
-        triggers = list(dict.fromkeys(rule_triggers + self.model.explain(text)))
+        triggers = list(dict.fromkeys(rule_triggers + self.model.explain(normalized.text)))
+        if normalized.changed:
+            triggers = list(dict.fromkeys(normalized.original_spelling(item) for item in triggers))
         if category is None:
             category = "other"
 
