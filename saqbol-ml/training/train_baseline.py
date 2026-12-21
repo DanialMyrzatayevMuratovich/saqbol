@@ -11,8 +11,11 @@ from sklearn.metrics import classification_report
 from sklearn.model_selection import GroupKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 
+from app.classifier.links import typed_text  # noqa: E402
 # template_of is re-exported: evaluate_real.py and the tests import it from here.
 from families import template_families, template_of  # noqa: E402,F401
 
@@ -46,7 +49,11 @@ def load_dataset(path: str) -> tuple[list[str], list[int], list[str]]:
 def build_pipeline() -> Pipeline:
     return Pipeline(
         steps=[
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=1, sublinear_tf=True)),
+            # typed_text lower-cases the text and replaces every link with the token
+            # of its kind (official, look-alike, shortener, other) plus the words of
+            # a look-alike or unknown host. The service imports the same function
+            # when it loads the saved model.
+            ("tfidf", TfidfVectorizer(preprocessor=typed_text, ngram_range=(1, 2), min_df=1, sublinear_tf=True)),
             ("clf", LogisticRegression(max_iter=1000, class_weight="balanced")),
         ]
     )
