@@ -71,6 +71,10 @@ void main() {
       en.checkIntro,
       en.riskLabel(39),
       en.callIntro,
+      for (final language in [...AppLocale.values, null]) ...[
+        en.speechLanguage(language),
+        en.kazakhSpeechUnavailable(language),
+      ],
       en.alertTitle,
       en.alertReasons,
       en.notScammer,
@@ -105,6 +109,18 @@ void main() {
     expect(kk.onbBody1, contains('қазақша сөйлеуді тану әлі жоқ'));
     expect(en.onbBody1, contains('Kazakh speech recognition is not available yet'));
     expect(en.onbBody1, isNot(contains('calls in Kazakh')));
+  });
+
+  test('the call screen names the recognition language, and the kazakh fallback says why', () {
+    expect(kk.speechLanguage(AppLocale.kk), 'Сөйлеу қазақ тілінде танылады');
+    expect(ru.speechLanguage(AppLocale.ru), 'Речь распознаётся на русском');
+    expect(en.speechLanguage(AppLocale.en), 'Speech is recognised in English');
+    expect(en.speechLanguage(null), "Speech is recognised in the phone's default language");
+
+    expect(kk.kazakhSpeechUnavailable(AppLocale.ru), contains('қазақша сөйлеуді тану жоқ'));
+    expect(kk.kazakhSpeechUnavailable(AppLocale.ru), contains('орыс тілінде'));
+    expect(ru.kazakhSpeechUnavailable(AppLocale.ru), contains('нет распознавания казахской речи'));
+    expect(en.kazakhSpeechUnavailable(null), contains("in the phone's default language"));
   });
 
   test('privacy text separates server storage from what the history shows', () {

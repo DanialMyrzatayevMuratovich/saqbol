@@ -305,6 +305,24 @@ class AppStrings {
         'Динамикті қосып, батырманы басыңыз. SaqBol әңгімені тыңдап, алаяқтық туралы ескертеді.',
         'Put the call on speaker and tap the button. SaqBol listens and warns you about a scam.',
       );
+  // The phrase that completes speechLanguage and kazakhSpeechUnavailable;
+  // null is the phone's default recogniser.
+  String _speechIn(AppLocale? language) => switch (language) {
+        AppLocale.kk => _t('на казахском', 'қазақ тілінде', 'in Kazakh'),
+        AppLocale.ru => _t('на русском', 'орыс тілінде', 'in Russian'),
+        AppLocale.en => _t('на английском', 'ағылшын тілінде', 'in English'),
+        null => _t('на языке телефона по умолчанию', 'телефонның әдепкі тілінде', "in the phone's default language"),
+      };
+  String speechLanguage(AppLocale? language) => _t(
+        'Речь распознаётся ${_speechIn(language)}',
+        'Сөйлеу ${_speechIn(language)} танылады',
+        'Speech is recognised ${_speechIn(language)}',
+      );
+  String kazakhSpeechUnavailable(AppLocale? language) => _t(
+        'На этом телефоне нет распознавания казахской речи, поэтому разговор распознаётся ${_speechIn(language)}.',
+        'Бұл телефонда қазақша сөйлеуді тану жоқ, сондықтан әңгіме ${_speechIn(language)} танылады.',
+        'This phone cannot recognise Kazakh speech, so the conversation is recognised ${_speechIn(language)}.',
+      );
   String get alertTitle => _t('Возможно, это мошенник', 'Бұл алаяқ болуы мүмкін', 'This may be a scammer');
   String get alertReasons => _t('Что насторожило', 'Не күдік тудырды', 'What raised concern');
   String get endAnalysis => _t('Завершить анализ', 'Талдауды аяқтау', 'Stop analysis');
