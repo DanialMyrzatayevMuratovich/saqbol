@@ -1,11 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../../core/providers.dart';
 import '../../core/strings.dart';
 import 'call_socket.dart';
+import 'speech_locale.dart';
 import 'voice_models.dart';
 
 class VoiceState {
@@ -19,6 +21,7 @@ class VoiceState {
     this.triggers = const [],
     this.alerted = false,
     this.transcript = '',
+    this.recogniser,
     this.error,
   });
 
@@ -31,6 +34,9 @@ class VoiceState {
   final List<String> triggers;
   final bool alerted;
   final String transcript;
+
+  /// The speech recogniser of this session; null until listening starts.
+  final SpeechLocaleChoice? recogniser;
   final String? error;
 
   VoiceState copyWith({
@@ -43,6 +49,7 @@ class VoiceState {
     List<String>? triggers,
     bool? alerted,
     String? transcript,
+    SpeechLocaleChoice? recogniser,
     String? error,
   }) {
     return VoiceState(
@@ -55,6 +62,7 @@ class VoiceState {
       triggers: triggers ?? this.triggers,
       alerted: alerted ?? this.alerted,
       transcript: transcript ?? this.transcript,
+      recogniser: recogniser ?? this.recogniser,
       error: error,
     );
   }
@@ -67,6 +75,10 @@ class VoiceController extends Notifier<VoiceState> {
   /// Set when the user says the caller is not a scammer: no more alerts until
   /// the next session.
   bool _muted = false;
+
+  /// Locale ids the phone's recogniser offered this session. Read once per
+  /// session: listening restarts after every phrase, and the read is slow.
+  List<String>? _offeredLocales;
 
   @override
   VoiceState build() {
@@ -85,7 +97,7 @@ class VoiceController extends Notifier<VoiceState> {
     }
 
     final config = ref.read(appConfigProvider);
-    final socket = CallSocket(config.wsBaseUrl);
+    final socket = ref.read(callSocketProvider)(config.wsBaseUrl);
     _socket = socket;
 
     socket.connect(
@@ -95,6 +107,7 @@ class VoiceController extends Notifier<VoiceState> {
     );
 
     _muted = false;
+    _offeredLocales = null;
     state = const VoiceState(active: true);
     await _startListening();
   }
@@ -113,32 +126,62 @@ class VoiceController extends Notifier<VoiceState> {
   }
 
   Future<void> _startListening() async {
-    final available = await _speech.initialize(onStatus: _onSpeechStatus);
+    final available = await _speech.initialize(onStatus: _onSpeechStatus, onError: _onSpeechError);
+    // The plugin is one shared object that keeps the listeners of its first
+    // initialize() only, so a controller created after a logout sets its own.
+    _speech
+      ..statusListener = _onSpeechStatus
+      ..errorListener = _onSpeechError;
     if (!available) {
       state = state.copyWith(listening: false);
       return;
     }
 
-    // Kazakh recognition is missing on most devices, so only English gets its
-    // own recogniser; the Kazakh interface keeps listening in Russian.
-    final localeId =
-        ref.read(localeControllerProvider) == AppLocale.en ? 'en_US' : 'ru_RU';
+    final offered = _offeredLocales ??= await readSpeechLocaleIds(_speech.locales);
+    // The session may have ended while the phone was listing its languages.
+    if (!state.active) return;
+    final recogniser = state.recogniser ?? pickSpeechLocale(ref.read(localeControllerProvider), offered);
+    state = state.copyWith(recogniser: recogniser);
 
-    await _speech.listen(
-      listenOptions: SpeechListenOptions(partialResults: true, localeId: localeId),
-      onResult: (result) {
-        if (result.finalResult && result.recognizedWords.isNotEmpty) {
-          _socket?.sendFragment(result.recognizedWords);
-          state = state.copyWith(transcript: _appendTranscript(result.recognizedWords));
-        }
-      },
-    );
+    try {
+      await _speech.listen(
+        listenOptions: SpeechListenOptions(partialResults: true, localeId: recogniser.localeId),
+        onResult: (result) {
+          if (result.finalResult && result.recognizedWords.isNotEmpty) {
+            _socket?.sendFragment(result.recognizedWords);
+            state = state.copyWith(transcript: _appendTranscript(result.recognizedWords));
+          }
+        },
+      );
+    } on ListenFailedException {
+      // iOS refuses a language it has no recogniser for as soon as listening
+      // starts, even one it listed: the phone's own language is always listed.
+      final fallback = speechFallback(recogniser, offered);
+      if (fallback == null) {
+        state = state.copyWith(listening: false);
+        return;
+      }
+      state = state.copyWith(recogniser: fallback);
+      return _startListening();
+    }
     state = state.copyWith(listening: true);
   }
 
   void _onSpeechStatus(String status) {
     if (status == 'done' && state.active) {
       _startListening();
+    }
+  }
+
+  /// Android reports a language its recogniser lacks only after listening has
+  /// started; the "done" that follows restarts listening with the fallback.
+  /// Only Kazakh falls back here, so errors still arriving for a Kazakh
+  /// attempt cannot also move the Russian that replaced it.
+  void _onSpeechError(SpeechRecognitionError error) {
+    final recogniser = state.recogniser;
+    if (!state.active || recogniser == null || recogniser.language != AppLocale.kk) return;
+    if (error.errorMsg == 'error_language_not_supported' || error.errorMsg == 'error_language_unavailable') {
+      state = state.copyWith(recogniser: speechFallback(recogniser, _offeredLocales ?? const []));
     }
   }
 
@@ -175,6 +218,9 @@ class VoiceController extends Notifier<VoiceState> {
     return current.isEmpty ? fragment : '$current $fragment';
   }
 }
+
+/// Opens the live-call socket; tests replace it with one that stays quiet.
+final callSocketProvider = Provider<CallSocket Function(String wsBaseUrl)>((ref) => CallSocket.new);
 
 final voiceControllerProvider =
     NotifierProvider<VoiceController, VoiceState>(VoiceController.new);
