@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/redis/go-redis/v9"
@@ -18,8 +19,13 @@ var (
 	ErrSessionExpired     = errors.New("refresh session expired")
 
 	// Input the client has to correct; the handler answers 400 with the text.
-	ErrInvalidPhone = errors.New("phone must be a Kazakhstan number: +7, 8 or 7 and 10 digits")
+	ErrInvalidPhone    = errors.New("phone must be a Kazakhstan number: +7, 8 or 7 and 10 digits")
+	ErrInvalidPassword = errors.New("password must be at most 72 bytes and not only spaces")
 )
+
+// maxPasswordBytes is the bcrypt limit: longer passwords are refused, not cut.
+// A Cyrillic letter takes 2 bytes, so this is 36 Cyrillic letters.
+const maxPasswordBytes = 72
 
 type Service struct {
 	users      *store.UserRepo
@@ -45,6 +51,9 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (TokenRespo
 	phone, ok := input.NormalizePhone(req.Phone)
 	if !ok {
 		return TokenResponse{}, ErrInvalidPhone
+	}
+	if len(req.Password) > maxPasswordBytes || strings.TrimSpace(req.Password) == "" {
+		return TokenResponse{}, ErrInvalidPassword
 	}
 
 	exists, err := s.users.ExistsByPhone(ctx, phone)

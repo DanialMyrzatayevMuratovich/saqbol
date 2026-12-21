@@ -32,6 +32,11 @@ func TestAuthRejectsBadInputWith400(t *testing.T) {
 		{"phone of 600 digits", "/auth/register", register(strings.Repeat("7", 600), "secret123", "", "")},
 		{"phone outside +7", "/auth/register", register("+15551234567", "secret123", "", "")},
 		{"phone too short", "/auth/register", register("+7700000123", "secret123", "", "")},
+		{"password of 73 bytes", "/auth/register", register("+77000000001", strings.Repeat("a", 73), "", "")},
+		{"password of 37 Cyrillic letters (74 bytes)", "/auth/register", register("+77000000001", strings.Repeat("я", 37), "", "")},
+		{"password of spaces only", "/auth/register", register("+77000000001", "        ", "", "")},
+		{"name of 5000 characters", "/auth/register", register("+77000000001", "secret123", strings.Repeat("a", 5000), "")},
+		{"unknown locale", "/auth/register", register("+77000000001", "secret123", "", strings.Repeat("x", 600))},
 		{"login phone is any text", "/auth/login", map[string]string{"phone": "hello", "password": "secret123"}},
 	}
 	for _, tc := range cases {

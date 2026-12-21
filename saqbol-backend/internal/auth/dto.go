@@ -5,8 +5,8 @@ package auth
 type RegisterRequest struct {
 	Phone    string `json:"phone" binding:"required"`
 	Password string `json:"password" binding:"required,min=6"`
-	Name     string `json:"name"`
-	Locale   string `json:"locale"`
+	Name     string `json:"name" binding:"max=100"`
+	Locale   string `json:"locale" binding:"omitempty,oneof=ru kk en"`
 }
 
 type LoginRequest struct {

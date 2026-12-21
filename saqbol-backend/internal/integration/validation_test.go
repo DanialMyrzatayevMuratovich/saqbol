@@ -37,6 +37,28 @@ func TestRegisterRejectsAPhoneThatIsNotANumber(t *testing.T) {
 	expectUserPhones(t)
 }
 
+// BUG-04 and BUG-07: a 5000-character name was stored, and a password over
+// bcrypt's 72 bytes was a 500.
+func TestRegisterChecksPasswordAndName(t *testing.T) {
+	a := newAPI(t, 0)
+	register := func(password, name string) response {
+		return a.call("POST", "/api/v1/auth/register", "", map[string]string{"phone": "+77000000501", "password": password, "name": name})
+	}
+
+	for _, password := range []string{strings.Repeat("a", 73), strings.Repeat("я", 37), "        "} {
+		a.expect(register(password, ""), http.StatusBadRequest)
+	}
+	for _, name := range []string{strings.Repeat("a", 101), strings.Repeat("б", 5000)} {
+		a.expect(register("secret123", name), http.StatusBadRequest)
+	}
+	expectUserPhones(t)
+
+	// The limits themselves are accepted: 36 Cyrillic letters are 72 bytes.
+	longest := strings.Repeat("я", 36)
+	a.expect(register(longest, strings.Repeat("б", 100)), http.StatusCreated)
+	a.expect(a.call("POST", "/api/v1/auth/login", "", map[string]string{"phone": "+77000000501", "password": longest}), http.StatusOK)
+}
+
 // Migration 0005 rewrites phones stored before normalisation, so their owners
 // can still log in. A phone whose +7 form is already taken is left as it is.
 func TestPhoneMigrationNormalisesStoredPhones(t *testing.T) {
