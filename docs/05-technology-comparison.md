@@ -92,7 +92,7 @@ unvalidated alternatives; it is not a language-quality or latency benchmark.
 
 | Criterion | **OS speech service via `speech_to_text` ✔ current integration** | Self-hosted Whisper (`faster-whisper`), candidate | Cloud STT, candidate |
 |---|---|---|---|
-| Kazakh / Russian | Current code requests `ru_RU`; Kazakh recognition is not configured. Language availability and accuracy require device tests. | Select a multilingual model and measure Kazakh/Russian WER before choosing it. | Verify Kazakh/Russian support for the exact provider, model and region before choosing it. |
+| Kazakh / Russian | Since SAQ-111 the app requests `kk_KZ` when the phone offers it, otherwise `ru_RU` (before: always `ru_RU`). Language availability and accuracy require device tests. | Select a multilingual model and measure Kazakh/Russian WER before choosing it. | Verify Kazakh/Russian support for the exact provider, model and region before choosing it. |
 | Latency | Only final recognition results reach the backend; device timing is unmeasured. | Audio upload, inference hardware and chunking need a measured prototype. | Audio streaming and network latency need a measured prototype. |
 | Audio processing and privacy | Delegated to the OS recogniser, which may use local or provider processing; locality is not enforced. SaqBol receives transcript text only. | Would require sending audio to infrastructure operated by the team; retention and access controls would need design. | Would require sending audio to the provider and checking its processing and retention terms. |
 | Cost | Reuses the device's speech service; no separate STT billing integration in SaqBol. | Additional inference hosting and resource costs to estimate. | Provider pricing and expected audio volume to estimate. |
@@ -107,7 +107,7 @@ stays on the phone: the OS recogniser's processing location is not controlled by
 
 Kazakh STT remains planned and unvalidated. The separately reviewed PR #20 at `f361a8f`
 also maps the Kazakh UI locale to `ru_RU`; a Kazakh interface or a manually submitted Kazakh
-transcript is not evidence of Kazakh speech recognition. Before claiming FR-10 or local-only
+transcript is not evidence of Kazakh speech recognition. (Update 22 December 2026: since SAQ-111, PR #50, the app requests `kk_KZ` when the phone offers it, otherwise Russian with a note; the device test is still pending.) Before claiming FR-10 or local-only
 processing, record the available recogniser locales and processing settings on the chosen
 device, measure Kazakh/Russian word error rate and alert latency, and document the result.
 This is risk R3 in [Project management](10-project-management.md). Whisper and cloud STT are

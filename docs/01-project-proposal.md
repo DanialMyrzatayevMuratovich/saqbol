@@ -83,7 +83,7 @@ and explains each verdict to the user in time to prevent the loss.
   numbers (with user permission).
 - Live call analysis in speakerphone mode: OS speech-recognition service → transcript → backend
   → classifier → alert. The current mobile implementation requests `ru_RU`; Kazakh speech support
-  is pending. Recognition may use an OS-provider network service; offline processing is not enforced.
+  is pending. Recognition may use an OS-provider network service; offline processing is not enforced. (Update 22 December 2026: since SAQ-111, PR #50, the app requests `kk_KZ` when the phone offers it, otherwise Russian with a note; the device test is still pending.)
 - User feedback ("confirmed scam" / "false alarm"), check history, Kazakh and Russian interface.
 - Web dashboard for administrators.
 - Containerised deployment (Docker Compose, Kubernetes manifests), CI on GitHub Actions.

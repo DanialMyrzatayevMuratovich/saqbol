@@ -56,6 +56,7 @@ class ScamClassifier:
             triggers = list(dict.fromkeys(normalized.original_spelling(item) for item in triggers))
         if category is None:
             category = "other"
+            advice = rules.OTHER_ADVICE
 
         return ClassificationResult(
             verdict=verdict,

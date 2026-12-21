@@ -134,7 +134,7 @@ recogniser (see [Technology comparison](05-technology-comparison.md#55-speech-to
 The literature does not establish whether that device recogniser supports Kazakh. The reviewed
 main implementation at `91862dc` requests `ru_RU`; Kazakh ASR is unverified and unavailable on a
 device without a supported Kazakh locale. Locale/provider availability must be checked before
-measuring WER, followed by recognition and end-to-end detection tests on each target device.
+measuring WER, followed by recognition and end-to-end detection tests on each target device. (Update 22 December 2026: since SAQ-111, PR #50, the app requests `kk_KZ` when the phone offers it, otherwise Russian with a note; the device test is still pending.)
 If no suitable locale exists, show an explicit unsupported-language outcome or use a clearly
 labelled fallback. Classifying a prepared Kazakh transcript demonstrates text inference only;
 it does not establish Kazakh speech recognition or telephone-audio capture. See the separate

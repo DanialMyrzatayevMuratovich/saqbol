@@ -8,7 +8,7 @@ skinparam shadowing false
 skinparam nodesep 40
 skinparam ranksep 60
 
-title SaqBol — Components (main 91862dc; device validation pending)
+title SaqBol — Components (main 8f78a48 and SAQ-100; device validation pending)
 
 package "saqbol-mobile (Flutter, Android / iOS)" {
   [SMS check screen\n+ highlighted triggers\n+ verdict-card feedback] as MSms
@@ -43,6 +43,7 @@ package "saqbol-ml (Python)" {
   [gRPC server :9090\nScamClassifier.Classify] as MGrpc
   [FastAPI :8000\n/health, /model, /classify (debug)] as MRest
   [Classification pipeline\n(thresholds, verdict)] as MPipe
+  [Normaliser\n(look-alike letters,\ninvisible characters)] as MNorm
   [Baseline model\nTF-IDF + LogReg,\ntop-feature explanation] as MBase
   [Rule engine\n(category, triggers, advice)] as MRules
   [XLM-RoBERTa\n(planned)] as MXlmr #EEEEEE
@@ -91,6 +92,7 @@ BStore --> PG : SQL
 
 MGrpc --> MPipe
 MRest --> MPipe
+MPipe --> MNorm
 MPipe --> MBase
 MPipe --> MRules
 MPipe ..> MXlmr : future

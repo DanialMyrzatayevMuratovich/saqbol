@@ -29,6 +29,21 @@ closed after its PR is reviewed and merged; outstanding user research remains a 
 | 1.5 | Supervisor feedback is missing; the accompanying message asks for it to be uploaded to GitHub. | Accept; the supplied written review now provides substantive supervisor feedback. Record the team's decisions alongside it. | Add the [review transcription](feedback/2026-10-24-supervisor-review.md), this action log, and links/status updates in the README, documentation index and evidence record under SAQ-14. | Recorded in this change; pending PR review and merge |
 | 1.6 | The supervisor is not specified in the README. | Check the repository before changing it. The current baseline already names Zhibek Nurzhanovna Sarsenova; the precise version seen by the supervisor is unknown. | Retain the existing name in [README → Team](../README.md#team), add a direct feedback link, and replace the outdated "not yet supplied" feedback status. Do not rewrite the original review to remove this discrepancy. | Existing name verified; discoverability/status update pending PR review and merge |
 
+## Review 2 — working application, December 2026
+
+Zh. N. Sarsenova saw the working application in December 2026 (mobile app, backend and web
+dashboard on a local stack). Her feedback was positive: she liked the application and had no
+comments or change requests. Recorded by Danial Myrzatayev on 20 December 2026 in the
+[PA2 review record](19-pa2-review.md#191-supervisor).
+
+| ID | Supervisor comment | Decision and reason | Action / evidence | Status |
+|---|---|---|---|---|
+| 2.1 | Positive feedback on the working application; no change requests | Accept; nothing to change | — | Closed |
+| 2.2 | (Team's own follow-up) The national requirements in [15-standards-check.md](15-standards-check.md#153-national-requirements) were prepared by the team, not by the supervisor | Confirm the list with the supervisor at the next meeting | [SAQ-123](https://saqbol.youtrack.cloud/issue/SAQ-123) | Open |
+
+The pre-defense 1 commission's own feedback and our response to it are recorded separately in
+[reviews/2026-12-22-pre-defense-1-commission.md](reviews/2026-12-22-pre-defense-1-commission.md).
+
 ## Submission and follow-up
 
 - Keep the original `pre-defense-1` tag unchanged. This feedback record is a subsequent,
