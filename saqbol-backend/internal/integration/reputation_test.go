@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 )
 
 // BUG-02: twelve checks of one scam SMS by one account moved its sender from
@@ -36,6 +37,82 @@ func TestRepeatedChecksRaiseANumberOncePerUser(t *testing.T) {
 
 	a.expect(a.call("POST", "/api/v1/sms/check", second, scam), http.StatusOK)
 	a.expectReputation(first, number, 0.4, 2)
+}
+
+// BUG-05: the same feedback on one message was counted on every request
+// (0.35 -> 0.50 -> 0.65).
+func TestRepeatedFeedbackCountsOnce(t *testing.T) {
+	a := newAPI(t, 0)
+	owner, _ := a.register("+77000000311")
+	const number = "+77015550311"
+
+	check := a.expect(a.call("POST", "/api/v1/sms/check", owner, map[string]string{"text": safeText, "source_number": number}), http.StatusOK)
+	report := map[string]string{"message_id": check["message_id"].(string), "feedback": "confirmed"}
+
+	created := a.expect(a.call("POST", "/api/v1/reports", owner, report), http.StatusCreated)
+	risk, reports := a.reputation(owner, number)
+	repeats := make([]response, 3)
+	for i := range repeats {
+		repeats[i] = a.call("POST", "/api/v1/reports", owner, report)
+	}
+
+	a.expectReputation(owner, number, risk, reports)
+	expectReportRows(t, report["message_id"], 1)
+	for _, repeated := range repeats {
+		if body := a.expect(repeated, http.StatusOK); body["id"] != created["id"] {
+			t.Fatalf("expected the stored report %v back, got %v", created["id"], body["id"])
+		}
+	}
+	// The first feedback was this user's only report on the number: one step.
+	a.expectReputation(owner, number, 0.2, 1)
+}
+
+// A user's report on a number follows their latest change of feedback, and the
+// score moves the same distance each way.
+func TestChangedFeedbackMovesTheNumberBothWays(t *testing.T) {
+	a := newAPI(t, 0)
+	const number = "+77015550321"
+	scam := map[string]string{"text": scamText, "source_number": number}
+	for _, phone := range []string{"+77000000321", "+77000000322"} {
+		token, _ := a.register(phone)
+		a.expect(a.call("POST", "/api/v1/sms/check", token, scam), http.StatusOK)
+	}
+
+	user, _ := a.register("+77000000323")
+	check := a.expect(a.call("POST", "/api/v1/sms/check", user, scam), http.StatusOK)
+	a.expectReputation(user, number, 0.6, 3)
+	feedback := func(value string, status int) {
+		t.Helper()
+		a.expect(a.call("POST", "/api/v1/reports", user, map[string]string{
+			"message_id": check["message_id"].(string), "feedback": value,
+		}), status)
+	}
+
+	// The scam verdict already counted the user, so confirming it adds nothing.
+	feedback("confirmed", http.StatusCreated)
+	a.expectReputation(user, number, 0.6, 3)
+	// Scam to not scam: one step for the withdrawn report, one against.
+	feedback("false_positive", http.StatusOK)
+	a.expectReputation(user, number, 0.2, 2)
+	feedback("false_positive", http.StatusOK)
+	a.expectReputation(user, number, 0.2, 2)
+	// And back: the same two steps up.
+	feedback("confirmed", http.StatusOK)
+	a.expectReputation(user, number, 0.6, 3)
+	feedback("false_positive", http.StatusOK)
+	a.expectReputation(user, number, 0.2, 2)
+
+	// A later scam verdict does not override the user's own feedback.
+	a.expect(a.call("POST", "/api/v1/sms/check", user, scam), http.StatusOK)
+	a.expectReputation(user, number, 0.2, 2)
+
+	// A false alarm from a user who had not reported the number is one step down.
+	other, _ := a.register("+77000000324")
+	safe := a.expect(a.call("POST", "/api/v1/sms/check", other, map[string]string{"text": safeText, "source_number": number}), http.StatusOK)
+	a.expect(a.call("POST", "/api/v1/reports", other, map[string]string{
+		"message_id": safe["message_id"].(string), "feedback": "false_positive",
+	}), http.StatusCreated)
+	a.expectReputation(user, number, 0, 2)
 }
 
 // Parallel checks cannot count twice: a user's report on a number is unique,
@@ -63,10 +140,27 @@ func TestConcurrentChecksCountOnce(t *testing.T) {
 	a.expectReputation(owner, shared, 0.8, 4)
 }
 
-// Migration 0004 runs over data the old code left behind: a number pushed to
-// 1.0 by one account checking the same scam twice (BUG-02). It records one
-// report per user and recounts the number from them. It runs in its own
-// schema, so the API tests' tables are not touched.
+// The same feedback sent several times at once is stored once and counted once.
+func TestConcurrentFeedbackCountsOnce(t *testing.T) {
+	a := newAPI(t, 0)
+	owner, _ := a.register("+77000000351")
+	const number = "+77015550351"
+
+	check := a.expect(a.call("POST", "/api/v1/sms/check", owner, map[string]string{"text": safeText, "source_number": number}), http.StatusOK)
+	report := map[string]string{"message_id": check["message_id"].(string), "feedback": "confirmed"}
+	statuses := a.postInParallel(10, func(int) (string, string, any) {
+		return "/api/v1/reports", owner, report
+	})
+	expectStatusCounts(t, statuses, map[int]int{http.StatusCreated: 1, http.StatusOK: 9})
+	a.expectReputation(owner, number, 0.2, 1)
+	expectReportRows(t, report["message_id"], 1)
+}
+
+// Migration 0004 runs over data the old code left behind: duplicate feedback
+// rows (BUG-05) and a number pushed to 1.0 by one account (BUG-02). It keeps
+// the newest feedback per user and message and recounts the number from what
+// distinct users say. It runs in its own schema, so the API tests' tables are
+// not touched.
 func TestReputationMigrationCleansUpOldData(t *testing.T) {
 	if pool == nil {
 		t.Skip("integration tests skipped: set TEST_DATABASE_URL and TEST_REDIS_URL")
@@ -110,8 +204,8 @@ func TestReputationMigrationCleansUpOldData(t *testing.T) {
 	}
 	apply(false)
 
-	// User 1 checked the same scam SMS twice, user 2 a safe message from the
-	// same number, user 3 the scam once.
+	// User 1 checked the same scam SMS twice and changed their feedback to a
+	// false alarm; user 2 confirmed a safe message twice; user 3 only checked.
 	exec(`INSERT INTO users (id, phone, password_hash) VALUES
 		('00000000-0000-0000-0000-000000000001', '+77000000401', 'x'),
 		('00000000-0000-0000-0000-000000000002', '+77000000402', 'x'),
@@ -122,8 +216,37 @@ func TestReputationMigrationCleansUpOldData(t *testing.T) {
 		('10000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000002', 'sms', 'safe', '+77015550401', 'safe'),
 		('10000000-0000-0000-0000-000000000004', '00000000-0000-0000-0000-000000000003', 'sms', 'scam', '+77015550401', 'scam')`)
 	exec(`INSERT INTO numbers (number, reports_count, risk_score) VALUES ('+77015550401', 7, 1.0)`)
+	exec(`INSERT INTO reports (user_id, message_id, feedback, created_at) VALUES
+		('00000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'confirmed', now() - interval '3 hours'),
+		('00000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'confirmed', now() - interval '2 hours'),
+		('00000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'false_positive', now() - interval '1 hour'),
+		('00000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000003', 'confirmed', now() - interval '2 hours'),
+		('00000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000003', 'confirmed', now() - interval '1 hour')`)
 
 	apply(true)
+
+	var feedbacks []string
+	rows, err := conn.Query(ctx, `SELECT feedback::text FROM reports ORDER BY user_id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for rows.Next() {
+		var feedback string
+		if err := rows.Scan(&feedback); err != nil {
+			t.Fatal(err)
+		}
+		feedbacks = append(feedbacks, feedback)
+	}
+	if rows.Err() != nil || fmt.Sprint(feedbacks) != "[false_positive confirmed]" {
+		t.Fatalf("expected the newest feedback of each user, got %v (%v)", feedbacks, rows.Err())
+	}
+
+	_, err = conn.Exec(ctx, `INSERT INTO reports (user_id, message_id, feedback) VALUES
+		('00000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000003', 'confirmed')`)
+	var pgErr *pgconn.PgError
+	if !errors.As(err, &pgErr) || pgErr.Code != "23505" {
+		t.Fatalf("expected a second report on the same message to violate the unique index, got %v", err)
+	}
 
 	var says string
 	if err := conn.QueryRow(ctx, `
@@ -131,8 +254,8 @@ func TestReputationMigrationCleansUpOldData(t *testing.T) {
 		FROM number_reports WHERE number = '+77015550401'`).Scan(&says); err != nil {
 		t.Fatal(err)
 	}
-	if says != "1:true 3:true" {
-		t.Fatalf("expected one scam report each from users 1 and 3, got %q", says)
+	if says != "1:false 2:true 3:true" {
+		t.Fatalf("expected user 1 to say not scam and users 2 and 3 scam, got %q", says)
 	}
 
 	var count int
@@ -140,8 +263,8 @@ func TestReputationMigrationCleansUpOldData(t *testing.T) {
 	if err := conn.QueryRow(ctx, `SELECT reports_count, risk_score FROM numbers WHERE number = '+77015550401'`).Scan(&count, &risk); err != nil {
 		t.Fatal(err)
 	}
-	if count != 2 || math.Abs(risk-0.4) > 1e-9 {
-		t.Fatalf("expected the number recounted to 2 reports and 0.4, got %d and %v", count, risk)
+	if count != 2 || math.Abs(risk-0.2) > 1e-9 {
+		t.Fatalf("expected the number recounted to 2 reports and 0.2, got %d and %v", count, risk)
 	}
 }
 
@@ -159,6 +282,15 @@ func (a *api) expectReputation(token, number string, risk float64, reports int) 
 	gotRisk, gotReports := a.reputation(token, number)
 	if math.Abs(gotRisk-risk) > 1e-9 || gotReports != reports {
 		a.t.Fatalf("number %s: expected risk %v with %d reports, got %v with %d", number, risk, reports, gotRisk, gotReports)
+	}
+}
+
+func expectReportRows(t *testing.T, messageID any, want int) {
+	t.Helper()
+	var count int
+	if err := pool.QueryRow(context.Background(),
+		`SELECT count(*) FROM reports WHERE message_id = $1`, messageID).Scan(&count); err != nil || count != want {
+		t.Fatalf("expected %d stored reports for the message, got %d (%v)", want, count, err)
 	}
 }
 

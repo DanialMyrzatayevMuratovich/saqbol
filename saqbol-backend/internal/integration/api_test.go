@@ -154,7 +154,9 @@ func TestReports(t *testing.T) {
 	owner, _ := a.register("+77000000151")
 	stranger, _ := a.register("+77000000152")
 
-	check := a.expect(a.call("POST", "/api/v1/sms/check", owner, map[string]string{"text": scamText, "source_number": "+77015550114"}), http.StatusOK)
+	// A safe verdict leaves the number alone, so the report below is what
+	// raises it. A scam verdict would already have counted this user.
+	check := a.expect(a.call("POST", "/api/v1/sms/check", owner, map[string]string{"text": safeText, "source_number": "+77015550114"}), http.StatusOK)
 	messageID := check["message_id"].(string)
 	before := a.expect(a.call("GET", "/api/v1/numbers/+77015550114/risk", owner, nil), http.StatusOK)["risk_score"].(float64)
 

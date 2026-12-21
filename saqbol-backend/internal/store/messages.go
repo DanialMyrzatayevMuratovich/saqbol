@@ -69,23 +69,6 @@ func (r *MessageRepo) ListAll(ctx context.Context, verdict string, limit int) ([
 	return items, rows.Err()
 }
 
-func (r *MessageRepo) BelongsToUser(ctx context.Context, messageID, userID string) (bool, error) {
-	var exists bool
-	err := r.pool.QueryRow(ctx, `
-		SELECT EXISTS(SELECT 1 FROM messages WHERE id = $1 AND user_id = $2)`,
-		messageID, userID,
-	).Scan(&exists)
-	return exists, err
-}
-
-func (r *MessageRepo) SourceNumber(ctx context.Context, messageID string) (string, error) {
-	var number string
-	err := r.pool.QueryRow(ctx, `
-		SELECT COALESCE(source_number, '') FROM messages WHERE id = $1`, messageID,
-	).Scan(&number)
-	return number, err
-}
-
 // historySelect reads checked messages with the category and triggers of their
 // latest detection; callers add WHERE, ORDER BY and LIMIT.
 const historySelect = `
