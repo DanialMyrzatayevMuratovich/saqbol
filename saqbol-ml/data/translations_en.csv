@@ -2247,3 +2247,492 @@ Kaspi: перевод 17 000 тг от Гульнара ожидает подт�
 "Kaspi Gold: код 558324. Никому не сообщайте. Если это не вы, звоните +7 736 128 18 25","Kaspi Gold: code 558324. Do not share it with anyone. If this wasn't you, call +7 736 128 18 25"
 "На вас оформлен кредит мошенниками. Дело ведет МВД РК, оператор +7 739 541 30 35","A loan has been taken out in your name by fraudsters. The case is being handled by the Ministry of Internal Affairs of Kazakhstan, operator +7 739 541 30 35"
 Altel: подключена подписка за 488 тг/нед. Отключить *381#,Altel: subscription activated for 488 KZT/week. Unsubscribe: *381#
+"Мама, я попала в аварию, нужны деньги на лечение. Переведи 150 000 на эту карту, потом всё объясню","Mom, I've been in an accident and need money for treatment. Transfer 150,000 to this card, I'll explain everything later"
+"Пап, это мой новый номер, старый телефон разбился. Срочно скинь 80 000, очень нужно","Dad, this is my new number, my old phone broke. Urgently send 80,000, I really need it"
+"Мам, меня задержали, нужно заплатить штраф, иначе посадят. Переведи 300 000 на этот номер и не звони, я не могу говорить","Mom, I've been detained, I need to pay a fine or they'll lock me up. Transfer 300,000 to this number and don't call, I can't talk"
+"Ваш сын попал в ДТП и сбил человека. Чтобы не заводили дело, нужны деньги, ждём ответа","Your son was in a car crash and hit a person. To keep a case from being opened, money is needed, we are waiting for an answer"
+"Мамочка, я в беде, срочно нужны деньги. Не говори папе, переведи на эту карту сколько сможешь","Mommy, I'm in trouble, I urgently need money. Don't tell dad, transfer as much as you can to this card"
+"Бабушка, это я, твой внук. Попал в аварию, другу нужны деньги на операцию. Переведи 250 000, только никому не говори","Grandma, it's me, your grandson. I've been in an accident and my friend needs money for an operation. Transfer 250,000, just don't tell anyone"
+"Мам, у меня проблемы, срочно переведи 50 000 на карту друга, телефон садится, напиши в ватсап","Mom, I'm in trouble, urgently transfer 50,000 to my friend's card, my phone is dying, text me on WhatsApp"
+"Привет, это Айгерим, пишу с чужого телефона. Попала в полицию, нужны деньги на залог. Скинь на эту карту 200 000","Hi, it's Aigerim, I'm writing from someone else's phone. I've ended up at the police and need bail money. Send 200,000 to this card"
+"Ваша дочь в больнице после аварии, нужна срочная операция. Переведите 400 000 на эту карту, врач ждёт","Your daughter is in hospital after an accident and needs urgent surgery. Transfer 400,000 to this card, the doctor is waiting"
+"Папа, я сбил пешехода, сейчас в полиции. Нужно 500 000, чтобы решить вопрос. Маме не говори","Dad, I hit a pedestrian and I'm at the police now. I need 500,000 to settle this. Don't tell mom"
+"Мама, я потерял телефон, это мой новый номер. Срочно нужны деньги, переведи 70 000 на эту карту","Mom, I lost my phone, this is my new number. I urgently need money, transfer 70,000 to this card"
+"Сестрёнка, выручай, срочно нужны 100 000. Положи на этот номер, вечером верну. Не звони, я на совещании","Sis, help me out, I urgently need 100,000. Top up this number, I'll pay you back tonight. Don't call, I'm in a meeting"
+"Мам, это я. Меня забрали в полицию, нужен адвокат. Срочно переведи деньги на эту карту, потом объясню","Mom, it's me. I've been taken to the police and need a lawyer. Urgently transfer money to this card, I'll explain later"
+"Ата, я в беде, никому не говори. Отправь 150 000 на эту карту, очень срочно","Grandpa, I'm in trouble, don't tell anyone. Send 150,000 to this card, it's very urgent"
+"Мама, я разбил чужую машину, хозяин требует деньги. Срочно скинь 350 000, иначе вызовет полицию","Mom, I crashed someone's car and the owner is demanding money. Urgently send 350,000 or he'll call the police"
+"Тётя, это Данияр с нового номера. Срочно нужны деньги на лечение мамы, переведи на эту карту, позже позвоню","Auntie, it's Daniyar from a new number. I urgently need money for mom's treatment, transfer it to this card, I'll call later"
+"Мам, не могу говорить, я в больнице. Нужны деньги на анализы, переведи 60 000 на этот номер","Mom, I can't talk, I'm in hospital. I need money for tests, transfer 60,000 to this number"
+"Пап, попал в аварию на трассе, все живы, но надо заплатить за ремонт. Переведи 280 000 на эту карту","Dad, I was in an accident on the highway, everyone is alive, but I have to pay for repairs. Transfer 280,000 to this card"
+"Анашым, мен апатқа түстім, шұғыл ақша керек. Мына картаға 150 000 теңге аудар","Mom, I've had an accident and urgently need money. Transfer 150,000 tenge to this card"
+"Апа, бұл менің жаңа нөмірім, телефоным сынып қалды. Тез ақша аударып жібер, кейін түсіндіремін","Mom, this is my new number, my phone broke. Send me money quickly, I'll explain later"
+"Әке, мені полиция ұстап алды, айыппұл төлеу керек. 300 000 теңге жібер, анама айтпа","Dad, the police have detained me and I have to pay a fine. Send 300,000 tenge, don't tell mom"
+"Мама, адам қағып кеттім, қазір полициядамын. Тез ақша аудар, қоңырау шалма","Mom, I hit a person with the car and I'm at the police now. Transfer money quickly, don't call"
+"Әжеке, бұл немереңмін. Апатқа ұшырадым, емделуге ақша керек. Осы картаға 200 000 теңге салып жібер","Grandma, it's your grandson. I've had an accident and need money for treatment. Put 200,000 tenge on this card"
+"Аға, шұғыл ақша керек, ауруханадамын. Мына нөмірге 50 000 теңге жібер, кейін қайтарамын","Brother, I urgently need money, I'm in hospital. Send 50,000 tenge to this number, I'll pay you back later"
+"Апа, мен қиын жағдайда қалдым, ешкімге айтпа. Тез ақша сал, мына картаға","Mom, I'm in a difficult situation, don't tell anyone. Quickly put money on this card"
+"Анашым, телефоным бұзылып қалды, бұл жаңа нөмірім. Досымның картасына 80 000 теңге аудар, өте шұғыл","Mom, my phone broke, this is my new number. Transfer 80,000 tenge to my friend's card, it's very urgent"
+"Әке, апатқа түсіп қалдым, көлікті жөндеуге ақша керек. Тез ақша аудар, анама айтпа","Dad, I've had an accident and need money to repair the car. Transfer money quickly, don't tell mom"
+"Сәлем, бұл Ерлан, басқа телефоннан жазып тұрмын. Полицияда отырмын, кепілге ақша керек. Мына картаға 250 000 аудар","Hi, it's Yerlan, I'm writing from another phone. I'm at the police and need bail money. Transfer 250,000 to this card"
+"Балаңыз ауруханада, шұғыл ота керек. Осы шотқа 400 000 теңге аударыңыз, дәрігер күтіп тұр","Your child is in hospital and needs urgent surgery. Transfer 400,000 tenge to this account, the doctor is waiting"
+"Мама, қоңырау шалма, сөйлесе алмаймын. Тез ақша керек, мына нөмірге 60 000 жібер","Mom, don't call, I can't talk. I need money fast, send 60,000 to this number"
+"Інішек, мені ұстап алды, ешкімге айтпа. Жедел ақша аудар, кейін бәрін айтамын","Little brother, I've been detained, don't tell anyone. Transfer money urgently, I'll tell you everything later"
+"Анашым, адам қағып алдым, мәселені шешу үшін 500 000 теңге керек. Мына картаға аудар","Mom, I hit a person, I need 500,000 tenge to settle the matter. Transfer it to this card"
+"Ата, бұл менің жаңа нөмірім. Шұғыл ақша керек, мына картаға 120 000 теңге салып жібер","Grandpa, this is my new number. I urgently need money, put 120,000 tenge on this card"
+"Апай, ұлыңыз апатқа түсті, ауруханада жатыр. Емдеуге 350 000 теңге керек, осы картаға аударыңыз","Ma'am, your son has been in an accident and is in hospital. Treatment costs 350,000 tenge, transfer it to this card"
+"Мам, я доехал, всё хорошо. Позвоню вечером","Mom, I've arrived, everything is fine. I'll call in the evening"
+"Анашым, жетіп алдым, бәрі жақсы. Кешке қоңырау шаламын","Mom, I've arrived, everything is fine. I'll call in the evening"
+"Пап, я перевёл тебе за коммуналку, проверь","Dad, I've transferred you the money for the utilities, check it"
+"Әке, коммуналдыққа ақша аударып жібердім, тексеріп көр","Dad, I've transferred you the money for the utilities, check it"
+"Мама, вернул тебе 20 000, спасибо, что выручила","Mom, I've returned the 20,000 to you, thanks for helping me out"
+"Анашым, 20 000 теңгені қайтардым, көмектескеніңе рахмет","Mom, I've returned the 20,000 to you, thanks for helping me out"
+"Бабушка, мы приедем в субботу к обеду, ничего не готовь","Grandma, we'll come on Saturday for lunch, don't cook anything"
+"Әжеке, сенбі күні түске қарай барамыз, ештеңе дайындамаңыз","Grandma, we'll come on Saturday for lunch, don't cook anything"
+"Сынок, деньги на проезд положила тебе на карту, не трать на ерунду","Son, I've put money for transport on your card, don't waste it"
+"Балам, жол ақысын картаңа салып қойдым, бекер жұмсама","Son, I've put money for transport on your card, don't waste it"
+"Мам, у меня сел телефон, пишу с телефона Асель. Буду дома через час","Mom, my phone died, I'm writing from Asel's phone. I'll be home in an hour"
+"Анашым, телефоным отырып қалды, Асельдің телефонынан жазып тұрмын. Бір сағаттан кейін үйде боламын","Mom, my phone died, I'm writing from Asel's phone. I'll be home in an hour"
+"Пап, я в больнице на плановом осмотре, всё нормально, перезвоню после обеда","Dad, I'm at the hospital for a routine check-up, everything is fine, I'll call back after lunch"
+"Әке, ауруханада жоспарлы тексеруден өтіп жатырмын, бәрі жақсы, түстен кейін хабарласамын","Dad, I'm at the hospital for a routine check-up, everything is fine, I'll call back after lunch"
+"Не звони пока, я на паре. Напишу после занятий","Don't call for now, I'm in class. I'll text after classes"
+"Қазір қоңырау шалма, сабақтамын. Сабақтан кейін жазамын","Don't call for now, I'm in class. I'll text after classes"
+"Мама, это мой новый номер, старую сим-карту потерял. Сохрани, пожалуйста","Mom, this is my new number, I lost my old SIM card. Please save it"
+"Мама, бұл менің жаңа нөмірім, ескі сим-картамды жоғалттым. Сақтап қойшы","Mom, this is my new number, I lost my old SIM card. Please save it"
+"Тётя, спасибо за подарок! Деньги на карту пришли","Auntie, thanks for the gift! The money arrived on my card"
+"Апа, сыйлығыңызға рахмет! Ақша картаға түсті","Auntie, thanks for the gift! The money arrived on my card"
+"Пап, попал в пробку на Абая, опоздаю минут на двадцать","Dad, I'm stuck in traffic on Abay street, I'll be about twenty minutes late"
+"Әке, Абай көшесінде кептеліске тұрып қалдым, жиырма минутқа кешігемін","Dad, I'm stuck in traffic on Abay street, I'll be about twenty minutes late"
+"Инвестируйте от 50 000 тг в акции KazMunayGas и получайте от 400 000 тг в месяц. Гарантированный доход, регистрация по ссылке","Invest from 50,000 KZT in KazMunayGas shares and get from 400,000 KZT a month. Guaranteed income, register via the link"
+"KazMunayGas акцияларына 50 000 теңгеден инвестициялаңыз, айына 400 000 теңге табыс табыңыз. Кепілдендірілген табыс, сілтеме арқылы тіркеліңіз","Invest from 50,000 KZT in KazMunayGas shares and get from 400,000 KZT a month. Guaranteed income, register via the link"
+Пассивный доход от 3% в день! Вложите 100 000 и выводите прибыль ежедневно: invest-dohod.pro,"Passive income from 3% a day! Invest 100,000 and withdraw profit daily: invest-dohod.pro"
+"Күніне 3% пассивті табыс! 100 000 теңге салып, пайданы күн сайын шығарыңыз: invest-dohod.pro","Passive income from 3% a day! Invest 100,000 and withdraw profit daily: invest-dohod.pro"
+"Удвоим ваши деньги за неделю. Минимальный депозит 20 000 тг, пишите в Telegram","We will double your money in a week. Minimum deposit 20,000 KZT, write to us on Telegram"
+"Ақшаңызды бір аптада екі есе көбейтеміз. Ең аз салым 20 000 теңге, Telegram-ға жазыңыз","We will double your money in a week. Minimum deposit 20,000 KZT, write to us on Telegram"
+Государственная программа: каждый гражданин РК может получать 600 000 тг в месяц от нефтяных доходов. Внесите 40 000 тг для активации счёта,"State programme: every citizen of Kazakhstan can receive 600,000 KZT a month from oil revenues. Pay 40,000 KZT to activate the account"
+Мемлекеттік бағдарлама: әр азамат мұнай табысынан айына 600 000 теңге ала алады. Шотты белсендіру үшін 40 000 теңге төлеңіз,"State programme: every citizen of Kazakhstan can receive 600,000 KZT a month from oil revenues. Pay 40,000 KZT to activate the account"
+"Криптобот зарабатывает за вас 5% в день. Начните инвестировать с 25 000 тг, доход без риска","A crypto bot earns 5% a day for you. Start investing from 25,000 KZT, risk-free income"
+"Криптобот сіз үшін күніне 5% табады. 25 000 теңгеден инвестициялаңыз, тәуекелсіз табыс","A crypto bot earns 5% a day for you. Start investing from 25,000 KZT, risk-free income"
+"Вложите 30 000 тг сегодня и получайте по 15 000 тг каждую неделю. Гарантированная прибыль, вывод на Kaspi","Invest 30,000 KZT today and get 15,000 KZT every week. Guaranteed profit, withdrawal to Kaspi"
+"Бүгін 30 000 теңге салыңыз, әр апта сайын 15 000 теңге алыңыз. Кепілдендірілген пайда, Kaspi-ге шығару","Invest 30,000 KZT today and get 15,000 KZT every week. Guaranteed profit, withdrawal to Kaspi"
+"Брокер Freedom Invest Pro: доходность 40% в месяц, вложения от 50 000 тг. Оставьте заявку: freedom-invest.site","Broker Freedom Invest Pro: 40% a month return, investments from 50,000 KZT. Leave a request: freedom-invest.site"
+"Freedom Invest Pro брокері: айына 40% табыс, салым 50 000 теңгеден. Өтінім қалдырыңыз: freedom-invest.site","Broker Freedom Invest Pro: 40% a month return, investments from 50,000 KZT. Leave a request: freedom-invest.site"
+Вы одобрены для участия в инвестиционной программе Halyk. Внесите 50 000 тг и получайте 10% в день: halyk-invest.top,"You have been approved for the Halyk investment programme. Deposit 50,000 KZT and get 10% a day: halyk-invest.top"
+"Halyk инвестициялық бағдарламасына қатысуға мақұлдандыңыз. 50 000 теңге салыңыз, күніне 10% алыңыз: halyk-invest.top","You have been approved for the Halyk investment programme. Deposit 50,000 KZT and get 10% a day: halyk-invest.top"
+Заработок на бирже без опыта: от 50 000 тг в день. Инвестируй 20 000 тг и начни уже сегодня,"Earning on the exchange without experience: from 50,000 KZT a day. Invest 20,000 KZT and start today"
+"Тәжірибесіз биржада табыс: күніне 50 000 теңгеден. 20 000 теңге инвестиция салыңыз да, бүгін бастаңыз","Earning on the exchange without experience: from 50,000 KZT a day. Invest 20,000 KZT and start today"
+Последний шанс войти в проект! Вложи 10 000 — через месяц получишь 100 000. Пиши в WhatsApp,"Last chance to join the project! Put in 10,000 and in a month you'll get 100,000. Write on WhatsApp"
+"Жобаға кіруге соңғы мүмкіндік! 10 000 теңге салсаң, бір айдан кейін 100 000 аласың. WhatsApp-қа жаз","Last chance to join the project! Put in 10,000 and in a month you'll get 100,000. Write on WhatsApp"
+Инвестиционная платформа: гарантированная выплата 25% каждую неделю. Пополните счёт от 30 000 тг по ссылке,"Investment platform: guaranteed payout of 25% every week. Top up your account from 30,000 KZT via the link"
+Инвестициялық платформа: әр апта сайын 25% кепілдендірілген төлем. Шотты 30 000 теңгеден сілтеме арқылы толтырыңыз,"Investment platform: guaranteed payout of 25% every week. Top up your account from 30,000 KZT via the link"
+"Мой куратор помог заработать 2 млн за месяц. Вложите от 50 000 и получайте пассивный доход, пишите в Telegram","My mentor helped me earn 2 million in a month. Invest from 50,000 and get passive income, write on Telegram"
+"Кураторым бір айда 2 млн табуға көмектесті. 50 000-нан салып, пассивті табыс алыңыз, Telegram-ға жазыңыз","My mentor helped me earn 2 million in a month. Invest from 50,000 and get passive income, write on Telegram"
+"Курсы по инвестициям для начинающих. Первое занятие бесплатно, запись по ссылке в профиле","Investment courses for beginners. The first lesson is free, sign up via the link in the profile"
+"Бастаушыларға арналған инвестиция курстары. Алғашқы сабақ тегін, профильдегі сілтеме арқылы жазылыңыз","Investment courses for beginners. The first lesson is free, sign up via the link in the profile"
+Сигналы для трейдинга с доходностью до 30% в месяц. Подписка 5 000 тг,"Trading signals with returns of up to 30% a month. Subscription 5,000 KZT"
+Айына 30%-ға дейін табыс беретін трейдинг сигналдары. Жазылым 5 000 теңге,"Trading signals with returns of up to 30% a month. Subscription 5,000 KZT"
+Kaspi Депозит: начислено вознаграждение 1 250 тг. Ставка 14% годовых,"Kaspi Deposit: interest of 1,250 KZT has been credited. Rate 14% per year"
+Kaspi Депозит: сыйақы есептелді 1 250 теңге. Жылдық мөлшерлеме 14%,"Kaspi Deposit: interest of 1,250 KZT has been credited. Rate 14% per year"
+Halyk: ваш депозит пополнен на 50 000 тг. Подробности в приложении Homebank,"Halyk: your deposit has been topped up by 50,000 KZT. Details in the Homebank app"
+Halyk: депозитіңіз 50 000 теңгеге толықтырылды. Толығырақ Homebank қосымшасында,"Halyk: your deposit has been topped up by 50,000 KZT. Details in the Homebank app"
+Freedom Broker: сделка по покупке акций исполнена. Отчёт в личном кабинете,Freedom Broker: the share purchase order has been executed. The report is in your personal account
+Freedom Broker: акцияларды сатып алу мәмілесі орындалды. Есеп жеке кабинетте,Freedom Broker: the share purchase order has been executed. The report is in your personal account
+"Привет! Посмотри, тут ты на фото с праздника: Фото_2024.apk","Hi! Look, here you are in the photo from the party: Фото_2024.apk"
+"Сәлем! Қара, мерекедегі суретте сен тұрсың: Фото_2024.apk","Hi! Look, here you are in the photo from the party: Фото_2024.apk"
+"Это ты на видео? Открой файл Video_23.apk, там всё видно","Is that you in the video? Open the file Video_23.apk, everything is there"
+"Видеодағы сен бе? Video_23.apk файлын аш, бәрі көрінеді","Is that you in the video? Open the file Video_23.apk, everything is there"
+Приглашаем на свадьбу! Приглашение в файле Priglashenie.apk,You are invited to a wedding! The invitation is in the file Priglashenie.apk
+Тойға шақырамыз! Шақыру Shaqyru.apk файлында,You are invited to a wedding! The invitation is in the file Shaqyru.apk
+Казпочта: ваша посылка ожидает доставки. Установите приложение для отслеживания: post_tracker.apk,Kazpost: your parcel is awaiting delivery. Install the tracking app: post_tracker.apk
+Қазпошта: сәлемдемеңіз жеткізуді күтуде. Бақылау үшін қосымшаны орнатыңыз: post_tracker.apk,Kazpost: your parcel is awaiting delivery. Install the tracking app: post_tracker.apk
+"Kaspi: обновите приложение до новой версии, иначе карта будет заблокирована. Скачать: kaspi_update.apk",Kaspi: update the app to the new version or your card will be blocked. Download: kaspi_update.apk
+"Kaspi: қосымшаны жаңа нұсқаға жаңартыңыз, әйтпесе карта бұғатталады. Жүктеу: kaspi_update.apk",Kaspi: update the app to the new version or your card will be blocked. Download: kaspi_update.apk
+Штраф за превышение скорости. Фото нарушения в приложении: shtraf_foto.apk,Speeding fine. Photo of the violation in the app: shtraf_foto.apk
+Жылдамдықты асырғаныңыз үшін айыппұл. Бұзушылық суреті қосымшада: shtraf_foto.apk,Speeding fine. Photo of the violation in the app: shtraf_foto.apk
+"Ваше фото опубликовали в сети, посмотрите: http://foto-baza.online/view.apk","Your photo has been posted online, take a look: http://foto-baza.online/view.apk"
+Документы по вашему делу во вложении: Dokumenty (2).apk. Ознакомьтесь срочно,The documents on your case are attached: Dokumenty (2).apk. Read them urgently
+Ісіңіз бойынша құжаттар тіркелген: Dokumenty (2).apk. Шұғыл танысыңыз,The documents on your case are attached: Dokumenty (2).apk. Read them urgently
+"Привет, это ты на фото? Посмотри по ссылке: foto-view.site/7731","Hi, is that you in the photo? Look at the link: foto-view.site/7731"
+"Сәлем, суреттегі сен бе? Сілтеме арқылы қара: foto-view.site/7731","Hi, is that you in the photo? Look at the link: foto-view.site/7731"
+"Смотри, как тебя записали в чужой телефонной книге: kto-zvonil.online",Look how you are saved in someone else's phone book: kto-zvonil.online
+Басқа біреудің телефон кітабында сені қалай жазып қойғанын қара: kto-zvonil.online,Look how you are saved in someone else's phone book: kto-zvonil.online
+"Фото с выпускного загрузили в общий альбом класса, посмотри в WhatsApp","The graduation photos have been uploaded to the class's shared album, look in WhatsApp"
+"Шығарылым кешінің суреттері сыныптың ортақ альбомына жүктелді, WhatsApp-тан қара","The graduation photos have been uploaded to the class's shared album, look in WhatsApp"
+Скачивайте приложение Kaspi.kz только в App Store или Google Play,Download the Kaspi.kz app only from the App Store or Google Play
+Kaspi.kz қосымшасын тек App Store немесе Google Play-ден жүктеңіз,Download the Kaspi.kz app only from the App Store or Google Play
+"Мам, скинула тебе фото с дачи в ватсап, посмотри","Mom, I've sent you photos from the dacha on WhatsApp, have a look"
+"Анашым, саяжайдан түскен суреттерді WhatsApp-қа жібердім, қарап шық","Mom, I've sent you photos from the dacha on WhatsApp, have a look"
+Банк никогда не присылает приложения файлом. Устанавливайте Homebank только из официальных магазинов,The bank never sends apps as files. Install Homebank only from the official stores
+Банк қосымшаларды ешқашан файл ретінде жібермейді. Homebank-ті тек ресми дүкендерден орнатыңыз,The bank never sends apps as files. Install Homebank only from the official stores
+"Kaspi: на ваше имя поступил возврат 18 500 тг. Ответьте 1, чтобы ссылка стала активной, и получите деньги","Kaspi: a refund of 18,500 KZT has been issued in your name. Reply 1 so that the link becomes active and get the money"
+"Kaspi: атыңызға 18 500 теңге қайтарым түсті. Сілтеме белсенді болуы үшін 1 деп жауап беріп, ақшаны алыңыз","Kaspi: a refund of 18,500 KZT has been issued in your name. Reply 1 so that the link becomes active and get the money"
+"Ваша посылка не может быть доставлена. Чтобы ссылка стала кликабельной, ответьте Y и уточните адрес: post-kz.click","Your parcel cannot be delivered. To make the link clickable, reply Y and confirm your address: post-kz.click"
+"Сәлемдемеңіз жеткізілмейді. Сілтеме белсенді болуы үшін Y деп жауап беріп, мекенжайды нақтылаңыз: post-kz.click","Your parcel cannot be delivered. To make the link clickable, reply Y and confirm your address: post-kz.click"
+"eGov: начислена социальная выплата 42 000 тг. Если ссылка неактивна, ответьте 1 и откройте её снова","eGov: a social payment of 42,000 KZT has been credited. If the link is not active, reply 1 and open it again"
+"eGov: 42 000 теңге әлеуметтік төлем есептелді. Сілтеме белсенді болмаса, 1 деп жауап беріп, қайта ашыңыз","eGov: a social payment of 42,000 KZT has been credited. If the link is not active, reply 1 and open it again"
+"Отправьте 1 в ответ, чтобы активировать ссылку для получения бонуса",Send 1 in reply to activate the link and get the bonus
+Бонус алу үшін сілтемені белсендіріңіз: жауап ретінде 1 жіберіңіз,Send 1 in reply to activate the link and get the bonus
+"Ваш аккаунт будет удалён. Ответьте ДА, и ссылка для подтверждения станет активной",Your account will be deleted. Reply YES and the confirmation link will become active
+"Аккаунтыңыз жойылады. ИӘ деп жауап беріңіз, сонда растау сілтемесі белсенді болады",Your account will be deleted. Reply YES and the confirmation link will become active
+"Налоговый комитет: у вас переплата 27 300 тг. Чтобы активировать ссылку, ответьте Y","Tax committee: you have an overpayment of 27,300 KZT. To activate the link, reply Y"
+Салық комитеті: сізде 27 300 теңге артық төлем бар. Сілтемені белсендіру үшін Y деп жауап беріңіз,"Tax committee: you have an overpayment of 27,300 KZT. To activate the link, reply Y"
+"Tele2: вам подарок 20 ГБ. Ответьте 1, чтобы ссылка заработала: tele2-bonus.top",Tele2: you have a 20 GB gift. Reply 1 so that the link works: tele2-bonus.top
+Ваша посылка задержана на сортировке. Оплатите доставку 590 тг: kazpost-dostavka.top,Your parcel is held at the sorting centre. Pay 590 KZT for delivery: kazpost-dostavka.top
+Сәлемдемеңіз сұрыптауда ұсталды. Жеткізу үшін 590 теңге төлеңіз: kazpost-dostavka.top,Your parcel is held at the sorting centre. Pay 590 KZT for delivery: kazpost-dostavka.top
+Home Credit: по вашему кредиту обнаружена переплата. Вернуть деньги: homecredit-vozvrat.site,Home Credit: an overpayment on your loan has been found. Get your money back: homecredit-vozvrat.site
+Home Credit: несиеңіз бойынша артық төлем табылды. Ақшаны қайтару: homecredit-vozvrat.site,Home Credit: an overpayment on your loan has been found. Get your money back: homecredit-vozvrat.site
+Kcell: ваш номер будет отключен. Подтвердите владельца: kcell-kz.online,Kcell: your number will be disconnected. Confirm the owner: kcell-kz.online
+Kcell: нөміріңіз өшіріледі. Иесін растаңыз: kcell-kz.online,Kcell: your number will be disconnected. Confirm the owner: kcell-kz.online
+OLX: покупатель оплатил ваш товар. Получить деньги на карту: olx-dostavka.shop,OLX: a buyer has paid for your item. Receive the money on your card: olx-dostavka.shop
+OLX: сатып алушы тауарыңызға төледі. Ақшаны картаға алу: olx-dostavka.shop,OLX: a buyer has paid for your item. Receive the money on your card: olx-dostavka.shop
+Kolesa.kz: ваше объявление заблокировано. Восстановить доступ: kolesa-kz.support,Kolesa.kz: your ad has been blocked. Restore access: kolesa-kz.support
+Kolesa.kz: хабарландыруыңыз бұғатталды. Қолжетімділікті қалпына келтіру: kolesa-kz.support,Kolesa.kz: your ad has been blocked. Restore access: kolesa-kz.support
+eGov: ваша ЭЦП истекает сегодня. Продлите онлайн: egov.kz.ecp-prodlenie.ru,eGov: your digital signature expires today. Renew it online: egov.kz.ecp-prodlenie.ru
+eGov: ЭЦҚ мерзімі бүгін бітеді. Онлайн ұзартыңыз: egov.kz.ecp-prodlenie.ru,eGov: your digital signature expires today. Renew it online: egov.kz.ecp-prodlenie.ru
+BCC: вам одобрен кредит 2 000 000 тг. Подтвердите получение: bcc-kredit.site,"BCC: a loan of 2,000,000 KZT has been approved for you. Confirm receipt: bcc-kredit.site"
+BCC: сізге 2 000 000 теңге несие мақұлданды. Алуды растаңыз: bcc-kredit.site,"BCC: a loan of 2,000,000 KZT has been approved for you. Confirm receipt: bcc-kredit.site"
+Krisha.kz: арендатор внёс предоплату. Подтвердите получение по ссылке krisha-oplata.top,Krisha.kz: the tenant has made a prepayment. Confirm receipt via the link krisha-oplata.top
+Krisha.kz: жалға алушы алдын ала төлем жасады. Алуды сілтеме арқылы растаңыз krisha-oplata.top,Krisha.kz: the tenant has made a prepayment. Confirm receipt via the link krisha-oplata.top
+Beeline: начислено 5 000 бонусов. Активируйте до полуночи: beeline-kz.club,"Beeline: 5,000 bonus points have been credited. Activate them before midnight: beeline-kz.club"
+Beeline: 5 000 бонус есептелді. Түн ортасына дейін белсендіріңіз: beeline-kz.club,"Beeline: 5,000 bonus points have been credited. Activate them before midnight: beeline-kz.club"
+"Wildberries: ваш заказ отменён, возврат 23 400 тг. Оформить: wildberries-vozvrat.online","Wildberries: your order has been cancelled, refund 23,400 KZT. Apply: wildberries-vozvrat.online"
+"Wildberries: тапсырысыңыз жойылды, 23 400 теңге қайтарылады. Рәсімдеу: wildberries-vozvrat.online","Wildberries: your order has been cancelled, refund 23,400 KZT. Apply: wildberries-vozvrat.online"
+"Jusan: подозрительный вход в приложение. Если это не вы, войдите: jusan.kz.login-secure.top","Jusan: suspicious login to the app. If it wasn't you, log in: jusan.kz.login-secure.top"
+"Jusan: қосымшаға күдікті кіру. Бұл сіз болмасаңыз, кіріңіз: jusan.kz.login-secure.top","Jusan: suspicious login to the app. If it wasn't you, log in: jusan.kz.login-secure.top"
+ЕНПФ: вам доступна выплата пенсионных накоплений. Узнать сумму: enpf.kz-vyplaty.site,ENPF: you can withdraw your pension savings. Check the amount: enpf.kz-vyplaty.site
+БЖЗҚ: зейнетақы жинағын алуға болады. Соманы біліңіз: enpf.kz-vyplaty.site,ENPF: you can withdraw your pension savings. Check the amount: enpf.kz-vyplaty.site
+"Kaspi.kz: код подтверждения 7312. Не сообщайте его никому, сотрудники банка его не спрашивают","Kaspi.kz: confirmation code 7312. Do not tell it to anyone, bank staff never ask for it"
+"Kaspi.kz: растау коды 7312. Оны ешкімге айтпаңыз, банк қызметкерлері кодты сұрамайды","Kaspi.kz: confirmation code 7312. Do not tell it to anyone, bank staff never ask for it"
+Halyk: код для подтверждения платежа 552019. Никому не говорите этот код. homebank.kz,Halyk: payment confirmation code 552019. Do not tell anyone this code. homebank.kz
+Halyk: төлемді растау коды 552019. Бұл кодты ешкімге айтпаңыз. homebank.kz,Halyk: payment confirmation code 552019. Do not tell anyone this code. homebank.kz
+Jusan: ваш одноразовый пароль 3390. Не передавайте его третьим лицам. jusan.kz,Jusan: your one-time password is 3390. Do not share it with third parties. jusan.kz
+Jusan: бір реттік құпиясөзіңіз 3390. Оны үшінші тұлғаларға бермеңіз. jusan.kz,Jusan: your one-time password is 3390. Do not share it with third parties. jusan.kz
+Freedom Bank: код входа 6604. Сотрудники банка никогда не запрашивают коды. bankffin.kz,Freedom Bank: login code 6604. Bank employees never ask for codes. bankffin.kz
+Freedom Bank: кіру коды 6604. Банк қызметкерлері ешқашан код сұрамайды. bankffin.kz,Freedom Bank: login code 6604. Bank employees never ask for codes. bankffin.kz
+Home Credit: код для подписания договора 2817. Никому его не сообщайте. homecredit.kz,Home Credit: the code to sign the contract is 2817. Do not tell it to anyone. homecredit.kz
+Home Credit: шартқа қол қою коды 2817. Оны ешкімге айтпаңыз. homecredit.kz,Home Credit: the code to sign the contract is 2817. Do not tell it to anyone. homecredit.kz
+"BCC: код 9047 для входа в BCC.kz. Если вы не входили, просто проигнорируйте сообщение","BCC: code 9047 to log in to BCC.kz. If you did not try to log in, simply ignore this message"
+"BCC: BCC.kz-ке кіру коды 9047. Егер сіз кірмеген болсаңыз, хабарламаны елемеңіз","BCC: code 9047 to log in to BCC.kz. If you did not try to log in, simply ignore this message"
+eGov: ваша справка о несудимости готова. Скачайте её в личном кабинете на egov.kz,eGov: your certificate of no criminal record is ready. Download it from your personal account on egov.kz
+eGov: соттылығының жоқ екені туралы анықтамаңыз дайын. Оны egov.kz жеке кабинетінен жүктеп алыңыз,eGov: your certificate of no criminal record is ready. Download it from your personal account on egov.kz
+egov.kz: заявление на замену удостоверения личности принято. Статус можно проверить в личном кабинете,egov.kz: your application to replace your ID card has been accepted. You can check the status in your personal account
+egov.kz: жеке куәлікті ауыстыру туралы өтінішіңіз қабылданды. Мәртебесін жеке кабинетте тексеріңіз,egov.kz: your application to replace your ID card has been accepted. You can check the status in your personal account
+"Сообщение с портала egov.kz: ваша очередь в ЦОН на 14:30, окно 7","Message from the egov.kz portal: your place in the Public Service Centre queue is at 14:30, window 7"
+"egov.kz порталынан хабарлама: ХҚКО-дағы кезегіңіз 14:30-да, 7-терезе","Message from the egov.kz portal: your place in the Public Service Centre queue is at 14:30, window 7"
+Комитет госдоходов: уведомление о налоге на имущество доступно в кабинете налогоплательщика на kgd.gov.kz,State Revenue Committee: the property tax notice is available in the taxpayer's account on kgd.gov.kz
+Мемлекеттік кірістер комитеті: мүлік салығы туралы хабарлама kgd.gov.kz сайтындағы салық төлеуші кабинетінде,State Revenue Committee: the property tax notice is available in the taxpayer's account on kgd.gov.kz
+ЕНПФ: выписка по вашему пенсионному счёту доступна в личном кабинете на enpf.kz,ENPF: the statement of your pension account is available in your personal account on enpf.kz
+БЖЗҚ: зейнетақы шотыңыздан үзінді enpf.kz жеке кабинетінде қолжетімді,ENPF: the statement of your pension account is available in your personal account on enpf.kz
+Уважаемые студенты! Расписание экзаменов опубликовано на портале nu.edu.kz,Dear students! The exam timetable has been published on the nu.edu.kz portal
+Құрметті студенттер! Емтихан кестесі nu.edu.kz порталында жарияланды,Dear students! The exam timetable has been published on the nu.edu.kz portal
+"SDU: приёмная комиссия напоминает, что документы принимаются до 25 июля. Подробнее на sdu.edu.kz",SDU: the admissions office reminds you that documents are accepted until 25 July. More details at sdu.edu.kz
+SDU: қабылдау комиссиясы құжаттар 25 шілдеге дейін қабылданатынын еске салады. Толығырақ sdu.edu.kz,SDU: the admissions office reminds you that documents are accepted until 25 July. More details at sdu.edu.kz
+Уважаемые родители! Итоги четверти размещены в электронном журнале на mektep.edu.kz,Dear parents! The term results have been posted in the electronic journal on mektep.edu.kz
+Құрметті ата-аналар! Тоқсан қорытындысы mektep.edu.kz электронды журналында орналастырылды,Dear parents! The term results have been posted in the electronic journal on mektep.edu.kz
+Казпочта: отправление RR482915736KZ ждёт вас в отделении 050000. Отследить: post.kz,Kazpost: item RR482915736KZ is waiting for you at post office 050000. Track it at post.kz
+Қазпошта: RR482915736KZ жөнелтілімі 050000 бөлімшесінде сізді күтуде. Бақылау: post.kz,Kazpost: item RR482915736KZ is waiting for you at post office 050000. Track it at post.kz
+"Заказ Wildberries в пункте выдачи, срок хранения 7 дней. wildberries.kz","Your Wildberries order is at the pick-up point, storage period 7 days. wildberries.kz"
+"Wildberries тапсырысыңыз беру пунктінде, сақтау мерзімі 7 күн. wildberries.kz","Your Wildberries order is at the pick-up point, storage period 7 days. wildberries.kz"
+OLX: новое сообщение по вашему объявлению. Ответить можно в приложении или на olx.kz,OLX: a new message about your ad. You can reply in the app or on olx.kz
+OLX: хабарландыруыңыз бойынша жаңа хабарлама. Қосымшада немесе olx.kz сайтында жауап беріңіз,OLX: a new message about your ad. You can reply in the app or on olx.kz
+"Ozon: заказ передан в доставку, курьер привезёт его завтра. Подробнее на ozon.kz","Ozon: your order has been handed over for delivery, the courier will bring it tomorrow. More details at ozon.kz"
+Beeline: на счёте осталось 1 200 тг. Продлить тариф можно в приложении или на beeline.kz,"Beeline: 1,200 KZT is left on your account. You can renew the tariff in the app or on beeline.kz"
+Beeline: шотыңызда 1 200 теңге қалды. Тарифті қосымшада немесе beeline.kz сайтында ұзартуға болады,"Beeline: 1,200 KZT is left on your account. You can renew the tariff in the app or on beeline.kz"
+Kcell: услуга «Безлимит на соцсети» подключена. Управление услугами на kcell.kz,Kcell: the «Unlimited social media» service has been activated. Manage services at kcell.kz
+Kcell: «Әлеуметтік желілерге шексіз» қызметі қосылды. Қызметтерді басқару kcell.kz сайтында,Kcell: the «Unlimited social media» service has been activated. Manage services at kcell.kz
+"Tele2: с 1 числа тариф меняется, подробности на tele2.kz","Tele2: the tariff changes from the 1st, details at tele2.kz"
+"Tele2: 1-күннен бастап тариф өзгереді, толығырақ tele2.kz сайтында","Tele2: the tariff changes from the 1st, details at tele2.kz"
+Казахтелеком: платёж за домашний интернет зачислен. Детализация в личном кабинете telecom.kz,Kazakhtelecom: the payment for home internet has been credited. Details in your personal account at telecom.kz
+Қазақтелеком: үй интернеті үшін төлем есептелді. Толығырақ telecom.kz жеке кабинетінде,Kazakhtelecom: the payment for home internet has been credited. Details in your personal account at telecom.kz
+Krisha.kz: ваше объявление опубликовано и будет активно 30 дней,Krisha.kz: your listing has been published and will be active for 30 days
+Krisha.kz: хабарландыруыңыз жарияланды және 30 күн белсенді болады,Krisha.kz: your listing has been published and will be active for 30 days
+Kolesa.kz: ваше объявление просмотрели 120 раз за неделю,Kolesa.kz: your ad was viewed 120 times this week
+Kaspi.kz: покупка на 12 400 тг в Magnum одобрена. Доступно 85 300 тг,"Kaspi.kz: a purchase of 12,400 KZT at Magnum has been approved. Available balance 85,300 KZT"
+Kaspi.kz: Magnum-да 12 400 теңгеге сатып алу мақұлданды. Қолжетімді 85 300 теңге,"Kaspi.kz: a purchase of 12,400 KZT at Magnum has been approved. Available balance 85,300 KZT"
+Altel: подключён пакет 30 ГБ. Остаток трафика смотрите на altel.kz,Altel: a 30 GB package has been activated. Check your remaining traffic at altel.kz
+Altel: 30 ГБ пакет қосылды. Трафик қалдығын altel.kz сайтынан қараңыз,Altel: a 30 GB package has been activated. Check your remaining traffic at altel.kz
+Activ: ваш номер успешно перенесён. Подробнее на activ.kz,Activ: your number has been transferred successfully. More details at activ.kz
+Elicense.kz: ваше уведомление о начале деятельности принято,Elicense.kz: your notification on the start of activity has been accepted
+Magnum: скидки до 30% на молочную продукцию до воскресенья. Акции на magnum.kz,Magnum: up to 30% off dairy products until Sunday. Offers at magnum.kz
+Magnum: сүт өнімдеріне жексенбіге дейін 30%-ға дейін жеңілдік. Акциялар magnum.kz сайтында,Magnum: up to 30% off dairy products until Sunday. Offers at magnum.kz
+Поликлиника №5: вы записаны к терапевту на 10:40. Отменить приём можно на damumed.kz,Polyclinic No. 5: you have an appointment with the GP at 10:40. You can cancel it at damumed.kz
+№5 емхана: сіз терапевтке 10:40-қа жазылдыңыз. Қабылдауды damumed.kz сайтында болдырмауға болады,Polyclinic No. 5: you have an appointment with the GP at 10:40. You can cancel it at damumed.kz
+Технодом: ваш заказ готов к выдаче в магазине на Абая. technodom.kz,Technodom: your order is ready for pick-up at the store on Abay street. technodom.kz
+Технодом: тапсырысыңыз Абай көшесіндегі дүкенде беруге дайын. technodom.kz,Technodom: your order is ready for pick-up at the store on Abay street. technodom.kz
+"Kino.kz: билеты на сеанс 19:30 оплачены, зал 3, ряд 5","Kino.kz: tickets for the 19:30 show have been paid for, hall 3, row 5"
+"Kino.kz: 19:30 сеансына билеттер төленді, 3-зал, 5-қатар","Kino.kz: tickets for the 19:30 show have been paid for, hall 3, row 5"
+Университет: приказ о зачислении опубликован на сайте kaznu.kz в разделе «Абитуриентам»,University: the enrolment order has been published on kaznu.kz in the «Applicants» section
+Университет: оқуға қабылдау туралы бұйрық kaznu.kz сайтының «Талапкерлерге» бөлімінде жарияланды,University: the enrolment order has been published on kaznu.kz in the «Applicants» section
+Ваша карта будет заблокирована через 24 часа. Подробности: bit.ly/3kZp9Qx,Your card will be blocked in 24 hours. Details: bit.ly/3kZp9Qx
+Картаңыз 24 сағаттан кейін бұғатталады. Толығырақ: bit.ly/3kZp9Qx,Your card will be blocked in 24 hours. Details: bit.ly/3kZp9Qx
+Получите компенсацию за коммунальные услуги 35 000 тг: clck.ru/3BfK2a,"Get compensation for utilities of 35,000 KZT: clck.ru/3BfK2a"
+Коммуналдық қызметтер үшін 35 000 теңге өтемақы алыңыз: clck.ru/3BfK2a,"Get compensation for utilities of 35,000 KZT: clck.ru/3BfK2a"
+"Ваше фото на доске объявлений, посмотри: cutt.ly/foto77","Your photo is on the bulletin board, take a look: cutt.ly/foto77"
+Small: распродажа до -50% на всё. Каталог: bit.ly/small-sale,Small: sale up to -50% on everything. Catalogue: bit.ly/small-sale
+Small: барлығына -50%-ға дейін жеңілдік. Каталог: bit.ly/small-sale,Small: sale up to -50% on everything. Catalogue: bit.ly/small-sale
+Опрос о качестве обслуживания в ЦОН займёт 2 минуты: clck.ru/3Aq7Lm,The survey about service quality at the Public Service Centre takes 2 minutes: clck.ru/3Aq7Lm
+ХҚКО қызмет көрсету сапасы туралы сауалнама 2 минут алады: clck.ru/3Aq7Lm,The survey about service quality at the Public Service Centre takes 2 minutes: clck.ru/3Aq7Lm
+Ваша посылка задержана на таможне. Оплатите пошлину 1 900 тг: posylka-status.top,"Your parcel is held at customs. Pay a duty of 1,900 KZT: posylka-status.top"
+Сәлемдемеңіз кедендік бақылауда ұсталды. 1 900 теңге баж төлеңіз: posylka-status.top,"Your parcel is held at customs. Pay a duty of 1,900 KZT: posylka-status.top"
+Вам положена выплата 85 000 тг как пострадавшему от мошенников. Оформите заявку: vozvrat-sredstv.online,"You are entitled to a payment of 85,000 KZT as a victim of fraud. Submit an application: vozvrat-sredstv.online"
+Алаяқтардан зардап шеккендерге 85 000 теңге төлем тиесілі. Өтініш беріңіз: vozvrat-sredstv.online,"You are entitled to a payment of 85,000 KZT as a victim of fraud. Submit an application: vozvrat-sredstv.online"
+Ваш номер выиграл в лотерее оператора. Заберите приз: lucky-nomer.site,Your number has won the operator's lottery. Collect the prize: lucky-nomer.site
+Нөміріңіз оператордың лотереясында ұтты. Жүлдені алыңыз: lucky-nomer.site,Your number has won the operator's lottery. Collect the prize: lucky-nomer.site
+Штраф ПДД 15 000 тг не оплачен. Оплатите со скидкой 50% до вечера: oplata-shtrafov.online,"A traffic fine of 15,000 KZT is unpaid. Pay it with a 50% discount before tonight: oplata-shtrafov.online"
+ЖҚЕ айыппұлы 15 000 теңге төленбеген. Кешке дейін 50% жеңілдікпен төлеңіз: oplata-shtrafov.online,"A traffic fine of 15,000 KZT is unpaid. Pay it with a 50% discount before tonight: oplata-shtrafov.online"
+"Uvazhaemye roditeli, zavtra roditelskoe sobranie v 18:00 v aktovom zale","Dear parents, the parents' meeting is tomorrow at 18:00 in the assembly hall"
+"Уважаемые родители, завтра родительское собрание в 18:00 в актовом зале","Dear parents, the parents' meeting is tomorrow at 18:00 in the assembly hall"
+"Mama, ya doma, vse horosho. Pozvonyu vecherom","Mom, I'm home, everything is fine. I'll call in the evening"
+"Мама, я дома, всё хорошо. Позвоню вечером","Mom, I'm home, everything is fine. I'll call in the evening"
+Zakaz uzhe v postamate. Kod dlya polucheniya 4417. Podrobnee na kaspi.kz,The order is already in the parcel locker. Pick-up code 4417. More details at kaspi.kz
+Заказ уже в постамате. Код для получения 4417. Подробнее на kaspi.kz,The order is already in the parcel locker. Pick-up code 4417. More details at kaspi.kz
+"Uvazhaemyi student, raspisanie konsultacii opublikovano na saite sdu.edu.kz","Dear student, the consultation schedule has been published on sdu.edu.kz"
+"Уважаемый студент, расписание консультаций опубликовано на сайте sdu.edu.kz","Dear student, the consultation schedule has been published on sdu.edu.kz"
+"Zavtra zanyatiya otmenyayutsya, sledite za obyavleniyami v chate gruppy","Tomorrow's classes are cancelled, follow the announcements in the group chat"
+"Завтра занятия отменяются, следите за объявлениями в чате группы","Tomorrow's classes are cancelled, follow the announcements in the group chat"
+"Papa, menya zaderzhali, nuzhno zaplatit shtraf. Skin 100 000 na etot nomer i ne zvoni","Dad, I've been detained and need to pay a fine. Send 100,000 to this number and don't call"
+"Папа, меня задержали, нужно заплатить штраф. Скинь 100 000 на этот номер и не звони","Dad, I've been detained and need to pay a fine. Send 100,000 to this number and don't call"
+Vasha posylka zaderzhana. Oplatite dostavku po ssylke: kazpost-dostavka.top,Your parcel is delayed. Pay for delivery via the link: kazpost-dostavka.top
+Ваша посылка задержана. Оплатите доставку по ссылке: kazpost-dostavka.top,Your parcel is delayed. Pay for delivery via the link: kazpost-dostavka.top
+"Vlozhite 20 000 tg v kriptoproekt, dohod ot 4% v den. Pishite v Telegram","Invest 20,000 KZT in a crypto project, income from 4% a day. Write on Telegram"
+"Вложите 20 000 тг в криптопроект, доход от 4% в день. Пишите в Telegram","Invest 20,000 KZT in a crypto project, income from 4% a day. Write on Telegram"
+"Smotri, tebya snyali na video: Video_7.apk","Look, someone filmed you: Video_7.apk"
+"Смотри, тебя сняли на видео: Video_7.apk","Look, someone filmed you: Video_7.apk"
+"eGov: obnovite dannye profilya, inache dostup budet zakryt: egov-akkaunt.online","eGov: update your profile details, otherwise access will be closed: egov-akkaunt.online"
+"eGov: обновите данные профиля, иначе доступ будет закрыт: egov-akkaunt.online","eGov: update your profile details, otherwise access will be closed: egov-akkaunt.online"
+Зарплата 350 000 тг зачислена на вашу карту Kaspi Gold,"A salary of 350,000 KZT has been credited to your Kaspi Gold card"
+Kaspi Gold картаңызға 350 000 теңге жалақы түсті,"A salary of 350,000 KZT has been credited to your Kaspi Gold card"
+"Мама, я купила продукты на 15 000 тенге, чек скину вечером","Mom, I bought groceries for 15,000 tenge, I'll send you the receipt in the evening"
+"Анашым, 15 000 теңгеге азық-түлік алдым, чекті кешке жіберемін","Mom, I bought groceries for 15,000 tenge, I'll send you the receipt in the evening"
+"Мам, деньги получил, спасибо большое! Куплю куртку","Mom, I got the money, thank you so much! I'll buy a jacket"
+"Анашым, ақшаны алдым, көп рахмет! Күрте сатып аламын","Mom, I got the money, thank you so much! I'll buy a jacket"
+"Пап, перевела тебе 40 000 тенге на карту за билеты","Dad, I've transferred 40,000 tenge to your card for the tickets"
+"Әке, билеттер үшін картаңа 40 000 теңге аудардым","Dad, I've transferred 40,000 tenge to your card for the tickets"
+"Мам, положила тебе на карту 30 000 тенге, купи лекарства","Mom, I've put 30,000 tenge on your card, buy the medicine"
+"Анашым, картаңа 30 000 теңге салдым, дәріге жұмса","Mom, I've put 30,000 tenge on your card, buy the medicine"
+"Долг 25 000 тенге верну в пятницу, как придёт зарплата","I'll return the 25,000 tenge debt on Friday when my salary comes in"
+25 000 теңге қарызды жұма күні жалақы түскенде қайтарамын,"I'll return the 25,000 tenge debt on Friday when my salary comes in"
+Оплата за обучение 450 000 тг принята. Квитанция в личном кабинете студента,"The tuition payment of 450,000 KZT has been received. The receipt is in the student's personal account"
+Оқу ақысы 450 000 теңге қабылданды. Түбіртек студенттің жеке кабинетінде,"The tuition payment of 450,000 KZT has been received. The receipt is in the student's personal account"
+"Ваша новая карта готова, заберите её в отделении банка с удостоверением личности","Your new card is ready, pick it up at the bank branch with your ID card"
+"Жаңа картаңыз дайын, оны жеке куәлікпен банк бөлімшесінен алыңыз","Your new card is ready, pick it up at the bank branch with your ID card"
+"Бабушка, спасибо за 10 000 тенге на день рождения! Целую","Grandma, thank you for the 10,000 tenge for my birthday! Kisses"
+"Әжеке, туған күніме 10 000 теңге бергеніңізге рахмет! Сүйемін","Grandma, thank you for the 10,000 tenge for my birthday! Kisses"
+"Мам, не переживай, деньги на обед у меня есть","Mom, don't worry, I have money for lunch"
+"Анашым, уайымдама, түскі асқа ақшам бар","Mom, don't worry, I have money for lunch"
+"Аренда за декабрь 180 000 тенге получена, спасибо","The December rent of 180,000 tenge has been received, thank you"
+"Желтоқсандағы жалдау ақысы 180 000 теңге алынды, рахмет","The December rent of 180,000 tenge has been received, thank you"
+Сдаём на подарок учителю по 3 000 тенге до среды,"We are collecting 3,000 tenge each for the teacher's present until Wednesday"
+Мұғалімге сыйлыққа сәрсенбіге дейін 3 000 теңгеден жинаймыз,"We are collecting 3,000 tenge each for the teacher's present until Wednesday"
+"Мама, я дома, ужин в холодильнике, за свет оплатил","Mom, I'm home, dinner is in the fridge, I've paid for the electricity"
+"Анашым, үйдемін, кешкі ас тоңазытқышта, жарыққа төледім","Mom, I'm home, dinner is in the fridge, I've paid for the electricity"
+Kaspi: вам перевод 15 000 тг от Айдар Н. Деньги уже на карте,"Kaspi: you have received a transfer of 15,000 KZT from Aidar N. The money is already on your card"
+Kaspi: Айдар Н. сізге 15 000 теңге аударды. Ақша картаңызда,"Kaspi: you have received a transfer of 15,000 KZT from Aidar N. The money is already on your card"
+"Halyk: списание 4 500 тг, магазин Small. Остаток 61 200 тг","Halyk: 4,500 KZT debited, Small store. Balance 61,200 KZT"
+"Halyk: 4 500 теңге есептен шығарылды, Small дүкені. Қалдық 61 200 теңге","Halyk: 4,500 KZT debited, Small store. Balance 61,200 KZT"
+"Штраф 15 000 тг оплачен, спасибо. Квитанция доступна на egov.kz","The fine of 15,000 KZT has been paid, thank you. The receipt is available on egov.kz"
+"15 000 теңге айыппұл төленді, рахмет. Түбіртек egov.kz сайтында","The fine of 15,000 KZT has been paid, thank you. The receipt is available on egov.kz"
+"Брат, спасибо, что выручил, 50 000 верну в понедельник","Bro, thanks for helping me out, I'll return the 50,000 on Monday"
+"Аға, көмектескеніңе рахмет, 50 000-ды дүйсенбіде қайтарамын","Bro, thanks for helping me out, I'll return the 50,000 on Monday"
+"Пап, звонить не надо, всё хорошо, просто устал. Завтра наберу","Dad, no need to call, everything is fine, I'm just tired. I'll call tomorrow"
+"Әке, қоңырау шалудың қажеті жоқ, бәрі жақсы, жай шаршадым. Ертең хабарласамын","Dad, no need to call, everything is fine, I'm just tired. I'll call tomorrow"
+"Не говори маме про сюрприз, я сам ей скажу в субботу","Don't tell mom about the surprise, I'll tell her myself on Saturday"
+"Анама тосынсый туралы айтпа, сенбіде өзім айтамын","Don't tell mom about the surprise, I'll tell her myself on Saturday"
+"Мам, я на новой работе, первая зарплата 280 000 тенге!","Mom, I'm at my new job, my first salary is 280,000 tenge!"
+"Анашым, жаңа жұмыстамын, алғашқы айлығым 280 000 теңге!","Mom, I'm at my new job, my first salary is 280,000 tenge!"
+Коммунальные услуги за ноябрь: 23 400 тенге. Оплатить можно в приложении банка,"Utilities for November: 23,400 tenge. You can pay in the bank app"
+Қарашадағы коммуналдық қызметтер: 23 400 теңге. Банк қосымшасында төлеуге болады,"Utilities for November: 23,400 tenge. You can pay in the bank app"
+"Сынок, отправила тебе посылку, там тёплые вещи и немного денег","Son, I've sent you a parcel with warm clothes and a little money"
+"Балам, саған сәлемдеме жібердім, ішінде жылы киім мен аздап ақша бар","Son, I've sent you a parcel with warm clothes and a little money"
+"Дочка, закинула тебе на карту 20 000, купи себе сапоги","Daughter, I've put 20,000 on your card, buy yourself some boots"
+"Қызым, картаңа 20 000 салдым, өзіңе етік ал","Daughter, I've put 20,000 on your card, buy yourself some boots"
+Ипотека: платёж 142 000 тг спишется 5 числа. Пополните счёт заранее,"Mortgage: the payment of 142,000 KZT will be debited on the 5th. Top up your account in advance"
+Ипотека: 142 000 теңге төлем 5-күні есептен шығарылады. Шотты алдын ала толтырыңыз,"Mortgage: the payment of 142,000 KZT will be debited on the 5th. Top up your account in advance"
+Пенсия 98 000 тенге зачислена на ваш счёт,"A pension of 98,000 tenge has been credited to your account"
+Зейнетақы 98 000 теңге шотыңызға түсті,"A pension of 98,000 tenge has been credited to your account"
+"Мама, деньги за квартиру отдал хозяйке, всё в порядке","Mom, I've given the rent money to the landlady, everything is fine"
+"Анашым, пәтер ақысын үй иесіне бердім, бәрі жақсы","Mom, I've given the rent money to the landlady, everything is fine"
+"Тётя Сауле, спасибо за помощь с ремонтом! Деньги верну частями","Aunt Saule, thank you for helping with the renovation! I'll pay the money back in parts"
+"Сәуле апай, жөндеуге көмектескеніңізге рахмет! Ақшаны бөліп қайтарамын","Aunt Saule, thank you for helping with the renovation! I'll pay the money back in parts"
+Kaspi: перевод 70 000 тг на карту Айгуль С. выполнен,"Kaspi: the transfer of 70,000 KZT to Aigul S.'s card has been completed"
+Kaspi: Айгүл С. картасына 70 000 теңге аударым орындалды,"Kaspi: the transfer of 70,000 KZT to Aigul S.'s card has been completed"
+"Завтра в 9:00 контрольная по математике, не забудь калькулятор","Tomorrow at 9:00 there is a maths test, don't forget your calculator"
+"Ертең сағат 9:00-де математикадан бақылау жұмысы, калькуляторды ұмытпа","Tomorrow at 9:00 there is a maths test, don't forget your calculator"
+"Встреча переносится на 15:00, кабинет 204","The meeting has been moved to 15:00, room 204"
+"Кездесу 15:00-ге ауыстырылды, 204-кабинет","The meeting has been moved to 15:00, room 204"
+"Я уже выхожу, жди у подъезда","I'm leaving now, wait at the entrance"
+"Шығып келемін, подъезд алдында күт","I'm leaving now, wait at the entrance"
+"Возьми по дороге лекарства в аптеке, рецепт на столе","Pick up the medicine at the pharmacy on the way, the prescription is on the table"
+"Жолда дәріханадан дәрі алып кел, рецепт үстелде","Pick up the medicine at the pharmacy on the way, the prescription is on the table"
+Поздравляю с Наурызом! Пусть дом будет полон радости,Happy Nauryz! May your home be full of joy
+Наурыз мерекесі құтты болсын! Үйіңіз қуанышқа толсын,Happy Nauryz! May your home be full of joy
+"Ребёнок заболел, сегодня работаю из дома","My child is ill, I'm working from home today"
+"Балам ауырып қалды, бүгін үйден жұмыс істеймін","My child is ill, I'm working from home today"
+"Тренировка сегодня отменяется, тренер заболел","Today's training is cancelled, the coach is ill"
+"Бүгінгі жаттығу болмайды, жаттықтырушы ауырып қалды","Today's training is cancelled, the coach is ill"
+"Отправила тебе фото документов, проверь, всё ли читается","I've sent you photos of the documents, check that everything is readable"
+"Құжаттардың суретін жібердім, бәрі оқыла ма, тексерші","I've sent you photos of the documents, check that everything is readable"
+Свет отключат завтра с 10 до 14 из-за ремонта сетей,The electricity will be off tomorrow from 10 to 14 because of repairs to the network
+Желіні жөндеуге байланысты ертең 10-нан 14-ке дейін жарық өшіріледі,The electricity will be off tomorrow from 10 to 14 because of repairs to the network
+"В пятницу субботник во дворе, начало в 10 утра","On Friday there is a community clean-up in the yard, it starts at 10 am"
+"Жұма күні аулада сенбілік, басталуы таңғы 10-да","On Friday there is a community clean-up in the yard, it starts at 10 am"
+Не забудь забрать брата из садика в 17:00,Don't forget to pick up your brother from the kindergarten at 17:00
+Інішіңді балабақшадан 17:00-де алып кетуді ұмытпа,Don't forget to pick up your brother from the kindergarten at 17:00
+"Самолёт приземлился, жду багаж","The plane has landed, I'm waiting for my luggage"
+"Ұшақ қонды, жүгімді күтіп тұрмын","The plane has landed, I'm waiting for my luggage"
+"Сегодня ужинаем у бабушки, приходи к семи","We're having dinner at grandma's today, come at about seven"
+"Бүгін әжемдікінде кешкі ас ішеміз, жетіге қарай кел","We're having dinner at grandma's today, come at about seven"
+"Книгу вернула в библиотеку, можешь не беспокоиться","I've returned the book to the library, don't worry"
+"Кітапты кітапханаға қайтардым, уайымдама","I've returned the book to the library, don't worry"
+"Пришли, пожалуйста, расписание на следующую неделю",Please send me the schedule for next week
+Келесі аптаның кестесін жіберші,Please send me the schedule for next week
+"Машину забрал из сервиса, всё починили","I've collected the car from the service centre, they fixed everything"
+"Көлікті сервистен алдым, бәрін жөндеді","I've collected the car from the service centre, they fixed everything"
+Экзамен сдал на отлично! Вечером отметим,I passed the exam with an excellent mark! We'll celebrate in the evening
+Емтиханды үздік тапсырдым! Кешке тойлаймыз,I passed the exam with an excellent mark! We'll celebrate in the evening
+Ключи оставил у соседки в 12 квартире,I've left the keys with the neighbour in flat 12
+Кілттерді 12-пәтердегі көршіге қалдырдым,I've left the keys with the neighbour in flat 12
+"Записала тебя к стоматологу на четверг, 11:00",I've booked you in with the dentist for Thursday at 11:00
+"Сені бейсенбіге, 11:00-ге тіс дәрігеріне жаздым",I've booked you in with the dentist for Thursday at 11:00
+"Как доберёшься до общежития, напиши",Text me when you get to the dormitory
+Жатақханаға жеткенде жаз,Text me when you get to the dormitory
+"Сегодня дежурю, буду поздно","I'm on duty today, I'll be late"
+"Бүгін кезекшімін, кеш келемін","I'm on duty today, I'll be late"
+Урок физкультуры перенесли в спортзал из-за дождя,Because of the rain the PE lesson has been moved to the gym
+Жаңбырға байланысты дене шынықтыру сабағы спортзалға ауыстырылды,Because of the rain the PE lesson has been moved to the gym
+"Спасибо за вкусный ужин, всё было замечательно","Thank you for the delicious dinner, everything was wonderful"
+"Дәмді кешкі асқа рахмет, бәрі керемет болды","Thank you for the delicious dinner, everything was wonderful"
+"Автобус опаздывает, буду через 15 минут","The bus is late, I'll be there in 15 minutes"
+"Автобус кешігіп жатыр, 15 минуттан кейін боламын","The bus is late, I'll be there in 15 minutes"
+"Отчёт отправил на почту, посмотрите, пожалуйста","I've sent the report by email, please have a look"
+"Есепті поштаға жібердім, қарап шығыңызшы","I've sent the report by email, please have a look"
+"Собаку выгуляла и покормила, можешь не торопиться","The dog has been walked and fed, no need to hurry"
+"Итті серуендетіп, тамақтандырдым, асықпай-ақ қой","The dog has been walked and fed, no need to hurry"
+"Завтра в школе день открытых дверей, приходите с детьми","Tomorrow the school has an open day, come with your children"
+"Ертең мектепте ашық есік күні, балаларыңызбен келіңіздер","Tomorrow the school has an open day, come with your children"
+"Холодильник починили, мастер оставил гарантию на полгода","The fridge has been repaired, the technician left a six-month warranty"
+"Тоңазытқышты жөндеді, шебер жарты жылға кепілдік қалдырды","The fridge has been repaired, the technician left a six-month warranty"
+"Гарантийный ремонт телефона завершён, можно забирать","The warranty repair of the phone is finished, you can pick it up"
+"Телефонды кепілдік бойынша жөндеу аяқталды, алып кетуге болады","The warranty repair of the phone is finished, you can pick it up"
+"Мам, я сдала сессию без троек!","Mom, I passed all my exams without a single C!"
+"Анашым, сессияны үштіксіз тапсырдым!","Mom, I passed all my exams without a single C!"
+"Пап, заеду к вам в воскресенье, привезу картошку","Dad, I'll drop by on Sunday and bring potatoes"
+"Әке, жексенбі күні соғамын, картоп әкелемін","Dad, I'll drop by on Sunday and bring potatoes"
+"Мама, не волнуйся, я тепло оделась","Mom, don't worry, I'm dressed warmly"
+"Анашым, уайымдама, жылы киіндім","Mom, don't worry, I'm dressed warmly"
+"Пап, скинул тебе фото внука, посмотри","Dad, I've sent you a photo of your grandson, have a look"
+"Әке, немереңнің суретін жібердім, қарап шық","Dad, I've sent you a photo of your grandson, have a look"
+"Мам, перезвоню после работы, сейчас занята","Mom, I'll call you back after work, I'm busy now"
+"Анашым, жұмыстан кейін қоңырау шаламын, қазір бос емеспін","Mom, I'll call you back after work, I'm busy now"
+"Мама, деньги на телефон закинула, проверь баланс","Mom, I've put money on your phone, check the balance"
+"Анашым, телефоныңа ақша салдым, балансты тексер","Mom, I've put money on your phone, check the balance"
+"Пап, с днём рождения! Вечером приедем","Dad, happy birthday! We'll come over in the evening"
+"Әке, туған күніңмен! Кешке барамыз","Dad, happy birthday! We'll come over in the evening"
+"Мам, купила тебе билет на поезд, отправлю его в ватсап","Mom, I've bought you a train ticket, I'll send it on WhatsApp"
+"Анашым, саған пойызға билет алдым, WhatsApp-қа жіберемін","Mom, I've bought you a train ticket, I'll send it on WhatsApp"
+"Мама, я не смогу приехать на выходных, много работы","Mom, I can't come at the weekend, I have a lot of work"
+"Анашым, демалыста бара алмаймын, жұмыс көп","Mom, I can't come at the weekend, I have a lot of work"
+"Пап, верну тебе деньги за ремонт машины в конце месяца","Dad, I'll pay you back for the car repair at the end of the month"
+"Әке, көлік жөндеуге алған ақшаны ай соңында қайтарамын","Dad, I'll pay you back for the car repair at the end of the month"
+"Мам, на карту пришло 30 000 тенге от бабушки, передай ей спасибо","Mom, 30,000 tenge from grandma has arrived on my card, please thank her"
+"Анашым, әжемнен картаға 30 000 теңге түсті, оған рахмет айтшы","Mom, 30,000 tenge from grandma has arrived on my card, please thank her"
+"Пап, не звони сейчас, я на экзамене, вечером всё расскажу","Dad, don't call now, I'm in an exam, I'll tell you everything in the evening"
+"Әке, қазір қоңырау шалма, емтиханда отырмын, кешке бәрін айтамын","Dad, don't call now, I'm in an exam, I'll tell you everything in the evening"
+"Мама, купила продукты и оплатила свет, сдачу оставила на столе","Mom, I bought groceries and paid for the electricity, I left the change on the table"
+"Анашым, азық-түлік алып, жарыққа төледім, қалған ақшаны үстелге қойдым","Mom, I bought groceries and paid for the electricity, I left the change on the table"
+"Мам, оформила тебе карту Kaspi, заберёшь в отделении","Mom, I've ordered a Kaspi card for you, you'll pick it up at the branch"
+"Анашым, саған Kaspi картасын рәсімдедім, бөлімшеден аласың","Mom, I've ordered a Kaspi card for you, you'll pick it up at the branch"
+"Пап, я купил новый телефон, номер остался тот же","Dad, I've bought a new phone, the number is the same"
+"Әке, жаңа телефон алдым, нөмір сол қалпы","Dad, I've bought a new phone, the number is the same"
+"Мама, переведу тебе 50 000 тенге в пятницу с зарплаты","Mom, I'll transfer you 50,000 tenge from my salary on Friday"
+"Анашым, жұма күні жалақымнан 50 000 теңге аударамын","Mom, I'll transfer you 50,000 tenge from my salary on Friday"
+"Мам, не забудь выпить таблетки и позвони, как проснёшься","Mom, don't forget to take your pills and call me when you wake up"
+"Анашым, дәріңді ішуді ұмытпа, оянғанда қоңырау шал","Mom, don't forget to take your pills and call me when you wake up"
+"Пап, машину поставил в гараж, ключи у мамы","Dad, I've put the car in the garage, mom has the keys"
+"Әке, көлікті гаражға қойдым, кілт анамда","Dad, I've put the car in the garage, mom has the keys"
+"Мама, я в больнице у бабушки, ей уже лучше","Mom, I'm at the hospital with grandma, she's already better"
+"Анашым, әжемнің қасында ауруханадамын, оған жақсы","Mom, I'm at the hospital with grandma, she's already better"
+"Пап, спасибо за помощь с деньгами, очень выручил","Dad, thanks for helping with the money, you really helped me out"
+"Әке, ақшамен көмектескеніңе рахмет, қатты көмектестің","Dad, thanks for helping with the money, you really helped me out"
+"Мама, Айдана дома, я забрала её из школы","Mom, Aidana is at home, I picked her up from school"
+"Анашым, Айдана үйде, оны мектептен алып келдім","Mom, Aidana is at home, I picked her up from school"
+"Мам, деньги на обед не нужны, я взял еду из дома","Mom, I don't need money for lunch, I took food from home"
+"Анашым, түскі асқа ақша керек емес, үйден тамақ алдым","Mom, I don't need money for lunch, I took food from home"
+"Пап, буду поздно, не жди с ужином","Dad, I'll be late, don't wait for me for dinner"
+"Әке, кеш келемін, кешкі асқа күтпе","Dad, I'll be late, don't wait for me for dinner"
+"Мама, оплатила твой интернет на три месяца вперёд","Mom, I've paid for your internet three months in advance"
+"Анашым, интернетіңді үш айға алдын ала төледім","Mom, I've paid for your internet three months in advance"
+"Мам, посылку с вещами получила, всё дошло целым","Mom, I got the parcel with the clothes, everything arrived intact"
+"Анашым, киім салған сәлемдемені алдым, бәрі бүтін жетті","Mom, I got the parcel with the clothes, everything arrived intact"
+"Пап, у меня всё хорошо, деньги пока есть, не переживай","Dad, everything is fine with me, I still have money, don't worry"
+"Әке, менде бәрі жақсы, ақша әзірге бар, уайымдама","Dad, everything is fine with me, I still have money, don't worry"
+"Мама, скинь рецепт плова, хочу приготовить","Mom, send me the plov recipe, I want to cook it"
+"Анашым, палау рецептін жіберші, пісіргім келеді","Mom, send me the plov recipe, I want to cook it"
+"Пап, не говори маме, я сам ей всё расскажу при встрече","Dad, don't tell mom, I'll tell her everything myself when we meet"
+"Әке, анама айтпа, кездескенде өзім бәрін айтамын","Dad, don't tell mom, I'll tell her everything myself when we meet"
+"Мам, перевела тебе на карту за коммуналку, квитанцию сохрани","Mom, I've transferred the money for the utilities to your card, keep the receipt"
+"Анашым, коммуналдыққа картаңа аудардым, түбіртекті сақтап қой","Mom, I've transferred the money for the utilities to your card, keep the receipt"
+"Мама, я доехала до Астаны, поезд пришёл вовремя","Mom, I've arrived in Astana, the train came on time"
+"Анашым, Астанаға жеттім, пойыз уақытында келді","Mom, I've arrived in Astana, the train came on time"
+"Это мой новый рабочий график, посмотри, когда я свободна","This is my new work schedule, see when I'm free"
+"Бұл менің жаңа жұмыс кестем, қашан бос екенімді қара","This is my new work schedule, see when I'm free"
+"Нужно купить что-нибудь учителю, давай вечером обсудим","We need to buy something for the teacher, let's discuss it in the evening"
+"Мұғалімге бірдеңе алу керек, кешке ақылдасайық","We need to buy something for the teacher, let's discuss it in the evening"
+"Чтобы записаться к врачу, позвони в регистратуру с утра","To book a doctor's appointment, call the reception in the morning"
+Дәрігерге жазылу үшін таңертең тіркеуге қоңырау шал,"To book a doctor's appointment, call the reception in the morning"
+"Мне нужно уйти пораньше, забери, пожалуйста, детей","I need to leave early, please pick up the children"
+"Маған ертерек кету керек, балаларды алып кетші","I need to leave early, please pick up the children"
+"Это тот самый рецепт от бабушки, попробуй","This is grandma's recipe, try it"
+"Бұл әжемнің рецепті, дайындап көр","This is grandma's recipe, try it"
+"Привет! Получил письмо от университета, меня приняли","Hi! I got a letter from the university, I've been accepted"
+"Сәлем! Университеттен хат алдым, мені қабылдады","Hi! I got a letter from the university, I've been accepted"
+"Мне нужно 10 минут, чтобы доехать, подожди у входа","I need 10 minutes to get there, wait at the entrance"
+"Жетуге маған 10 минут керек, кіреберісте күт","I need 10 minutes to get there, wait at the entrance"
+"Этот фильм идёт в кино до пятницы, сходим?","This film is on at the cinema until Friday, shall we go?"
+"Бұл фильм кинотеатрда жұмаға дейін жүреді, барамыз ба?","This film is on at the cinema until Friday, shall we go?"
+"Иначе не успеем, выезжай пораньше","Otherwise we won't make it, leave earlier"
+"Әйтпесе үлгермейміз, ертерек шық","Otherwise we won't make it, leave earlier"
+"Приходи скорее, еда остынет","Come quickly, the food is getting cold"
+"Тез келші, тамақ суып қалады","Come quickly, the food is getting cold"
+"Обязательно посмотри этот фильм, тебе понравится","Be sure to watch this film, you'll like it"
+"Мына фильмді міндетті түрде көр, саған ұнайды","Be sure to watch this film, you'll like it"
+Расписание отправила через школьный чат,I've sent the timetable via the school chat
+Кестені мектеп чаты арқылы жібердім,I've sent the timetable via the school chat
+Квитанцию на оплату садика получишь у воспитателя,You'll get the kindergarten payment receipt from the teacher
+Балабақша төлемінің түбіртегін тәрбиешіден аласың,You'll get the kindergarten payment receipt from the teacher
+"Мам, оплачу позже, сейчас стою в очереди","Mom, I'll pay later, I'm standing in a queue now"
+"Анашым, төлемді кейін жасаймын, қазір кезекте тұрмын","Mom, I'll pay later, I'm standing in a queue now"
+"Привет, сегодня задержусь на работе, приду позже","Hi, I'm staying late at work today, I'll come later"
+"Сәлем, бүгін жұмыста кідіремін, кейінірек келемін","Hi, I'm staying late at work today, I'll come later"
+"Если что-то нужно, напиши, я рядом","If you need anything, write to me, I'm nearby"
+"Бірдеңе керек болса, жаз, мен жақындамын","If you need anything, write to me, I'm nearby"
+"Кто-то оставил пакет у двери, это твой?","Someone left a bag at the door, is it yours?"
+"Біреу есік алдына пакет қалдырыпты, бұл сенікі ме?","Someone left a bag at the door, is it yours?"
+"Свяжись побыстрее, время собрания изменилось","Get in touch quickly, the meeting time has changed"
+"Тез арада хабарлас, жиналыс уақыты өзгерді","Get in touch quickly, the meeting time has changed"
+"Номер телефона врача сохрани, он сам перезвонит","Save the doctor's phone number, he will call back himself"
+"Дәрігердің телефон нөмірін сақтап қой, өзі қайта хабарласады","Save the doctor's phone number, he will call back himself"
+Документы для визы нужно сдать до понедельника,The visa documents need to be submitted by Monday
+Виза құжаттарын дүйсенбіге дейін тапсыру керек,The visa documents need to be submitted by Monday
+"От бабушки привет, она передала тебе варенье","Grandma says hi, she has sent you some jam"
+"Әжеңнен сәлем, саған тосап беріп жіберді","Grandma says hi, she has sent you some jam"
+"Это всё, что нужно для поездки, список скинула в чат","This is everything we need for the trip, I've sent the list to the chat"
+"Сапарға керектің бәрі осы, тізімді чатқа жібердім","This is everything we need for the trip, I've sent the list to the chat"
+"Позвоню тебе позже, сейчас на встрече","I'll call you later, I'm in a meeting now"
+"Кейін қоңырау шаламын, қазір кездесудемін","I'll call you later, I'm in a meeting now"
+"Ты же сказал, что придёшь, мы ждём","You said you would come, we're waiting for you"
+"Сен «келемін» деп едің, күтіп отырмыз","You said you would come, we're waiting for you"
+"Чтобы не опоздать, выйди в 8:00",Leave at 8:00 so that you're not late
+Кешікпеу үшін 8:00-де шық,Leave at 8:00 so that you're not late
+Kaspi.kz: мошенники рассылают файлы .apk под видом фото и документов. Не устанавливайте их,Kaspi.kz: scammers send .apk files disguised as photos and documents. Do not install them
+Kaspi.kz: алаяқтар сурет пен құжат ретінде .apk файлдарын жібереді. Оларды орнатпаңыз,Kaspi.kz: scammers send .apk files disguised as photos and documents. Do not install them
+Министерство цифрового развития: не открывайте файлы .apk от незнакомцев,Ministry of Digital Development: do not open .apk files from strangers
+Цифрлық даму министрлігі: бейтаныс адамдардан келген .apk файлдарын ашпаңыз,Ministry of Digital Development: do not open .apk files from strangers
+"Halyk: приложение Homebank скачивайте только из App Store и Google Play, не из файлов .apk","Halyk: download the Homebank app only from the App Store and Google Play, not from .apk files"
+"Halyk: Homebank қосымшасын .apk файлынан емес, тек App Store мен Google Play-ден жүктеңіз","Halyk: download the Homebank app only from the App Store and Google Play, not from .apk files"
+"Поликлиника: подтвердите запись на 12.03 в 10:00, ответьте 1 — да, 2 — нет","Polyclinic: confirm your appointment on 12.03 at 10:00, reply 1 for yes, 2 for no"
+"Емхана: 12.03 сағат 10:00-ге жазылуды растаңыз, 1 — иә, 2 — жоқ деп жауап беріңіз","Polyclinic: confirm your appointment on 12.03 at 10:00, reply 1 for yes, 2 for no"
+"Салон красоты: ответьте ДА, если придёте завтра в 15:00",Beauty salon: reply YES if you are coming tomorrow at 15:00
+"Сұлулық салоны: ертең 15:00-де келетін болсаңыз, ИӘ деп жауап беріңіз",Beauty salon: reply YES if you are coming tomorrow at 15:00
+"Опрос школы: ответьте 1, если ребёнок поедет на экскурсию",School survey: reply 1 if your child is going on the excursion
+"Мектеп сауалнамасы: бала экскурсияға барса, 1 деп жауап беріңіз",School survey: reply 1 if your child is going on the excursion

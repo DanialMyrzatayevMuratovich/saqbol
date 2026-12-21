@@ -23,6 +23,9 @@ from families import family_ids  # noqa: E402
 
 SEED = os.getenv("SEED_CSV", "data/seed.csv")
 CORPUS = os.getenv("CORPUS_CSV", "data/saqbol_sms_dataset_v1.csv")
+# Hand-written examples of schemes the template corpus lacks (SAQ-108). Same
+# shape as the corpus, appended after it.
+PATTERNS = os.getenv("PATTERNS_CSV", "data/synthetic_patterns.csv")
 TRANSLATIONS = os.getenv("TRANSLATIONS_CSV", "data/translations_en.csv")
 OUT = os.getenv("TRAIN_CSV", "data/train.csv")
 
@@ -115,7 +118,8 @@ def read_csv(path: str) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    rows, seed_count, original_count = merge(read_csv(SEED), read_csv(CORPUS), read_csv(TRANSLATIONS))
+    corpus = read_csv(CORPUS) + read_csv(PATTERNS)
+    rows, seed_count, original_count = merge(read_csv(SEED), corpus, read_csv(TRANSLATIONS))
 
     with open(OUT, "w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS, restval="")

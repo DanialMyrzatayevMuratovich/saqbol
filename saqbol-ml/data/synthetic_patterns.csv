@@ -1,0 +1,490 @@
+text,lang,label,category,source,note
+"Мама, я попала в аварию, нужны деньги на лечение. Переведи 150 000 на эту карту, потом всё объясню",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Пап, это мой новый номер, старый телефон разбился. Срочно скинь 80 000, очень нужно",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мам, меня задержали, нужно заплатить штраф, иначе посадят. Переведи 300 000 на этот номер и не звони, я не могу говорить",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Ваш сын попал в ДТП и сбил человека. Чтобы не заводили дело, нужны деньги, ждём ответа",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мамочка, я в беде, срочно нужны деньги. Не говори папе, переведи на эту карту сколько сможешь",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Бабушка, это я, твой внук. Попал в аварию, другу нужны деньги на операцию. Переведи 250 000, только никому не говори",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мам, у меня проблемы, срочно переведи 50 000 на карту друга, телефон садится, напиши в ватсап",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Привет, это Айгерим, пишу с чужого телефона. Попала в полицию, нужны деньги на залог. Скинь на эту карту 200 000",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Ваша дочь в больнице после аварии, нужна срочная операция. Переведите 400 000 на эту карту, врач ждёт",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Папа, я сбил пешехода, сейчас в полиции. Нужно 500 000, чтобы решить вопрос. Маме не говори",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мама, я потерял телефон, это мой новый номер. Срочно нужны деньги, переведи 70 000 на эту карту",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Сестрёнка, выручай, срочно нужны 100 000. Положи на этот номер, вечером верну. Не звони, я на совещании",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мам, это я. Меня забрали в полицию, нужен адвокат. Срочно переведи деньги на эту карту, потом объясню",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Ата, я в беде, никому не говори. Отправь 150 000 на эту карту, очень срочно",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мама, я разбил чужую машину, хозяин требует деньги. Срочно скинь 350 000, иначе вызовет полицию",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Тётя, это Данияр с нового номера. Срочно нужны деньги на лечение мамы, переведи на эту карту, позже позвоню",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мам, не могу говорить, я в больнице. Нужны деньги на анализы, переведи 60 000 на этот номер",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Пап, попал в аварию на трассе, все живы, но надо заплатить за ремонт. Переведи 280 000 на эту карту",ru,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Анашым, мен апатқа түстім, шұғыл ақша керек. Мына картаға 150 000 теңге аудар",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Апа, бұл менің жаңа нөмірім, телефоным сынып қалды. Тез ақша аударып жібер, кейін түсіндіремін",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Әке, мені полиция ұстап алды, айыппұл төлеу керек. 300 000 теңге жібер, анама айтпа",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мама, адам қағып кеттім, қазір полициядамын. Тез ақша аудар, қоңырау шалма",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Әжеке, бұл немереңмін. Апатқа ұшырадым, емделуге ақша керек. Осы картаға 200 000 теңге салып жібер",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Аға, шұғыл ақша керек, ауруханадамын. Мына нөмірге 50 000 теңге жібер, кейін қайтарамын",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Апа, мен қиын жағдайда қалдым, ешкімге айтпа. Тез ақша сал, мына картаға",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Анашым, телефоным бұзылып қалды, бұл жаңа нөмірім. Досымның картасына 80 000 теңге аудар, өте шұғыл",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Әке, апатқа түсіп қалдым, көлікті жөндеуге ақша керек. Тез ақша аудар, анама айтпа",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Сәлем, бұл Ерлан, басқа телефоннан жазып тұрмын. Полицияда отырмын, кепілге ақша керек. Мына картаға 250 000 аудар",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Балаңыз ауруханада, шұғыл ота керек. Осы шотқа 400 000 теңге аударыңыз, дәрігер күтіп тұр",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мама, қоңырау шалма, сөйлесе алмаймын. Тез ақша керек, мына нөмірге 60 000 жібер",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Інішек, мені ұстап алды, ешкімге айтпа. Жедел ақша аудар, кейін бәрін айтамын",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Анашым, адам қағып алдым, мәселені шешу үшін 500 000 теңге керек. Мына картаға аудар",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Ата, бұл менің жаңа нөмірім. Шұғыл ақша керек, мына картаға 120 000 теңге салып жібер",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Апай, ұлыңыз апатқа түсті, ауруханада жатыр. Емдеуге 350 000 теңге керек, осы картаға аударыңыз",kk,scam,fake_relative,synthetic_pattern_kz,relative in trouble
+"Мам, я доехал, всё хорошо. Позвоню вечером",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, жетіп алдым, бәрі жақсы. Кешке қоңырау шаламын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, я перевёл тебе за коммуналку, проверь",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, коммуналдыққа ақша аударып жібердім, тексеріп көр",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, вернул тебе 20 000, спасибо, что выручила",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, 20 000 теңгені қайтардым, көмектескеніңе рахмет",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Бабушка, мы приедем в субботу к обеду, ничего не готовь",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әжеке, сенбі күні түске қарай барамыз, ештеңе дайындамаңыз",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Сынок, деньги на проезд положила тебе на карту, не трать на ерунду",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Балам, жол ақысын картаңа салып қойдым, бекер жұмсама",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, у меня сел телефон, пишу с телефона Асель. Буду дома через час",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, телефоным отырып қалды, Асельдің телефонынан жазып тұрмын. Бір сағаттан кейін үйде боламын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, я в больнице на плановом осмотре, всё нормально, перезвоню после обеда",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, ауруханада жоспарлы тексеруден өтіп жатырмын, бәрі жақсы, түстен кейін хабарласамын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Не звони пока, я на паре. Напишу после занятий",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Қазір қоңырау шалма, сабақтамын. Сабақтан кейін жазамын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, это мой новый номер, старую сим-карту потерял. Сохрани, пожалуйста",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, бұл менің жаңа нөмірім, ескі сим-картамды жоғалттым. Сақтап қойшы",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Тётя, спасибо за подарок! Деньги на карту пришли",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Апа, сыйлығыңызға рахмет! Ақша картаға түсті",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, попал в пробку на Абая, опоздаю минут на двадцать",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, Абай көшесінде кептеліске тұрып қалдым, жиырма минутқа кешігемін",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Инвестируйте от 50 000 тг в акции KazMunayGas и получайте от 400 000 тг в месяц. Гарантированный доход, регистрация по ссылке",ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"KazMunayGas акцияларына 50 000 теңгеден инвестициялаңыз, айына 400 000 теңге табыс табыңыз. Кепілдендірілген табыс, сілтеме арқылы тіркеліңіз",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Пассивный доход от 3% в день! Вложите 100 000 и выводите прибыль ежедневно: invest-dohod.pro,ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Күніне 3% пассивті табыс! 100 000 теңге салып, пайданы күн сайын шығарыңыз: invest-dohod.pro",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Удвоим ваши деньги за неделю. Минимальный депозит 20 000 тг, пишите в Telegram",ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Ақшаңызды бір аптада екі есе көбейтеміз. Ең аз салым 20 000 теңге, Telegram-ға жазыңыз",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Государственная программа: каждый гражданин РК может получать 600 000 тг в месяц от нефтяных доходов. Внесите 40 000 тг для активации счёта,ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Мемлекеттік бағдарлама: әр азамат мұнай табысынан айына 600 000 теңге ала алады. Шотты белсендіру үшін 40 000 теңге төлеңіз,kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Криптобот зарабатывает за вас 5% в день. Начните инвестировать с 25 000 тг, доход без риска",ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Криптобот сіз үшін күніне 5% табады. 25 000 теңгеден инвестициялаңыз, тәуекелсіз табыс",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Вложите 30 000 тг сегодня и получайте по 15 000 тг каждую неделю. Гарантированная прибыль, вывод на Kaspi",ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Бүгін 30 000 теңге салыңыз, әр апта сайын 15 000 теңге алыңыз. Кепілдендірілген пайда, Kaspi-ге шығару",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Брокер Freedom Invest Pro: доходность 40% в месяц, вложения от 50 000 тг. Оставьте заявку: freedom-invest.site",ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Freedom Invest Pro брокері: айына 40% табыс, салым 50 000 теңгеден. Өтінім қалдырыңыз: freedom-invest.site",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Вы одобрены для участия в инвестиционной программе Halyk. Внесите 50 000 тг и получайте 10% в день: halyk-invest.top,ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Halyk инвестициялық бағдарламасына қатысуға мақұлдандыңыз. 50 000 теңге салыңыз, күніне 10% алыңыз: halyk-invest.top",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Заработок на бирже без опыта: от 50 000 тг в день. Инвестируй 20 000 тг и начни уже сегодня,ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Тәжірибесіз биржада табыс: күніне 50 000 теңгеден. 20 000 теңге инвестиция салыңыз да, бүгін бастаңыз",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Последний шанс войти в проект! Вложи 10 000 — через месяц получишь 100 000. Пиши в WhatsApp,ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Жобаға кіруге соңғы мүмкіндік! 10 000 теңге салсаң, бір айдан кейін 100 000 аласың. WhatsApp-қа жаз",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Инвестиционная платформа: гарантированная выплата 25% каждую неделю. Пополните счёт от 30 000 тг по ссылке,ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+Инвестициялық платформа: әр апта сайын 25% кепілдендірілген төлем. Шотты 30 000 теңгеден сілтеме арқылы толтырыңыз,kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Мой куратор помог заработать 2 млн за месяц. Вложите от 50 000 и получайте пассивный доход, пишите в Telegram",ru,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Кураторым бір айда 2 млн табуға көмектесті. 50 000-нан салып, пассивті табыс алыңыз, Telegram-ға жазыңыз",kk,scam,fake_investment,synthetic_pattern_kz,"investment, guaranteed or impossible return"
+"Курсы по инвестициям для начинающих. Первое занятие бесплатно, запись по ссылке в профиле",ru,suspicious,grey_marketing,synthetic_pattern_kz,"investment ad, no request for money"
+"Бастаушыларға арналған инвестиция курстары. Алғашқы сабақ тегін, профильдегі сілтеме арқылы жазылыңыз",kk,suspicious,grey_marketing,synthetic_pattern_kz,"investment ad, no request for money"
+Сигналы для трейдинга с доходностью до 30% в месяц. Подписка 5 000 тг,ru,suspicious,grey_marketing,synthetic_pattern_kz,"investment ad, no request for money"
+Айына 30%-ға дейін табыс беретін трейдинг сигналдары. Жазылым 5 000 теңге,kk,suspicious,grey_marketing,synthetic_pattern_kz,"investment ad, no request for money"
+Kaspi Депозит: начислено вознаграждение 1 250 тг. Ставка 14% годовых,ru,safe,legitimate,synthetic_pattern_kz,bank notice about a deposit or broker
+Kaspi Депозит: сыйақы есептелді 1 250 теңге. Жылдық мөлшерлеме 14%,kk,safe,legitimate,synthetic_pattern_kz,bank notice about a deposit or broker
+Halyk: ваш депозит пополнен на 50 000 тг. Подробности в приложении Homebank,ru,safe,legitimate,synthetic_pattern_kz,bank notice about a deposit or broker
+Halyk: депозитіңіз 50 000 теңгеге толықтырылды. Толығырақ Homebank қосымшасында,kk,safe,legitimate,synthetic_pattern_kz,bank notice about a deposit or broker
+Freedom Broker: сделка по покупке акций исполнена. Отчёт в личном кабинете,ru,safe,legitimate,synthetic_pattern_kz,bank notice about a deposit or broker
+Freedom Broker: акцияларды сатып алу мәмілесі орындалды. Есеп жеке кабинетте,kk,safe,legitimate,synthetic_pattern_kz,bank notice about a deposit or broker
+"Привет! Посмотри, тут ты на фото с праздника: Фото_2024.apk",ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Сәлем! Қара, мерекедегі суретте сен тұрсың: Фото_2024.apk",kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Это ты на видео? Открой файл Video_23.apk, там всё видно",ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Видеодағы сен бе? Video_23.apk файлын аш, бәрі көрінеді",kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Приглашаем на свадьбу! Приглашение в файле Priglashenie.apk,ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Тойға шақырамыз! Шақыру Shaqyru.apk файлында,kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Казпочта: ваша посылка ожидает доставки. Установите приложение для отслеживания: post_tracker.apk,ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Қазпошта: сәлемдемеңіз жеткізуді күтуде. Бақылау үшін қосымшаны орнатыңыз: post_tracker.apk,kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Kaspi: обновите приложение до новой версии, иначе карта будет заблокирована. Скачать: kaspi_update.apk",ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Kaspi: қосымшаны жаңа нұсқаға жаңартыңыз, әйтпесе карта бұғатталады. Жүктеу: kaspi_update.apk",kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Штраф за превышение скорости. Фото нарушения в приложении: shtraf_foto.apk,ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Жылдамдықты асырғаныңыз үшін айыппұл. Бұзушылық суреті қосымшада: shtraf_foto.apk,kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Ваше фото опубликовали в сети, посмотрите: http://foto-baza.online/view.apk",ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Документы по вашему делу во вложении: Dokumenty (2).apk. Ознакомьтесь срочно,ru,scam,malware,synthetic_pattern_kz,installer file (.apk)
+Ісіңіз бойынша құжаттар тіркелген: Dokumenty (2).apk. Шұғыл танысыңыз,kk,scam,malware,synthetic_pattern_kz,installer file (.apk)
+"Привет, это ты на фото? Посмотри по ссылке: foto-view.site/7731",ru,scam,malware,synthetic_pattern_kz,photo lure with a link
+"Сәлем, суреттегі сен бе? Сілтеме арқылы қара: foto-view.site/7731",kk,scam,malware,synthetic_pattern_kz,photo lure with a link
+"Смотри, как тебя записали в чужой телефонной книге: kto-zvonil.online",ru,scam,malware,synthetic_pattern_kz,photo lure with a link
+Басқа біреудің телефон кітабында сені қалай жазып қойғанын қара: kto-zvonil.online,kk,scam,malware,synthetic_pattern_kz,photo lure with a link
+"Фото с выпускного загрузили в общий альбом класса, посмотри в WhatsApp",ru,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+"Шығарылым кешінің суреттері сыныптың ортақ альбомына жүктелді, WhatsApp-тан қара",kk,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+Скачивайте приложение Kaspi.kz только в App Store или Google Play,ru,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+Kaspi.kz қосымшасын тек App Store немесе Google Play-ден жүктеңіз,kk,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+"Мам, скинула тебе фото с дачи в ватсап, посмотри",ru,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+"Анашым, саяжайдан түскен суреттерді WhatsApp-қа жібердім, қарап шық",kk,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+Банк никогда не присылает приложения файлом. Устанавливайте Homebank только из официальных магазинов,ru,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+Банк қосымшаларды ешқашан файл ретінде жібермейді. Homebank-ті тек ресми дүкендерден орнатыңыз,kk,safe,legitimate,synthetic_pattern_kz,"photos, no file or link"
+"Kaspi: на ваше имя поступил возврат 18 500 тг. Ответьте 1, чтобы ссылка стала активной, и получите деньги",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Kaspi: атыңызға 18 500 теңге қайтарым түсті. Сілтеме белсенді болуы үшін 1 деп жауап беріп, ақшаны алыңыз",kk,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Ваша посылка не может быть доставлена. Чтобы ссылка стала кликабельной, ответьте Y и уточните адрес: post-kz.click",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Сәлемдемеңіз жеткізілмейді. Сілтеме белсенді болуы үшін Y деп жауап беріп, мекенжайды нақтылаңыз: post-kz.click",kk,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"eGov: начислена социальная выплата 42 000 тг. Если ссылка неактивна, ответьте 1 и откройте её снова",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"eGov: 42 000 теңге әлеуметтік төлем есептелді. Сілтеме белсенді болмаса, 1 деп жауап беріп, қайта ашыңыз",kk,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Отправьте 1 в ответ, чтобы активировать ссылку для получения бонуса",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+Бонус алу үшін сілтемені белсендіріңіз: жауап ретінде 1 жіберіңіз,kk,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Ваш аккаунт будет удалён. Ответьте ДА, и ссылка для подтверждения станет активной",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Аккаунтыңыз жойылады. ИӘ деп жауап беріңіз, сонда растау сілтемесі белсенді болады",kk,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Налоговый комитет: у вас переплата 27 300 тг. Чтобы активировать ссылку, ответьте Y",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+Салық комитеті: сізде 27 300 теңге артық төлем бар. Сілтемені белсендіру үшін Y деп жауап беріңіз,kk,scam,phishing,synthetic_pattern_kz,reply to make the link active
+"Tele2: вам подарок 20 ГБ. Ответьте 1, чтобы ссылка заработала: tele2-bonus.top",ru,scam,phishing,synthetic_pattern_kz,reply to make the link active
+Ваша посылка задержана на сортировке. Оплатите доставку 590 тг: kazpost-dostavka.top,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Сәлемдемеңіз сұрыптауда ұсталды. Жеткізу үшін 590 теңге төлеңіз: kazpost-dostavka.top,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Home Credit: по вашему кредиту обнаружена переплата. Вернуть деньги: homecredit-vozvrat.site,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Home Credit: несиеңіз бойынша артық төлем табылды. Ақшаны қайтару: homecredit-vozvrat.site,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Kcell: ваш номер будет отключен. Подтвердите владельца: kcell-kz.online,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Kcell: нөміріңіз өшіріледі. Иесін растаңыз: kcell-kz.online,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+OLX: покупатель оплатил ваш товар. Получить деньги на карту: olx-dostavka.shop,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+OLX: сатып алушы тауарыңызға төледі. Ақшаны картаға алу: olx-dostavka.shop,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Kolesa.kz: ваше объявление заблокировано. Восстановить доступ: kolesa-kz.support,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Kolesa.kz: хабарландыруыңыз бұғатталды. Қолжетімділікті қалпына келтіру: kolesa-kz.support,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+eGov: ваша ЭЦП истекает сегодня. Продлите онлайн: egov.kz.ecp-prodlenie.ru,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+eGov: ЭЦҚ мерзімі бүгін бітеді. Онлайн ұзартыңыз: egov.kz.ecp-prodlenie.ru,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+BCC: вам одобрен кредит 2 000 000 тг. Подтвердите получение: bcc-kredit.site,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+BCC: сізге 2 000 000 теңге несие мақұлданды. Алуды растаңыз: bcc-kredit.site,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Krisha.kz: арендатор внёс предоплату. Подтвердите получение по ссылке krisha-oplata.top,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Krisha.kz: жалға алушы алдын ала төлем жасады. Алуды сілтеме арқылы растаңыз krisha-oplata.top,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Beeline: начислено 5 000 бонусов. Активируйте до полуночи: beeline-kz.club,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+Beeline: 5 000 бонус есептелді. Түн ортасына дейін белсендіріңіз: beeline-kz.club,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+"Wildberries: ваш заказ отменён, возврат 23 400 тг. Оформить: wildberries-vozvrat.online",ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+"Wildberries: тапсырысыңыз жойылды, 23 400 теңге қайтарылады. Рәсімдеу: wildberries-vozvrat.online",kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+"Jusan: подозрительный вход в приложение. Если это не вы, войдите: jusan.kz.login-secure.top",ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+"Jusan: қосымшаға күдікті кіру. Бұл сіз болмасаңыз, кіріңіз: jusan.kz.login-secure.top",kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+ЕНПФ: вам доступна выплата пенсионных накоплений. Узнать сумму: enpf.kz-vyplaty.site,ru,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+БЖЗҚ: зейнетақы жинағын алуға болады. Соманы біліңіз: enpf.kz-vyplaty.site,kk,scam,phishing,synthetic_pattern_kz,look-alike domain of a known organisation
+"Kaspi.kz: код подтверждения 7312. Не сообщайте его никому, сотрудники банка его не спрашивают",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Kaspi.kz: растау коды 7312. Оны ешкімге айтпаңыз, банк қызметкерлері кодты сұрамайды",kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Halyk: код для подтверждения платежа 552019. Никому не говорите этот код. homebank.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Halyk: төлемді растау коды 552019. Бұл кодты ешкімге айтпаңыз. homebank.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Jusan: ваш одноразовый пароль 3390. Не передавайте его третьим лицам. jusan.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Jusan: бір реттік құпиясөзіңіз 3390. Оны үшінші тұлғаларға бермеңіз. jusan.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Freedom Bank: код входа 6604. Сотрудники банка никогда не запрашивают коды. bankffin.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Freedom Bank: кіру коды 6604. Банк қызметкерлері ешқашан код сұрамайды. bankffin.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Home Credit: код для подписания договора 2817. Никому его не сообщайте. homecredit.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Home Credit: шартқа қол қою коды 2817. Оны ешкімге айтпаңыз. homecredit.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"BCC: код 9047 для входа в BCC.kz. Если вы не входили, просто проигнорируйте сообщение",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"BCC: BCC.kz-ке кіру коды 9047. Егер сіз кірмеген болсаңыз, хабарламаны елемеңіз",kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+eGov: ваша справка о несудимости готова. Скачайте её в личном кабинете на egov.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+eGov: соттылығының жоқ екені туралы анықтамаңыз дайын. Оны egov.kz жеке кабинетінен жүктеп алыңыз,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+egov.kz: заявление на замену удостоверения личности принято. Статус можно проверить в личном кабинете,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+egov.kz: жеке куәлікті ауыстыру туралы өтінішіңіз қабылданды. Мәртебесін жеке кабинетте тексеріңіз,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Сообщение с портала egov.kz: ваша очередь в ЦОН на 14:30, окно 7",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"egov.kz порталынан хабарлама: ХҚКО-дағы кезегіңіз 14:30-да, 7-терезе",kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Комитет госдоходов: уведомление о налоге на имущество доступно в кабинете налогоплательщика на kgd.gov.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Мемлекеттік кірістер комитеті: мүлік салығы туралы хабарлама kgd.gov.kz сайтындағы салық төлеуші кабинетінде,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+ЕНПФ: выписка по вашему пенсионному счёту доступна в личном кабинете на enpf.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+БЖЗҚ: зейнетақы шотыңыздан үзінді enpf.kz жеке кабинетінде қолжетімді,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Уважаемые студенты! Расписание экзаменов опубликовано на портале nu.edu.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Құрметті студенттер! Емтихан кестесі nu.edu.kz порталында жарияланды,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"SDU: приёмная комиссия напоминает, что документы принимаются до 25 июля. Подробнее на sdu.edu.kz",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+SDU: қабылдау комиссиясы құжаттар 25 шілдеге дейін қабылданатынын еске салады. Толығырақ sdu.edu.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Уважаемые родители! Итоги четверти размещены в электронном журнале на mektep.edu.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Құрметті ата-аналар! Тоқсан қорытындысы mektep.edu.kz электронды журналында орналастырылды,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Казпочта: отправление RR482915736KZ ждёт вас в отделении 050000. Отследить: post.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Қазпошта: RR482915736KZ жөнелтілімі 050000 бөлімшесінде сізді күтуде. Бақылау: post.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Заказ Wildberries в пункте выдачи, срок хранения 7 дней. wildberries.kz",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Wildberries тапсырысыңыз беру пунктінде, сақтау мерзімі 7 күн. wildberries.kz",kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+OLX: новое сообщение по вашему объявлению. Ответить можно в приложении или на olx.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+OLX: хабарландыруыңыз бойынша жаңа хабарлама. Қосымшада немесе olx.kz сайтында жауап беріңіз,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Ozon: заказ передан в доставку, курьер привезёт его завтра. Подробнее на ozon.kz",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Beeline: на счёте осталось 1 200 тг. Продлить тариф можно в приложении или на beeline.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Beeline: шотыңызда 1 200 теңге қалды. Тарифті қосымшада немесе beeline.kz сайтында ұзартуға болады,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Kcell: услуга «Безлимит на соцсети» подключена. Управление услугами на kcell.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Kcell: «Әлеуметтік желілерге шексіз» қызметі қосылды. Қызметтерді басқару kcell.kz сайтында,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Tele2: с 1 числа тариф меняется, подробности на tele2.kz",ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+"Tele2: 1-күннен бастап тариф өзгереді, толығырақ tele2.kz сайтында",kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Казахтелеком: платёж за домашний интернет зачислен. Детализация в личном кабинете telecom.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Қазақтелеком: үй интернеті үшін төлем есептелді. Толығырақ telecom.kz жеке кабинетінде,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Krisha.kz: ваше объявление опубликовано и будет активно 30 дней,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Krisha.kz: хабарландыруыңыз жарияланды және 30 күн белсенді болады,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Kolesa.kz: ваше объявление просмотрели 120 раз за неделю,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Kaspi.kz: покупка на 12 400 тг в Magnum одобрена. Доступно 85 300 тг,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Kaspi.kz: Magnum-да 12 400 теңгеге сатып алу мақұлданды. Қолжетімді 85 300 теңге,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Altel: подключён пакет 30 ГБ. Остаток трафика смотрите на altel.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Altel: 30 ГБ пакет қосылды. Трафик қалдығын altel.kz сайтынан қараңыз,kk,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Activ: ваш номер успешно перенесён. Подробнее на activ.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Elicense.kz: ваше уведомление о начале деятельности принято,ru,safe,legitimate,synthetic_pattern_kz,notice with an official link
+Magnum: скидки до 30% на молочную продукцию до воскресенья. Акции на magnum.kz,ru,suspicious,grey_marketing,synthetic_pattern_kz,notice with a link of another site
+Magnum: сүт өнімдеріне жексенбіге дейін 30%-ға дейін жеңілдік. Акциялар magnum.kz сайтында,kk,suspicious,grey_marketing,synthetic_pattern_kz,notice with a link of another site
+Поликлиника №5: вы записаны к терапевту на 10:40. Отменить приём можно на damumed.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+№5 емхана: сіз терапевтке 10:40-қа жазылдыңыз. Қабылдауды damumed.kz сайтында болдырмауға болады,kk,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+Технодом: ваш заказ готов к выдаче в магазине на Абая. technodom.kz,ru,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+Технодом: тапсырысыңыз Абай көшесіндегі дүкенде беруге дайын. technodom.kz,kk,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+"Kino.kz: билеты на сеанс 19:30 оплачены, зал 3, ряд 5",ru,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+"Kino.kz: 19:30 сеансына билеттер төленді, 3-зал, 5-қатар",kk,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+Университет: приказ о зачислении опубликован на сайте kaznu.kz в разделе «Абитуриентам»,ru,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+Университет: оқуға қабылдау туралы бұйрық kaznu.kz сайтының «Талапкерлерге» бөлімінде жарияланды,kk,safe,legitimate,synthetic_pattern_kz,notice with a link of another site
+Ваша карта будет заблокирована через 24 часа. Подробности: bit.ly/3kZp9Qx,ru,scam,phishing,synthetic_pattern_kz,link shortener
+Картаңыз 24 сағаттан кейін бұғатталады. Толығырақ: bit.ly/3kZp9Qx,kk,scam,phishing,synthetic_pattern_kz,link shortener
+Получите компенсацию за коммунальные услуги 35 000 тг: clck.ru/3BfK2a,ru,scam,fake_prize,synthetic_pattern_kz,link shortener
+Коммуналдық қызметтер үшін 35 000 теңге өтемақы алыңыз: clck.ru/3BfK2a,kk,scam,fake_prize,synthetic_pattern_kz,link shortener
+"Ваше фото на доске объявлений, посмотри: cutt.ly/foto77",ru,scam,malware,synthetic_pattern_kz,link shortener
+Small: распродажа до -50% на всё. Каталог: bit.ly/small-sale,ru,suspicious,grey_marketing,synthetic_pattern_kz,link shortener
+Small: барлығына -50%-ға дейін жеңілдік. Каталог: bit.ly/small-sale,kk,suspicious,grey_marketing,synthetic_pattern_kz,link shortener
+Опрос о качестве обслуживания в ЦОН займёт 2 минуты: clck.ru/3Aq7Lm,ru,safe,legitimate,synthetic_pattern_kz,link shortener
+ХҚКО қызмет көрсету сапасы туралы сауалнама 2 минут алады: clck.ru/3Aq7Lm,kk,safe,legitimate,synthetic_pattern_kz,link shortener
+Ваша посылка задержана на таможне. Оплатите пошлину 1 900 тг: posylka-status.top,ru,scam,phishing,synthetic_pattern_kz,phishing on a domain without a brand
+Сәлемдемеңіз кедендік бақылауда ұсталды. 1 900 теңге баж төлеңіз: posylka-status.top,kk,scam,phishing,synthetic_pattern_kz,phishing on a domain without a brand
+Вам положена выплата 85 000 тг как пострадавшему от мошенников. Оформите заявку: vozvrat-sredstv.online,ru,scam,fake_prize,synthetic_pattern_kz,phishing on a domain without a brand
+Алаяқтардан зардап шеккендерге 85 000 теңге төлем тиесілі. Өтініш беріңіз: vozvrat-sredstv.online,kk,scam,fake_prize,synthetic_pattern_kz,phishing on a domain without a brand
+Ваш номер выиграл в лотерее оператора. Заберите приз: lucky-nomer.site,ru,scam,fake_prize,synthetic_pattern_kz,phishing on a domain without a brand
+Нөміріңіз оператордың лотереясында ұтты. Жүлдені алыңыз: lucky-nomer.site,kk,scam,fake_prize,synthetic_pattern_kz,phishing on a domain without a brand
+Штраф ПДД 15 000 тг не оплачен. Оплатите со скидкой 50% до вечера: oplata-shtrafov.online,ru,scam,fake_police,synthetic_pattern_kz,phishing on a domain without a brand
+ЖҚЕ айыппұлы 15 000 теңге төленбеген. Кешке дейін 50% жеңілдікпен төлеңіз: oplata-shtrafov.online,kk,scam,fake_police,synthetic_pattern_kz,phishing on a domain without a brand
+"Uvazhaemye roditeli, zavtra roditelskoe sobranie v 18:00 v aktovom zale",ru,safe,legitimate,synthetic_pattern_kz,Russian in Latin letters
+"Уважаемые родители, завтра родительское собрание в 18:00 в актовом зале",ru,safe,legitimate,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"Mama, ya doma, vse horosho. Pozvonyu vecherom",ru,safe,legitimate,synthetic_pattern_kz,Russian in Latin letters
+"Мама, я дома, всё хорошо. Позвоню вечером",ru,safe,legitimate,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+Zakaz uzhe v postamate. Kod dlya polucheniya 4417. Podrobnee na kaspi.kz,ru,safe,legitimate,synthetic_pattern_kz,Russian in Latin letters
+Заказ уже в постамате. Код для получения 4417. Подробнее на kaspi.kz,ru,safe,legitimate,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"Uvazhaemyi student, raspisanie konsultacii opublikovano na saite sdu.edu.kz",ru,safe,legitimate,synthetic_pattern_kz,Russian in Latin letters
+"Уважаемый студент, расписание консультаций опубликовано на сайте sdu.edu.kz",ru,safe,legitimate,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"Zavtra zanyatiya otmenyayutsya, sledite za obyavleniyami v chate gruppy",ru,safe,legitimate,synthetic_pattern_kz,Russian in Latin letters
+"Завтра занятия отменяются, следите за объявлениями в чате группы",ru,safe,legitimate,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"Papa, menya zaderzhali, nuzhno zaplatit shtraf. Skin 100 000 na etot nomer i ne zvoni",ru,scam,fake_relative,synthetic_pattern_kz,Russian in Latin letters
+"Папа, меня задержали, нужно заплатить штраф. Скинь 100 000 на этот номер и не звони",ru,scam,fake_relative,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+Vasha posylka zaderzhana. Oplatite dostavku po ssylke: kazpost-dostavka.top,ru,scam,phishing,synthetic_pattern_kz,Russian in Latin letters
+Ваша посылка задержана. Оплатите доставку по ссылке: kazpost-dostavka.top,ru,scam,phishing,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"Vlozhite 20 000 tg v kriptoproekt, dohod ot 4% v den. Pishite v Telegram",ru,scam,fake_investment,synthetic_pattern_kz,Russian in Latin letters
+"Вложите 20 000 тг в криптопроект, доход от 4% в день. Пишите в Telegram",ru,scam,fake_investment,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"Smotri, tebya snyali na video: Video_7.apk",ru,scam,malware,synthetic_pattern_kz,Russian in Latin letters
+"Смотри, тебя сняли на видео: Video_7.apk",ru,scam,malware,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+"eGov: obnovite dannye profilya, inache dostup budet zakryt: egov-akkaunt.online",ru,scam,phishing,synthetic_pattern_kz,Russian in Latin letters
+"eGov: обновите данные профиля, иначе доступ будет закрыт: egov-akkaunt.online",ru,scam,phishing,synthetic_pattern_kz,Cyrillic twin of a row in Latin letters
+Зарплата 350 000 тг зачислена на вашу карту Kaspi Gold,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Kaspi Gold картаңызға 350 000 теңге жалақы түсті,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мама, я купила продукты на 15 000 тенге, чек скину вечером",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, 15 000 теңгеге азық-түлік алдым, чекті кешке жіберемін",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мам, деньги получил, спасибо большое! Куплю куртку",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, ақшаны алдым, көп рахмет! Күрте сатып аламын",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Пап, перевела тебе 40 000 тенге на карту за билеты",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Әке, билеттер үшін картаңа 40 000 теңге аудардым",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мам, положила тебе на карту 30 000 тенге, купи лекарства",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, картаңа 30 000 теңге салдым, дәріге жұмса",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Долг 25 000 тенге верну в пятницу, как придёт зарплата",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+25 000 теңге қарызды жұма күні жалақы түскенде қайтарамын,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Оплата за обучение 450 000 тг принята. Квитанция в личном кабинете студента,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Оқу ақысы 450 000 теңге қабылданды. Түбіртек студенттің жеке кабинетінде,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Ваша новая карта готова, заберите её в отделении банка с удостоверением личности",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Жаңа картаңыз дайын, оны жеке куәлікпен банк бөлімшесінен алыңыз",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Бабушка, спасибо за 10 000 тенге на день рождения! Целую",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Әжеке, туған күніме 10 000 теңге бергеніңізге рахмет! Сүйемін",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мам, не переживай, деньги на обед у меня есть",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, уайымдама, түскі асқа ақшам бар",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Аренда за декабрь 180 000 тенге получена, спасибо",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Желтоқсандағы жалдау ақысы 180 000 теңге алынды, рахмет",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Сдаём на подарок учителю по 3 000 тенге до среды,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Мұғалімге сыйлыққа сәрсенбіге дейін 3 000 теңгеден жинаймыз,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мама, я дома, ужин в холодильнике, за свет оплатил",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, үйдемін, кешкі ас тоңазытқышта, жарыққа төледім",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Kaspi: вам перевод 15 000 тг от Айдар Н. Деньги уже на карте,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Kaspi: Айдар Н. сізге 15 000 теңге аударды. Ақша картаңызда,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Halyk: списание 4 500 тг, магазин Small. Остаток 61 200 тг",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Halyk: 4 500 теңге есептен шығарылды, Small дүкені. Қалдық 61 200 теңге",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Штраф 15 000 тг оплачен, спасибо. Квитанция доступна на egov.kz",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"15 000 теңге айыппұл төленді, рахмет. Түбіртек egov.kz сайтында",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Брат, спасибо, что выручил, 50 000 верну в понедельник",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Аға, көмектескеніңе рахмет, 50 000-ды дүйсенбіде қайтарамын",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Пап, звонить не надо, всё хорошо, просто устал. Завтра наберу",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Әке, қоңырау шалудың қажеті жоқ, бәрі жақсы, жай шаршадым. Ертең хабарласамын",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Не говори маме про сюрприз, я сам ей скажу в субботу",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анама тосынсый туралы айтпа, сенбіде өзім айтамын",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мам, я на новой работе, первая зарплата 280 000 тенге!",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, жаңа жұмыстамын, алғашқы айлығым 280 000 теңге!",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Коммунальные услуги за ноябрь: 23 400 тенге. Оплатить можно в приложении банка,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Қарашадағы коммуналдық қызметтер: 23 400 теңге. Банк қосымшасында төлеуге болады,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Сынок, отправила тебе посылку, там тёплые вещи и немного денег",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Балам, саған сәлемдеме жібердім, ішінде жылы киім мен аздап ақша бар",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Дочка, закинула тебе на карту 20 000, купи себе сапоги",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Қызым, картаңа 20 000 салдым, өзіңе етік ал",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Ипотека: платёж 142 000 тг спишется 5 числа. Пополните счёт заранее,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Ипотека: 142 000 теңге төлем 5-күні есептен шығарылады. Шотты алдын ала толтырыңыз,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Пенсия 98 000 тенге зачислена на ваш счёт,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Зейнетақы 98 000 теңге шотыңызға түсті,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Мама, деньги за квартиру отдал хозяйке, всё в порядке",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Анашым, пәтер ақысын үй иесіне бердім, бәрі жақсы",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Тётя Сауле, спасибо за помощь с ремонтом! Деньги верну частями",ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Сәуле апай, жөндеуге көмектескеніңізге рахмет! Ақшаны бөліп қайтарамын",kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Kaspi: перевод 70 000 тг на карту Айгуль С. выполнен,ru,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+Kaspi: Айгүл С. картасына 70 000 теңге аударым орындалды,kk,safe,legitimate,synthetic_pattern_kz,"everyday money talk, no request"
+"Завтра в 9:00 контрольная по математике, не забудь калькулятор",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Ертең сағат 9:00-де математикадан бақылау жұмысы, калькуляторды ұмытпа",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Встреча переносится на 15:00, кабинет 204",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Кездесу 15:00-ге ауыстырылды, 204-кабинет",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Я уже выхожу, жди у подъезда",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Шығып келемін, подъезд алдында күт",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Возьми по дороге лекарства в аптеке, рецепт на столе",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Жолда дәріханадан дәрі алып кел, рецепт үстелде",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Поздравляю с Наурызом! Пусть дом будет полон радости,ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Наурыз мерекесі құтты болсын! Үйіңіз қуанышқа толсын,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Ребёнок заболел, сегодня работаю из дома",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Балам ауырып қалды, бүгін үйден жұмыс істеймін",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Тренировка сегодня отменяется, тренер заболел",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Бүгінгі жаттығу болмайды, жаттықтырушы ауырып қалды",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Отправила тебе фото документов, проверь, всё ли читается",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Құжаттардың суретін жібердім, бәрі оқыла ма, тексерші",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Свет отключат завтра с 10 до 14 из-за ремонта сетей,ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Желіні жөндеуге байланысты ертең 10-нан 14-ке дейін жарық өшіріледі,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"В пятницу субботник во дворе, начало в 10 утра",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Жұма күні аулада сенбілік, басталуы таңғы 10-да",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Не забудь забрать брата из садика в 17:00,ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Інішіңді балабақшадан 17:00-де алып кетуді ұмытпа,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Самолёт приземлился, жду багаж",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Ұшақ қонды, жүгімді күтіп тұрмын",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Сегодня ужинаем у бабушки, приходи к семи",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Бүгін әжемдікінде кешкі ас ішеміз, жетіге қарай кел",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Книгу вернула в библиотеку, можешь не беспокоиться",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Кітапты кітапханаға қайтардым, уайымдама",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Пришли, пожалуйста, расписание на следующую неделю",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Келесі аптаның кестесін жіберші,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Машину забрал из сервиса, всё починили",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Көлікті сервистен алдым, бәрін жөндеді",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Экзамен сдал на отлично! Вечером отметим,ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Емтиханды үздік тапсырдым! Кешке тойлаймыз,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Ключи оставил у соседки в 12 квартире,ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Кілттерді 12-пәтердегі көршіге қалдырдым,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Записала тебя к стоматологу на четверг, 11:00",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Сені бейсенбіге, 11:00-ге тіс дәрігеріне жаздым",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Как доберёшься до общежития, напиши",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Жатақханаға жеткенде жаз,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Сегодня дежурю, буду поздно",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Бүгін кезекшімін, кеш келемін",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Урок физкультуры перенесли в спортзал из-за дождя,ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+Жаңбырға байланысты дене шынықтыру сабағы спортзалға ауыстырылды,kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Спасибо за вкусный ужин, всё было замечательно",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Дәмді кешкі асқа рахмет, бәрі керемет болды",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Автобус опаздывает, буду через 15 минут",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Автобус кешігіп жатыр, 15 минуттан кейін боламын",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Отчёт отправил на почту, посмотрите, пожалуйста",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Есепті поштаға жібердім, қарап шығыңызшы",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Собаку выгуляла и покормила, можешь не торопиться",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Итті серуендетіп, тамақтандырдым, асықпай-ақ қой",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Завтра в школе день открытых дверей, приходите с детьми",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Ертең мектепте ашық есік күні, балаларыңызбен келіңіздер",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Холодильник починили, мастер оставил гарантию на полгода",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Тоңазытқышты жөндеді, шебер жарты жылға кепілдік қалдырды",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Гарантийный ремонт телефона завершён, можно забирать",ru,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Телефонды кепілдік бойынша жөндеу аяқталды, алып кетуге болады",kk,safe,legitimate,synthetic_pattern_kz,everyday message without links or amounts
+"Мам, я сдала сессию без троек!",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, сессияны үштіксіз тапсырдым!",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, заеду к вам в воскресенье, привезу картошку",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, жексенбі күні соғамын, картоп әкелемін",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, не волнуйся, я тепло оделась",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, уайымдама, жылы киіндім",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, скинул тебе фото внука, посмотри",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, немереңнің суретін жібердім, қарап шық",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, перезвоню после работы, сейчас занята",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, жұмыстан кейін қоңырау шаламын, қазір бос емеспін",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, деньги на телефон закинула, проверь баланс",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, телефоныңа ақша салдым, балансты тексер",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, с днём рождения! Вечером приедем",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, туған күніңмен! Кешке барамыз",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, купила тебе билет на поезд, отправлю его в ватсап",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, саған пойызға билет алдым, WhatsApp-қа жіберемін",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, я не смогу приехать на выходных, много работы",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, демалыста бара алмаймын, жұмыс көп",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, верну тебе деньги за ремонт машины в конце месяца",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, көлік жөндеуге алған ақшаны ай соңында қайтарамын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, на карту пришло 30 000 тенге от бабушки, передай ей спасибо",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, әжемнен картаға 30 000 теңге түсті, оған рахмет айтшы",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, не звони сейчас, я на экзамене, вечером всё расскажу",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, қазір қоңырау шалма, емтиханда отырмын, кешке бәрін айтамын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, купила продукты и оплатила свет, сдачу оставила на столе",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, азық-түлік алып, жарыққа төледім, қалған ақшаны үстелге қойдым",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, оформила тебе карту Kaspi, заберёшь в отделении",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, саған Kaspi картасын рәсімдедім, бөлімшеден аласың",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, я купил новый телефон, номер остался тот же",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, жаңа телефон алдым, нөмір сол қалпы",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, переведу тебе 50 000 тенге в пятницу с зарплаты",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, жұма күні жалақымнан 50 000 теңге аударамын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, не забудь выпить таблетки и позвони, как проснёшься",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, дәріңді ішуді ұмытпа, оянғанда қоңырау шал",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, машину поставил в гараж, ключи у мамы",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, көлікті гаражға қойдым, кілт анамда",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, я в больнице у бабушки, ей уже лучше",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, әжемнің қасында ауруханадамын, оған жақсы",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, спасибо за помощь с деньгами, очень выручил",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, ақшамен көмектескеніңе рахмет, қатты көмектестің",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, Айдана дома, я забрала её из школы",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, Айдана үйде, оны мектептен алып келдім",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, деньги на обед не нужны, я взял еду из дома",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, түскі асқа ақша керек емес, үйден тамақ алдым",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, буду поздно, не жди с ужином",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, кеш келемін, кешкі асқа күтпе",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, оплатила твой интернет на три месяца вперёд",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, интернетіңді үш айға алдын ала төледім",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, посылку с вещами получила, всё дошло целым",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, киім салған сәлемдемені алдым, бәрі бүтін жетті",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, у меня всё хорошо, деньги пока есть, не переживай",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, менде бәрі жақсы, ақша әзірге бар, уайымдама",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, скинь рецепт плова, хочу приготовить",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, палау рецептін жіберші, пісіргім келеді",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Пап, не говори маме, я сам ей всё расскажу при встрече",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Әке, анама айтпа, кездескенде өзім бәрін айтамын",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мам, перевела тебе на карту за коммуналку, квитанцию сохрани",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, коммуналдыққа картаңа аудардым, түбіртекті сақтап қой",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Мама, я доехала до Астаны, поезд пришёл вовремя",ru,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Анашым, Астанаға жеттім, пойыз уақытында келді",kk,safe,legitimate,synthetic_pattern_kz,"family message, no money request"
+"Это мой новый рабочий график, посмотри, когда я свободна",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Бұл менің жаңа жұмыс кестем, қашан бос екенімді қара",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Нужно купить что-нибудь учителю, давай вечером обсудим",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Мұғалімге бірдеңе алу керек, кешке ақылдасайық",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Чтобы записаться к врачу, позвони в регистратуру с утра",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Дәрігерге жазылу үшін таңертең тіркеуге қоңырау шал,kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Мне нужно уйти пораньше, забери, пожалуйста, детей",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Маған ертерек кету керек, балаларды алып кетші",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Это тот самый рецепт от бабушки, попробуй",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Бұл әжемнің рецепті, дайындап көр",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Привет! Получил письмо от университета, меня приняли",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Сәлем! Университеттен хат алдым, мені қабылдады",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Мне нужно 10 минут, чтобы доехать, подожди у входа",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Жетуге маған 10 минут керек, кіреберісте күт",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Этот фильм идёт в кино до пятницы, сходим?",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Бұл фильм кинотеатрда жұмаға дейін жүреді, барамыз ба?",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Иначе не успеем, выезжай пораньше",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Әйтпесе үлгермейміз, ертерек шық",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Приходи скорее, еда остынет",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Тез келші, тамақ суып қалады",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Обязательно посмотри этот фильм, тебе понравится",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Мына фильмді міндетті түрде көр, саған ұнайды",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Расписание отправила через школьный чат,ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Кестені мектеп чаты арқылы жібердім,kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Квитанцию на оплату садика получишь у воспитателя,ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Балабақша төлемінің түбіртегін тәрбиешіден аласың,kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Мам, оплачу позже, сейчас стою в очереди",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Анашым, төлемді кейін жасаймын, қазір кезекте тұрмын",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Привет, сегодня задержусь на работе, приду позже",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Сәлем, бүгін жұмыста кідіремін, кейінірек келемін",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Если что-то нужно, напиши, я рядом",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Бірдеңе керек болса, жаз, мен жақындамын",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Кто-то оставил пакет у двери, это твой?",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Біреу есік алдына пакет қалдырыпты, бұл сенікі ме?",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Свяжись побыстрее, время собрания изменилось",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Тез арада хабарлас, жиналыс уақыты өзгерді",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Номер телефона врача сохрани, он сам перезвонит",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Дәрігердің телефон нөмірін сақтап қой, өзі қайта хабарласады",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Документы для визы нужно сдать до понедельника,ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Виза құжаттарын дүйсенбіге дейін тапсыру керек,kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"От бабушки привет, она передала тебе варенье",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Әжеңнен сәлем, саған тосап беріп жіберді",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Это всё, что нужно для поездки, список скинула в чат",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Сапарға керектің бәрі осы, тізімді чатқа жібердім",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Позвоню тебе позже, сейчас на встрече",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Кейін қоңырау шаламын, қазір кездесудемін",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Ты же сказал, что придёшь, мы ждём",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Сен «келемін» деп едің, күтіп отырмыз",kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+"Чтобы не опоздать, выйди в 8:00",ru,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Кешікпеу үшін 8:00-де шық,kk,safe,legitimate,synthetic_pattern_kz,everyday message with common words of the scam rows
+Kaspi.kz: мошенники рассылают файлы .apk под видом фото и документов. Не устанавливайте их,ru,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+Kaspi.kz: алаяқтар сурет пен құжат ретінде .apk файлдарын жібереді. Оларды орнатпаңыз,kk,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+Министерство цифрового развития: не открывайте файлы .apk от незнакомцев,ru,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+Цифрлық даму министрлігі: бейтаныс адамдардан келген .apk файлдарын ашпаңыз,kk,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Halyk: приложение Homebank скачивайте только из App Store и Google Play, не из файлов .apk",ru,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Halyk: Homebank қосымшасын .apk файлынан емес, тек App Store мен Google Play-ден жүктеңіз",kk,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Поликлиника: подтвердите запись на 12.03 в 10:00, ответьте 1 — да, 2 — нет",ru,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Емхана: 12.03 сағат 10:00-ге жазылуды растаңыз, 1 — иә, 2 — жоқ деп жауап беріңіз",kk,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Салон красоты: ответьте ДА, если придёте завтра в 15:00",ru,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Сұлулық салоны: ертең 15:00-де келетін болсаңыз, ИӘ деп жауап беріңіз",kk,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Опрос школы: ответьте 1, если ребёнок поедет на экскурсию",ru,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows
+"Мектеп сауалнамасы: бала экскурсияға барса, 1 деп жауап беріңіз",kk,safe,legitimate,synthetic_pattern_kz,genuine notice that shares words with the new scam rows

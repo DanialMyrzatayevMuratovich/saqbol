@@ -105,7 +105,8 @@ def test_family_ids_do_not_depend_on_row_order():
 
 
 def test_committed_train_csv_is_the_merge_of_its_sources():
-    rows, _, _ = merge(read("seed.csv"), read("saqbol_sms_dataset_v1.csv"), read("translations_en.csv"))
+    corpus = read("saqbol_sms_dataset_v1.csv") + read("synthetic_patterns.csv")
+    rows, _, _ = merge(read("seed.csv"), corpus, read("translations_en.csv"))
     expected = [{field: row.get(field, "") for field in FIELDS} for row in rows]
 
     assert read("train.csv") == expected, "rerun training/merge_datasets.py"
