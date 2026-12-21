@@ -1,8 +1,10 @@
 package admin
 
 import (
+	"encoding/json"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
@@ -74,10 +76,27 @@ func (h *Handler) createModelVersion(c *gin.Context) {
 		return
 	}
 
+	if !validMetrics(req.Metrics) {
+		httpx.Error(c, http.StatusBadRequest, "metrics must be a JSON object")
+		return
+	}
+
 	version, err := h.store.ModelVersions.Create(c.Request.Context(), req.Name, req.Metrics)
 	if err != nil {
 		httpx.Error(c, http.StatusInternalServerError, "failed to create model version")
 		return
 	}
 	httpx.Created(c, version)
+}
+
+// validMetrics reports whether metrics can be stored in the jsonb column:
+// empty (stored as {}) or a JSON object. Anything else used to reach the
+// database and come back as a 500.
+func validMetrics(metrics string) bool {
+	trimmed := strings.TrimSpace(metrics)
+	if trimmed == "" {
+		return true
+	}
+	var object map[string]any
+	return json.Unmarshal([]byte(trimmed), &object) == nil
 }
