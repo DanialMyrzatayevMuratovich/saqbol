@@ -19,6 +19,7 @@ type Config struct {
 	RefreshTTL          time.Duration
 	MLMock              bool
 	MLGRPCAddr          string
+	RetentionDays       int // NFR-12: days to keep messages and call sessions; 0 = until the user deletes them
 	ScamThreshold       float64
 	SuspiciousThreshold float64
 	AdminPhones         []string
@@ -37,6 +38,7 @@ func Load() (*Config, error) {
 		RefreshTTL:          getEnvDuration("REFRESH_TOKEN_TTL", 168*time.Hour),
 		MLMock:              getEnvBool("ML_MOCK", true),
 		MLGRPCAddr:          getEnv("ML_GRPC_ADDR", "localhost:9090"),
+		RetentionDays:       getEnvInt("RETENTION_DAYS", 365),
 		ScamThreshold:       getEnvFloat("SCAM_THRESHOLD", 0.8),
 		SuspiciousThreshold: getEnvFloat("SUSPICIOUS_THRESHOLD", 0.45),
 		AdminPhones:         getEnvList("ADMIN_PHONES"),
