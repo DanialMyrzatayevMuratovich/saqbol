@@ -20,7 +20,7 @@ recognition and the real-call scenario are not verified. See
 | S1 | Register / log in (UC-1) | `login_screen.dart` | Phone + password; language switch (ҚАЗ / РУС) |
 | S2 | Check a suspicious SMS and give feedback (UC-2, UC-3, UC-9) | `sms_check_screen.dart`, `verdict_card.dart`, `highlighted_message.dart` | Verdict card (safe / suspicious / scam, probability, category), highlighted trigger phrases and advice; "confirmed scam" / "false alarm" buttons when the result has a message ID |
 | S3 | Turn on protection (UC-5, UC-6) | `guard_screen.dart` | Permission and inbox-scan UI, intended SMS/call warnings; Android permission, background and call-screening behavior still require device verification |
-| S4 | Live call analysis (UC-7) | `voice_screen.dart` | Recognised or manually entered transcript, risk indicator and inline alert; the controller requests Russian recognition (`ru_RU`) and calls haptic/sound APIs. Real-call behavior is unverified; the full-screen alert is a separate PR #20 change. |
+| S4 | Live call analysis (UC-7) | `voice_screen.dart` | Recognised or manually entered transcript, risk indicator and inline alert; the controller requested Russian recognition (`ru_RU`) at the time of this record; since SAQ-111 it requests `kk_KZ` when the phone offers it; it calls haptic/sound APIs. Real-call behavior is unverified; the full-screen alert is a separate PR #20 change. |
 | S5 | History (UC-10) | `history_screen.dart` | Read-only list of previously checked SMS with verdict, category, date and probability. Feedback is on the SMS verdict card; stored call sessions are not returned by the current history endpoint. |
 
 ### Web dashboard (Next.js, admin only)
@@ -137,7 +137,7 @@ GET /api/v1/numbers/%2B77770001100/risk
 The WebSocket exchange shows manually supplied Kazakh text and the message shape. Its
 probabilities are illustrative; actual values depend on the model version. This is not a
 recorded speech-recognition test and does not demonstrate Kazakh STT. The current controller
-requests `ru_RU`; even PR #20 at `f361a8f` maps the Kazakh UI setting to `ru_RU`.
+requests `ru_RU`; even PR #20 at `f361a8f` maps the Kazakh UI setting to `ru_RU`. (Update 22 December 2026: since SAQ-111, PR #50, the app requests `kk_KZ` when the phone offers it, otherwise Russian with a note; the device test is still pending.)
 
 ### Feedback
 

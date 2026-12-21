@@ -26,7 +26,7 @@ and **Apate.ai** (B2B only, no consumer app).
 |---|---|---|---|---|---|---|---|
 | C1 | Analyses **Kazakh / Russian** text / speech | ❌ | ❌ Kazakh; ? Russian (Russian UI only) | ❌ (Russian UI only) | ❌ | n/a (no content analysis) | ✅ |
 | C2 | Analyses **SMS content** | ✅ | ⚠️ India, Android only | ⚠️ links only, Premium | ✅ | ⚠️ behavioural, not content | ✅ |
-| C3 | Analyses **call content in real time** | ⚠️ Pixel only, listed countries | ⚠️ synthetic-voice detection, US only | ❌ | ⚠️ video calls only | ❌ | ⚠️ speakerphone + OS STT; current Russian locale, Kazakh speech pending |
+| C3 | Analyses **call content in real time** | ⚠️ Pixel only, listed countries | ⚠️ synthetic-voice detection, US only | ❌ | ⚠️ video calls only | ❌ | ⚠️ speakerphone + OS STT; `kk_KZ` when the phone offers it, else Russian (SAQ-111); device test pending |
 | C4 | **Number reputation** | ⚠️ | ✅ large database *(vendor claim)* | ✅ community labels | ⚠️ US, CA, JP, IT, TW only | ✅ network-level blocking | ⚠️ crowd-sourced from own users, small base |
 | C5 | **Explains** the warning to the user | ⚠️ "Likely scam" label | ⚠️ spam-report statistics | ⚠️ category / organisation label | ✅ "see why something is risky" | ❌ silent blocking | ✅ trigger phrases + category + advice |
 | C6 | **Platforms** | ⚠️ Android; calls on Pixel only | ✅ Android, iOS | ✅ Android, iOS | ✅ Android 15+, iOS 17+ | ✅ any phone | ⚠️ Android full; iOS manual check + live call |
