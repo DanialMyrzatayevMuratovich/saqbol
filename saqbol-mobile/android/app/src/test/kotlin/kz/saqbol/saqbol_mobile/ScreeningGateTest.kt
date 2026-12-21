@@ -327,10 +327,12 @@ class ScreeningGateTest {
 
         val byLookup = calls.count { it.results.isNotEmpty() }
         report("race", "300 calls: $byLookup answered by the lookup, ${300 - byLookup} by the deadline")
+        // The deadline stays armed while onResult runs, so it may answer first
+        // and the result is then recorded after the answer: ordering is not a
+        // property of this race. It is covered deterministically by the two
+        // winner tests above.
         for (call in calls) {
             assertEquals(1, call.answers.get())
-            // A result is used only before the answer, never after it.
-            if (call.results.isNotEmpty()) assertTrue(call.resultBeforeAnswer)
         }
     }
 
