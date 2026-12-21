@@ -30,7 +30,7 @@ type Handlers struct {
 
 func New(pool *pgxpool.Pool, redisClient *redis.Client, tokens *auth.TokenManager, rateLimitPerMin int, handlers Handlers) *gin.Engine {
 	engine := gin.New()
-	engine.Use(middleware.Recover(), middleware.Logger(), middleware.CORS(), middleware.Metrics())
+	engine.Use(middleware.Recover(), middleware.Logger(), middleware.CORS(), middleware.Metrics(), middleware.ValidURL())
 
 	engine.GET("/health", healthCheck(pool))
 	engine.GET("/metrics", gin.WrapH(promhttp.Handler()))
