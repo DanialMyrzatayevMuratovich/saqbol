@@ -202,12 +202,12 @@ class AppStrings {
         'Алаяқтардан бір қадам алда болыңыз',
         'Stay one step ahead of scammers',
       );
-  // The call screen listens in Russian for the Russian and Kazakh interfaces
-  // and in English for the English one (VoiceController._startListening).
+  // The call screen listens in the interface language when the phone offers
+  // it, and the Kazakh interface falls back to Russian (pickSpeechLocale).
   String get onbBody1 => _t(
-        'SaqBol проверяет SMS на казахском и русском и объясняет, чем они опасны. Речь в звонке пока распознаётся только на русском: казахская речь ещё не поддерживается.',
-        'SaqBol қазақ және орыс тіліндегі SMS хабарламаларды тексеріп, неліктен қауіпті екенін түсіндіреді. Қоңыраудағы сөйлеу әзірге тек орыс тілінде танылады: қазақша сөйлеуді тану әлі жоқ.',
-        'SaqBol checks SMS in Kazakh and Russian and explains why they are dangerous. Call speech is recognised in Russian for now, or in English with the English interface. Kazakh speech recognition is not available yet.',
+        'SaqBol проверяет SMS на казахском и русском и объясняет, чем они опасны. Речь в звонке распознаёт телефон на языке интерфейса. Казахская речь зависит от телефона: если он её не распознаёт, используется русский.',
+        'SaqBol қазақ және орыс тіліндегі SMS хабарламаларды тексеріп, неліктен қауіпті екенін түсіндіреді. Қоңыраудағы сөйлеуді телефон интерфейс тілінде таниды. Қазақша сөйлеуді тану телефонға байланысты: телефон оны танымаса, орыс тілі қолданылады.',
+        'SaqBol checks SMS in Kazakh and Russian and explains why they are dangerous. The phone recognises call speech in the interface language. Kazakh speech depends on the phone: where it is not recognised, Russian is used.',
       );
   String get onbTitle2 => _t('Что умеет SaqBol', 'SaqBol не істей алады', 'What SaqBol does');
   String get onbFeature1Title => _t('Проверка SMS', 'SMS тексеру', 'SMS check');
@@ -229,10 +229,12 @@ class AppStrings {
         'Put the call on speaker and SaqBol warns you if someone is trying to trick you',
       );
   String get onbTitle3 => _t('Ваши данные', 'Сіздің деректеріңіз', 'Your data');
+  // The phone's recogniser (Google, Apple) may send the audio to its own
+  // servers; SaqBol itself only ever receives the recognised text.
   String get onbBody3 => _t(
-        'Чтобы проверить сообщение, SaqBol отправляет его текст на сервер SaqBol и сохраняет в вашей истории. Звонок SaqBol не записывает: речь в текст переводит система телефона, на сервер уходит и хранится там только текст. SaqBol не передаёт ваши данные третьим лицам.',
-        'Хабарламаны тексеру үшін SaqBol оның мәтінін SaqBol серверіне жіберіп, тарихыңызда сақтайды. SaqBol қоңырауды жазбайды: сөзді мәтінге телефон жүйесі айналдырады, серверге тек мәтін жіберіліп, сонда сақталады. SaqBol деректеріңізді үшінші тұлғаларға бермейді.',
-        'To check a message, SaqBol sends its text to the SaqBol server and keeps it in your history. SaqBol does not record calls: the phone turns speech into text, and only the text is sent to the server and stored there. SaqBol does not share your data with third parties.',
+        'Чтобы проверить сообщение, SaqBol отправляет его текст на сервер SaqBol и сохраняет в вашей истории. Звонок SaqBol не записывает: речь в текст переводит сервис распознавания телефона (он может обрабатывать звук на своих серверах, например Google или Apple), а на сервер SaqBol уходит и хранится там только текст. SaqBol не передаёт ваши данные третьим лицам.',
+        'Хабарламаны тексеру үшін SaqBol оның мәтінін SaqBol серверіне жіберіп, тарихыңызда сақтайды. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады (ол дыбысты өз серверлерінде өңдеуі мүмкін, мысалы Google немесе Apple), ал SaqBol серверіне тек мәтін жіберіліп, сонда сақталады. SaqBol деректеріңізді үшінші тұлғаларға бермейді.',
+        "To check a message, SaqBol sends its text to the SaqBol server and keeps it in your history. SaqBol does not record calls: the phone's speech service turns speech into text (it may process the audio on its own servers, such as Google's or Apple's), and only the text is sent to the SaqBol server and stored there. SaqBol does not share your data with third parties.",
       );
   String get onbConsent => _t(
         'Я согласен(на) на отправку текста сообщений и расшифровки звонков на проверку',
@@ -355,9 +357,9 @@ class AppStrings {
   // Calls are saved as call_sessions on the server; GET /history lists only
   // checked messages.
   String get privacyBody => _t(
-        'Текст проверяемых сообщений отправляется на сервер SaqBol, хранится там и показывается в вашей истории. Расшифровка разговора тоже хранится на сервере, но в истории пока не показывается. Запись звонка SaqBol не делает: речь в текст переводит система телефона.',
-        'Тексерілетін хабарламалардың мәтіні SaqBol серверіне жіберіледі, сонда сақталады және тарихыңызда көрсетіледі. Қоңыраудың мәтіні де серверде сақталады, бірақ тарихта әзірге көрсетілмейді. SaqBol қоңырауды жазбайды: сөзді мәтінге телефон жүйесі айналдырады.',
-        'The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone itself turns speech into text.',
+        'Текст проверяемых сообщений отправляется на сервер SaqBol, хранится там и показывается в вашей истории. Расшифровка разговора тоже хранится на сервере, но в истории пока не показывается. Запись звонка SaqBol не делает: речь в текст переводит сервис распознавания телефона, и он может обрабатывать звук на своих серверах (Google или Apple). SaqBol получает только текст.',
+        'Тексерілетін хабарламалардың мәтіні SaqBol серверіне жіберіледі, сонда сақталады және тарихыңызда көрсетіледі. Қоңыраудың мәтіні де серверде сақталады, бірақ тарихта әзірге көрсетілмейді. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады, ол дыбысты өз серверлерінде (Google немесе Apple) өңдеуі мүмкін. SaqBol тек мәтінді алады.',
+        "The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone's speech service turns speech into text and may process the audio on its own servers (Google's or Apple's). SaqBol receives only the text.",
       );
   String get androidOnly => _t('Только на Android', 'Тек Android-та', 'Android only');
   String get toggleTheme => _t('Сменить тему', 'Тақырыпты ауыстыру', 'Switch theme');
