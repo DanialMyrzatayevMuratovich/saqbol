@@ -122,6 +122,20 @@ cd saqbol-mobile && flutter test
 cd saqbol-web && npm test
 ```
 
+The backend API integration tests (`saqbol-backend/internal/integration`) are skipped unless
+`TEST_DATABASE_URL` and `TEST_REDIS_URL` are set. They wipe both stores, so use throwaway
+containers. The tests refuse to start unless the database they actually connect to (after any
+`?dbname=` / `?database=` override) has `test` as a separate word in its name, e.g. `saqbol_test`;
+CI starts the same services itself:
+
+```bash
+docker run -d --name saqbol-test-pg -e POSTGRES_USER=saqbol -e POSTGRES_PASSWORD=saqbol \
+  -e POSTGRES_DB=saqbol_test -p 127.0.0.1:55432:5432 postgres:16-alpine
+docker run -d --name saqbol-test-redis -p 127.0.0.1:56379:6379 redis:7-alpine
+cd saqbol-backend && TEST_DATABASE_URL='postgres://saqbol:saqbol@127.0.0.1:55432/saqbol_test?sslmode=disable' \
+  TEST_REDIS_URL='redis://127.0.0.1:56379/0' go test ./internal/integration/
+```
+
 ## 7. Android app build — DO THIS ONLY WHEN THE USER EXPLICITLY ASKS
 
 Do NOT build or open the Android app automatically. Only when the user explicitly commands it:
@@ -157,8 +171,12 @@ Two students work in this repository, each from their own GitHub account. Follow
 - Every change belongs to a YouTrack task `SAQ-<id>` (https://saqbol.youtrack.cloud/issues/SAQ).
   If the user has not named one, ask which task the work is for.
 - Branch from an up-to-date `main` as `SAQ-<id>-<slug>`; commit messages start with `SAQ-<id>: `.
-- Never commit or push to `main` (it is protected), never force-push, never merge a pull request.
-  Open a PR and request a review from the other team member; merging is done by a human after approval.
+- Never commit or push to `main` (it is protected) and never force-push. Open a PR and request a
+  review from the other team member.
+- Merge only when the user asks, and only after the other member's approval:
+  `gh pr merge <n> --merge --delete-branch --match-head-commit <full sha>`. Never bypass or change
+  branch protection. Do not merge a stacked PR (base is a feature branch) before its own approval:
+  outside `main` GitHub does not enforce it, and `gh pr merge --auto` merges such a PR at once.
 - Before committing, check that `git config user.name` / `user.email` belong to the person you are
   working for.
 - Never commit secrets (`.env`, tokens) or personal data (real SMS with names or numbers, interview
