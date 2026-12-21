@@ -192,6 +192,21 @@ class AppStrings {
   String modelVersion(String version) =>
       _t('Модель: $version', 'Модель: $version', 'Model: $version');
 
+  // --- Deleting data (NFR-12) ------------------------------------------------
+  String get cancel => _t('Отмена', 'Болдырмау', 'Cancel');
+  String get deleteMessage => _t('Удалить', 'Өшіру', 'Delete');
+  String get deleteMessageTitle => _t('Удалить сообщение?', 'Хабарламаны өшіру керек пе?', 'Delete this message?');
+  String get deleteMessageBody => _t(
+        'Сообщение, вердикт и ваш отзыв о нём удалятся с сервера SaqBol. Отменить это нельзя.',
+        'Хабарлама, оның шешімі және ол туралы пікіріңіз SaqBol серверінен өшіріледі. Мұны қайтару мүмкін емес.',
+        'The message, its verdict and your feedback on it are deleted from the SaqBol server. This cannot be undone.',
+      );
+  String get deleteMessageFailed => _t(
+        'Не удалось удалить сообщение. Проверьте подключение и попробуйте ещё раз.',
+        'Хабарламаны өшіру мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.',
+        'Could not delete the message. Check your connection and try again.',
+      );
+
   // --- Navigation -----------------------------------------------------------
   String get tabHome => _t('Главная', 'Басты', 'Home');
   String get tabSettings => _t('Настройки', 'Баптаулар', 'Settings');
