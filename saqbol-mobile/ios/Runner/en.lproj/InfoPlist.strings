@@ -1,0 +1,4 @@
+/* Permission texts in the phone's language; Info.plist holds the same English ones. */
+"NSMicrophoneUsageDescription" = "SaqBol listens to a call on speaker to warn you if the caller is a scammer. The call is not recorded.";
+"NSSpeechRecognitionUsageDescription" = "Apple speech recognition turns the call into text and may process the audio on Apple servers. SaqBol checks only that text for signs of fraud.";
+"NSLocalNetworkUsageDescription" = "SaqBol connects to its server on your local network when the server runs there, for example in a demo.";

@@ -6,6 +6,7 @@ import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
 import '../../shared/brand.dart';
 import '../../shared/locale_switcher.dart';
+import '../guard/guard_controller.dart';
 import 'onboarding_controller.dart';
 
 /// Three steps: what SaqBol is, what it does, and consent to send message text
@@ -68,7 +69,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 onPageChanged: (page) => setState(() => _page = page),
                 children: [
                   _HeroPage(title: strings.onbTitle1, body: strings.onbBody1),
-                  _FeaturesPage(strings: strings),
+                  _FeaturesPage(strings: strings, guardSupported: ref.watch(guardSupportedProvider)),
                   _ConsentPage(
                     strings: strings,
                     consent: _consent,
@@ -147,17 +148,20 @@ class _HeroPage extends StatelessWidget {
 }
 
 class _FeaturesPage extends StatelessWidget {
-  const _FeaturesPage({required this.strings});
+  const _FeaturesPage({required this.strings, required this.guardSupported});
 
   final AppStrings strings;
+
+  /// False off Android, where background protection does not exist.
+  final bool guardSupported;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final features = [
-      (Icons.sms_rounded, strings.onbFeature1Title, strings.onbFeature1Body),
-      (Icons.shield_rounded, strings.onbFeature2Title, strings.onbFeature2Body),
-      (Icons.record_voice_over_rounded, strings.onbFeature3Title, strings.onbFeature3Body),
+      (Icons.sms_rounded, strings.onbFeature1Title, strings.onbFeature1Body, null),
+      (Icons.shield_rounded, strings.onbFeature2Title, strings.onbFeature2Body, guardSupported ? null : strings.androidOnly),
+      (Icons.record_voice_over_rounded, strings.onbFeature3Title, strings.onbFeature3Body, null),
     ];
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: Gap.xl),
@@ -165,8 +169,8 @@ class _FeaturesPage extends StatelessWidget {
         const SizedBox(height: Gap.xl),
         Text(strings.onbTitle2, style: text.displaySmall),
         const SizedBox(height: Gap.xl),
-        for (final (icon, title, body) in features) ...[
-          _FeatureRow(icon: icon, title: title, body: body),
+        for (final (icon, title, body, note) in features) ...[
+          _FeatureRow(icon: icon, title: title, body: body, note: note),
           const SizedBox(height: Gap.l),
         ],
       ],
@@ -175,11 +179,14 @@ class _FeaturesPage extends StatelessWidget {
 }
 
 class _FeatureRow extends StatelessWidget {
-  const _FeatureRow({required this.icon, required this.title, required this.body});
+  const _FeatureRow({required this.icon, required this.title, required this.body, this.note});
 
   final IconData icon;
   final String title;
   final String body;
+
+  /// Shown under the body, e.g. that the feature exists on Android only.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +212,10 @@ class _FeatureRow extends StatelessWidget {
                   Text(title, style: text.titleMedium),
                   const SizedBox(height: Gap.xs),
                   Text(body, style: text.bodyMedium?.copyWith(color: c.muted)),
+                  if (note != null) ...[
+                    const SizedBox(height: Gap.xs),
+                    Text(note!, style: text.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                  ],
                 ],
               ),
             ),

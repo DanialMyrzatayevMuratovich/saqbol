@@ -67,8 +67,10 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>SaqBol использует микрофон для анализа разговора на признаки мошенничества.</string>
+	<string>SaqBol listens to a call on speaker to warn you if the caller is a scammer. The call is not recorded.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>SaqBol распознаёт речь во время звонка, чтобы вовремя предупредить о мошеннике.</string>
+	<string>Apple speech recognition turns the call into text and may process the audio on Apple servers. SaqBol checks only that text for signs of fraud.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>SaqBol connects to its server on your local network when the server runs there, for example in a demo.</string>
 </dict>
 </plist>
