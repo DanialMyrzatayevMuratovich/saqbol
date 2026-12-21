@@ -155,10 +155,11 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080
 flutter build apk --dart-define=API_BASE_URL=http://<SERVER_IP_OR_LAN_IP>:8080
 ```
 
-Android cleartext HTTP is already enabled (`usesCleartextTraffic="true"`). **iOS is NOT** — to
-run over plain `http://` on iOS you must add an ATS exception (`NSAppTransportSecurity` →
-`NSAllowsArbitraryLoads = true`) to `saqbol-mobile/ios/Runner/Info.plist` (a security
-trade-off; do it only for an HTTP demo).
+Android cleartext HTTP is already enabled (`usesCleartextTraffic="true"`). iOS needs no ATS
+exception either: the app's HTTP and WebSocket clients use Dart sockets, ATS does not govern
+them, and Flutter's iOS engine allows them plain HTTP. Do not add `NSAllowsArbitraryLoads`.
+A backend on a LAN IP makes iOS ask once for local network access; see the iOS section of
+`saqbol-mobile/README.md` for running on the simulator or an iPhone.
 
 To open in Android Studio: open the `saqbol-mobile/` folder, let Gradle sync, pick a device,
 and set the same `--dart-define=API_BASE_URL` in the run configuration.
