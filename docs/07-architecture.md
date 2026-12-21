@@ -38,7 +38,7 @@ the product: the user sees *why* a message is dangerous.
 |---|---|---|
 | **Mobile app** | UI for SMS check, guard, live call analysis, checked-SMS history; Android integration (SMS inbox, `CallScreeningService`); OS speech recognition requesting `ru_RU`, with processing location unverified | `saqbol-mobile/lib/src/features/*`, `android/.../CallGuardService.kt` |
 | **Web dashboard** | Admin pages: metrics, flagged messages, model versions | `saqbol-web/src/app/*` |
-| **Backend router and middleware** | JWT auth, admin role check, Redis rate limit, Prometheus metrics, routing | `saqbol-backend/internal/httpserver` |
+| **Backend router and middleware** | JWT auth, admin role check, Redis rate limit (each Redis call bounded by 50 ms; fails open if Redis is down), Prometheus metrics, routing | `saqbol-backend/internal/httpserver` |
 | **auth** | Register, login, refresh tokens; bcrypt password hashes | `internal/auth` |
 | **sms** | Single and batch SMS check; stores message and detection; raises number risk on scam | `internal/sms` |
 | **calls** | WebSocket stream, sliding window (last 600 chars), alert flag, call session; offline transcript analysis | `internal/calls` |
