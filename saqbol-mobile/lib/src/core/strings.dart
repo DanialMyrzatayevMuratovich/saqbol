@@ -229,6 +229,12 @@ class AppStrings {
         'Put the call on speaker and SaqBol warns you if someone is trying to trick you',
       );
   String get onbTitle3 => _t('Ваши данные', 'Сіздің деректеріңіз', 'Your data');
+
+  /// Version of the consent page: [onbTitle3], [onbBody3] and [onbConsent].
+  /// Bump it whenever that text changes: the app then asks again before going
+  /// on, and the server records the new version (NFR-13).
+  static const consentTextVersion = '2026-12-22';
+
   // The phone's recogniser (Google, Apple) may send the audio to its own
   // servers; SaqBol itself only ever receives the recognised text.
   String get onbBody3 => _t(

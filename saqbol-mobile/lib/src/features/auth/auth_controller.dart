@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
 import '../../core/strings.dart';
+import '../account/consent_recorder.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
@@ -38,6 +41,8 @@ class AuthController extends Notifier<AuthState> {
     state = state.copyWith(
       status: hasSession ? AuthStatus.authenticated : AuthStatus.unauthenticated,
     );
+    // A consent record that failed last time is sent again on every start.
+    if (hasSession) unawaited(ref.read(consentRecorderProvider).record());
   }
 
   Future<void> login(String phone, String password) async {
@@ -67,7 +72,10 @@ class AuthController extends Notifier<AuthState> {
       state = state.copyWith(status: AuthStatus.authenticated, submitting: false);
     } on DioException catch (error) {
       state = state.copyWith(submitting: false, error: _messageFrom(error));
+      return;
     }
+    // The consent was given before login; the server learns of it now.
+    unawaited(ref.read(consentRecorderProvider).record());
   }
 
   /// The server answers in English; the user gets the reason in their language.

@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saqbol_mobile/src/app.dart';
 import 'package:saqbol_mobile/src/core/providers.dart';
+import 'package:saqbol_mobile/src/core/strings.dart';
 import 'package:saqbol_mobile/src/features/auth/auth_controller.dart';
 import 'package:saqbol_mobile/src/features/auth/login_screen.dart';
 import 'package:saqbol_mobile/src/features/guard/guard_controller.dart';
@@ -94,7 +95,7 @@ void main() {
   late ProviderContainer container;
 
   setUp(() {
-    FlutterSecureStorage.setMockInitialValues({'onboarding_done': '1'});
+    FlutterSecureStorage.setMockInitialValues({'consent_version': AppStrings.consentTextVersion});
     batches = _ManualBatches();
   });
 

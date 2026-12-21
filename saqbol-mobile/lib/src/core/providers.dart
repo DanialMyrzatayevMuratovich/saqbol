@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../features/account/account_repository.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/auth_repository.dart';
 import '../features/guard/sms_reader.dart';
@@ -39,8 +40,8 @@ final guardPrefsProvider = Provider<GuardPrefs>((ref) {
   return GuardPrefs(const FlutterSecureStorage());
 });
 
-final onboardingStorageProvider = Provider<OnboardingStorage>((ref) {
-  return OnboardingStorage(const FlutterSecureStorage());
+final consentStorageProvider = Provider<ConsentStorage>((ref) {
+  return ConsentStorage(const FlutterSecureStorage());
 });
 
 final dioProvider = Provider<Dio>((ref) {
@@ -84,4 +85,8 @@ final historyRepositoryProvider = Provider<HistoryRepository>((ref) {
 
 final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
   return ReportsRepository(ref.watch(dioProvider));
+});
+
+final accountRepositoryProvider = Provider<AccountRepository>((ref) {
+  return AccountRepository(ref.watch(dioProvider));
 });

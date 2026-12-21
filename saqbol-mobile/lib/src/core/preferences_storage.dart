@@ -27,16 +27,31 @@ class GuardPrefs {
   Future<void> setSmsGuardOn() => _storage.write(key: _key, value: '1');
 }
 
-/// Remembers that onboarding was finished, which includes the user's consent to
-/// send message text to the server for checking.
-class OnboardingStorage {
-  OnboardingStorage(this._storage);
+/// Remembers the consent given at the end of onboarding (NFR-13): which version
+/// of the consent text the user agreed to on this phone, and for which account
+/// and version the server already holds the record.
+class ConsentStorage {
+  ConsentStorage(this._storage);
 
   final FlutterSecureStorage _storage;
 
-  static const _key = 'onboarding_done';
+  static const _agreedKey = 'consent_version';
+  static const _recordedKey = 'consent_recorded';
 
-  Future<bool> isDone() async => await _storage.read(key: _key) == '1';
+  /// The version of the consent text the user agreed to; null before that.
+  Future<String?> agreedVersion() => _storage.read(key: _agreedKey);
 
-  Future<void> markDone() => _storage.write(key: _key, value: '1');
+  Future<void> agree(String version) => _storage.write(key: _agreedKey, value: version);
+
+  /// The account and version of the last consent the server recorded.
+  Future<String?> recorded() => _storage.read(key: _recordedKey);
+
+  Future<void> markRecorded(String accountAndVersion) => _storage.write(key: _recordedKey, value: accountAndVersion);
+
+  /// Forgets the consent, so the next account agrees again before anything is
+  /// sent. Used when the account is deleted.
+  Future<void> clear() async {
+    await _storage.delete(key: _agreedKey);
+    await _storage.delete(key: _recordedKey);
+  }
 }

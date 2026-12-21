@@ -135,6 +135,12 @@ void main() {
     expect(kk.privacyBody, contains('SaqBol тек мәтінді алады'));
   });
 
+  test('the consent text version fits the server field', () {
+    // POST /consents accepts text_version up to 32 characters.
+    expect(AppStrings.consentTextVersion, isNotEmpty);
+    expect(AppStrings.consentTextVersion.length, lessThanOrEqualTo(32));
+  });
+
   test('privacy text separates server storage from what the history shows', () {
     expect(ru.privacyBody, contains('хранится на сервере, но в истории пока не показывается'));
     expect(kk.privacyBody, contains('серверде сақталады, бірақ тарихта әзірге көрсетілмейді'));
