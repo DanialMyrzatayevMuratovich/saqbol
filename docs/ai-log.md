@@ -11,6 +11,7 @@ AI tools used in the project, their purpose and the key prompts. The team is res
 | 14 December 2026 | Claude Code | PA1: check of requirements and links, text of the report, course charter, this log | PA1 report, `docs/13-course-charter.md` |
 | 14 December 2026 | Claude Code | PA2: code and tests of the proof of concept, ADRs, plan, risk register, standards check, report | `saqbol-ml/app/classifier/normalize.py`, `docs/14`–`docs/18`, `docs/adr` |
 | 20 December 2026 | Claude Code (Claude Opus 5.5) | PA2: internal review of the draft, plan, requirements, risks, ADR 0002, diagram sources, guidelines check, report | `docs/06`, `07`, `09`, `14`–`19`, `diagrams/src` |
+| 20 December 2026 | Claude Code (Claude Opus 5.5) | MTR: tests, screenshots, burndown and earned value from the hours given by Danial, progress report | `docs/20-mtr-progress.md` |
 
 The exact prompts of July and October 2026 were not saved, so they are not reconstructed here.
 
