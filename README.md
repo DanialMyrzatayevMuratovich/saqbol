@@ -65,7 +65,7 @@ interface must be assessed separately from Kazakh speech recognition.
 integration with real banks or operators, blocking messages or calls.
 Details: [proposal §1.6](docs/01-project-proposal.md#16-scope).
 
-## Status (October 2026)
+## Status (December 2026)
 
 | Part | Status |
 |---|---|
@@ -76,8 +76,8 @@ Details: [proposal §1.6](docs/01-project-proposal.md#16-scope).
 | Data in the reviewed `main` baseline | 2,248 rows: 2,020 template examples + 184 student-project examples + 44 team-authored seeds. The 228 original examples are not verified received SMS |
 | ML branch data | 4,457 rows after adding 2,209 deduplicated English translations; separate, unmerged snapshot ([versions](docs/implementation-evidence.md#dataset-provenance-and-versions)) |
 | Detection quality on real received SMS | Not established. The reported 0.511 recall is an exploratory result on the 228 course/seed examples, not real-world recall ([details](docs/09-verification-plan.md#93-current-baseline)) |
-| User interviews / client agreement | Not yet supplied; the interview guide is preparation, not completed user evidence |
-| Supervisor feedback | Written review supplied; [transcription and decisions](docs/11-supervisor-feedback.md) recorded on 24 October 2026. Follow-up documentation awaits review/merge; SAQ-3 user evidence remains open |
+| User evidence | Three informal conversations recorded ([details](docs/02-relevance-evidence.md#234-findings)); structured interviews with relatives and young adults are planned |
+| Supervisor feedback | Written review received in October 2026: [transcription and decisions](docs/11-supervisor-feedback.md) |
 
 ## Architecture
 

@@ -3,8 +3,8 @@
 Read the [implementation and evidence status](implementation-evidence.md) before presenting
 capability or evaluation claims. It distinguishes the reviewed `main` baseline from unmerged
 ML/mobile work, Kazakh text processing from speech recognition, and course/seed examples from
-authenticated received SMS. Two informal user conversations are recorded; structured interviews
-and client agreement remain pending. Written supervisor feedback was supplied and recorded on
+authenticated received SMS. Three informal user conversations are recorded; structured interviews
+and client agreement are still pending. Written supervisor feedback was supplied and recorded on
 24 October 2026; see the [review and response log](11-supervisor-feedback.md).
 
 | # | Document | Contents |
@@ -20,6 +20,8 @@ and client agreement remain pending. Written supervisor feedback was supplied an
 | 9 | [Verification and evaluation plan](09-verification-plan.md) | Test levels, current baseline, ML protocol, call and usability evaluation |
 | 10 | [Project management and risks](10-project-management.md) | Roles, workflow, milestones, task plan, risks, dependencies |
 | 11 | [Supervisor feedback](11-supervisor-feedback.md) | Review log |
+| 13 | [Course charter](13-course-charter.md) | Prior-work snapshot, MVP, research questions, success criteria |
+| | [AI log](ai-log.md) | AI tools, purposes and key prompts |
 
 Diagram sources: [`diagrams/src/`](../diagrams/src) · exports: [`diagrams/export/`](../diagrams/export)
 
