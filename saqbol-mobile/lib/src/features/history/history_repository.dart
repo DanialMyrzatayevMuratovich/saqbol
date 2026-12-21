@@ -18,6 +18,12 @@ class HistoryRepository {
         .toList();
   }
 
+  /// Deletes one of the user's checked messages with its verdict and feedback
+  /// (NFR-12).
+  Future<void> delete(String id) async {
+    await _dio.delete('/history/$id');
+  }
+
   /// Totals of the last [days] days, counted on the server: a page of
   /// [list] holds at most 200 checks, and one inbox scan alone can add 200.
   Future<HistorySummary> summary({int days = 7}) async {

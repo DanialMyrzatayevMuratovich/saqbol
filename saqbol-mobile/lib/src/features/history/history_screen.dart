@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
+import '../../shared/confirm_dialog.dart';
+import 'history_models.dart';
 import 'history_providers.dart';
 import 'history_tile.dart';
 
@@ -20,6 +22,26 @@ class HistoryScreen extends ConsumerStatefulWidget {
 
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   String _verdict = '';
+
+  /// Asks, then deletes one check on the server (NFR-12). On failure the
+  /// message stays in the list and a short note says why.
+  Future<void> _delete(HistoryItem item) async {
+    final strings = ref.read(stringsProvider);
+    final confirmed = await confirmDeletion(
+      context,
+      title: strings.deleteMessageTitle,
+      body: strings.deleteMessageBody,
+      confirm: strings.deleteMessage,
+      cancel: strings.cancel,
+    );
+    if (!confirmed || !mounted) return;
+    try {
+      await ref.read(historyProvider.notifier).delete(item.id);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(strings.deleteMessageFailed)));
+    }
+  }
 
   String _dayLabel(DateTime day, AppStrings strings) {
     final now = DateTime.now();
@@ -75,7 +97,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               padding: const EdgeInsets.fromLTRB(Gap.xs, Gap.l, 0, Gap.s),
               child: Text(_dayLabel(day.day, strings), style: text.titleSmall?.copyWith(color: c.muted)),
             ),
-            for (final item in day.items) ...[HistoryTile(item: item), const SizedBox(height: Gap.s)],
+            for (final item in day.items) ...[
+              HistoryTile(key: ValueKey(item.id), item: item, onDelete: () => _delete(item)),
+              const SizedBox(height: Gap.s),
+            ],
           ],
         ];
       },

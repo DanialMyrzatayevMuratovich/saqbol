@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
 import '../../core/strings.dart';
+import '../account/consent_recorder.dart';
 
 enum AuthStatus { unknown, authenticated, unauthenticated }
 
@@ -38,6 +41,8 @@ class AuthController extends Notifier<AuthState> {
     state = state.copyWith(
       status: hasSession ? AuthStatus.authenticated : AuthStatus.unauthenticated,
     );
+    // A consent record that failed last time is sent again on every start.
+    if (hasSession) unawaited(ref.read(consentRecorderProvider).record());
   }
 
   Future<void> login(String phone, String password) async {
@@ -51,6 +56,26 @@ class AuthController extends Notifier<AuthState> {
   Future<void> logout() async {
     await ref.read(authRepositoryProvider).logout();
     state = state.copyWith(status: AuthStatus.unauthenticated);
+  }
+
+  /// Deletes the account and all its data on the server (NFR-12), then what
+  /// this phone keeps for it: the tokens, the remembered login and the
+  /// consent, so the next account agrees again before anything is sent.
+  /// Throws when the server could not delete it; the user stays logged in.
+  Future<void> deleteAccount() async {
+    try {
+      await ref.read(accountRepositoryProvider).deleteAccount();
+    } on DioException catch (error) {
+      // Already gone, e.g. deleted from another phone: finish the job here.
+      if (error.response?.statusCode != 404) rethrow;
+    }
+    try {
+      await ref.read(authRepositoryProvider).logout();
+      await ref.read(credentialsStorageProvider).clear();
+      await ref.read(consentStorageProvider).clear();
+    } finally {
+      state = state.copyWith(status: AuthStatus.unauthenticated);
+    }
   }
 
   /// The server no longer accepts this session; the tokens are already cleared.
@@ -67,7 +92,10 @@ class AuthController extends Notifier<AuthState> {
       state = state.copyWith(status: AuthStatus.authenticated, submitting: false);
     } on DioException catch (error) {
       state = state.copyWith(submitting: false, error: _messageFrom(error));
+      return;
     }
+    // The consent was given before login; the server learns of it now.
+    unawaited(ref.read(consentRecorderProvider).record());
   }
 
   /// The server answers in English; the user gets the reason in their language.

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers.dart';
@@ -5,9 +6,28 @@ import 'history_models.dart';
 
 /// The user's latest checks for the History tab. Invalidated after a new check
 /// and when the tab is opened, so the list never goes stale.
-final historyProvider = FutureProvider<List<HistoryItem>>((ref) {
-  return ref.watch(historyRepositoryProvider).list(limit: 100);
-});
+class HistoryController extends AsyncNotifier<List<HistoryItem>> {
+  @override
+  Future<List<HistoryItem>> build() => ref.watch(historyRepositoryProvider).list(limit: 100);
+
+  /// Deletes one check on the server, then drops it from the list and from
+  /// Home's totals. A check the server no longer has is dropped as well; any
+  /// other failure is thrown and the list stays as it was.
+  Future<void> delete(String id) async {
+    try {
+      await ref.read(historyRepositoryProvider).delete(id);
+    } on DioException catch (error) {
+      if (error.response?.statusCode != 404) rethrow;
+    }
+    final items = state.valueOrNull;
+    if (items != null) {
+      state = AsyncData([for (final item in items) if (item.id != id) item]);
+    }
+    ref.invalidate(historySummaryProvider);
+  }
+}
+
+final historyProvider = AsyncNotifierProvider<HistoryController, List<HistoryItem>>(HistoryController.new);
 
 /// Home's "Last 7 days" totals and recent threats. Invalidated together with
 /// [historyProvider].

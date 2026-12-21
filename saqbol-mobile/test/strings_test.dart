@@ -56,6 +56,16 @@ void main() {
       en.historyEmpty,
       en.historyLoadFailed,
       en.feedbackFailed,
+      en.cancel,
+      en.deleteMessage,
+      en.deleteMessageTitle,
+      en.deleteMessageBody,
+      en.deleteMessageFailed,
+      en.deleteAccount,
+      en.deleteAccountTitle,
+      en.deleteAccountBody,
+      en.deleteAccountConfirm,
+      en.deleteAccountFailed,
       en.modelVersion('v1'),
       en.onbBody1,
       en.onbFeature1Body,
@@ -66,11 +76,17 @@ void main() {
       en.protectedBody,
       en.partialBody,
       en.offBody,
+      en.manualChecksTitle,
+      en.guardAndroidOnlyBody,
       en.checkMessageCtaBody,
       en.noThreats,
       en.checkIntro,
       en.riskLabel(39),
       en.callIntro,
+      for (final language in [...AppLocale.values, null]) ...[
+        en.speechLanguage(language),
+        en.kazakhSpeechUnavailable(language),
+      ],
       en.alertTitle,
       en.alertReasons,
       en.notScammer,
@@ -98,13 +114,67 @@ void main() {
     }
   });
 
-  test('onboarding does not promise kazakh speech recognition on calls', () {
-    expect(ru.onbBody1, contains('только на русском'));
-    expect(ru.onbBody1, contains('казахская речь ещё не поддерживается'));
-    expect(kk.onbBody1, contains('тек орыс тілінде'));
-    expect(kk.onbBody1, contains('қазақша сөйлеуді тану әлі жоқ'));
-    expect(en.onbBody1, contains('Kazakh speech recognition is not available yet'));
+  test('onboarding says kazakh speech recognition on calls depends on the phone', () {
+    expect(ru.onbBody1, contains('Казахская речь зависит от телефона'));
+    expect(ru.onbBody1, contains('используется русский'));
+    expect(kk.onbBody1, contains('Қазақша сөйлеуді тану телефонға байланысты'));
+    expect(kk.onbBody1, contains('орыс тілі қолданылады'));
+    expect(en.onbBody1, contains('Kazakh speech depends on the phone'));
+    expect(en.onbBody1, contains('Russian is used'));
     expect(en.onbBody1, isNot(contains('calls in Kazakh')));
+  });
+
+  test('the call screen names the recognition language, and the kazakh fallback says why', () {
+    expect(kk.speechLanguage(AppLocale.kk), 'Сөйлеу қазақ тілінде танылады');
+    expect(ru.speechLanguage(AppLocale.ru), 'Речь распознаётся на русском');
+    expect(en.speechLanguage(AppLocale.en), 'Speech is recognised in English');
+    expect(en.speechLanguage(null), "Speech is recognised in the phone's default language");
+
+    expect(kk.kazakhSpeechUnavailable(AppLocale.ru), contains('қазақша сөйлеуді тану жоқ'));
+    expect(kk.kazakhSpeechUnavailable(AppLocale.ru), contains('орыс тілінде'));
+    expect(ru.kazakhSpeechUnavailable(AppLocale.ru), contains('нет распознавания казахской речи'));
+    expect(en.kazakhSpeechUnavailable(null), contains("in the phone's default language"));
+  });
+
+  test('privacy texts say the phone speech service may process audio, SaqBol gets text only', () {
+    expect(en.onbBody3, contains('may process the audio on its own servers'));
+    expect(ru.onbBody3, contains('может обрабатывать звук на своих серверах'));
+    expect(kk.onbBody3, contains('өз серверлерінде өңдеуі мүмкін'));
+    expect(en.privacyBody, contains('SaqBol receives only the text'));
+    expect(ru.privacyBody, contains('SaqBol получает только текст'));
+    expect(kk.privacyBody, contains('SaqBol тек мәтінді алады'));
+  });
+
+  test('privacy texts say how long data is kept and that it can be deleted in the app', () {
+    expect(en.privacyBody, contains('kept for at most 12 months'));
+    expect(ru.privacyBody, contains('не дольше 12 месяцев'));
+    expect(kk.privacyBody, contains('12 айдан ұзақ сақталмайды'));
+    expect(en.privacyBody, contains('delete a message in History'));
+    expect(ru.privacyBody, contains('Сообщение можно удалить в истории'));
+    expect(kk.privacyBody, contains('Хабарламаны тарихта'));
+
+    // The consent page itself says it too.
+    expect(en.onbBody3, contains('kept for at most 12 months'));
+    expect(ru.onbBody3, contains('не дольше 12 месяцев'));
+    expect(kk.onbBody3, contains('12 айдан ұзақ сақталмайды'));
+  });
+
+  test('the account deletion dialog lists what is deleted', () {
+    for (final words in [
+      (en, ['checked messages', 'call transcripts', 'feedback', 'consent records', 'cannot be undone']),
+      (ru, ['проверенные сообщения', 'расшифровки звонков', 'отзывы', 'записи о согласии', 'Отменить это нельзя']),
+      (kk, ['тексерілген хабарламалар', 'қоңырау мәтіндері', 'пікірлеріңіз', 'келісім жазбалары', 'қайтару мүмкін емес']),
+    ]) {
+      for (final word in words.$2) {
+        expect(words.$1.deleteAccountBody, contains(word));
+      }
+    }
+  });
+
+  test('the consent text version fits the server field', () {
+    // POST /consents accepts text_version up to 32 characters.
+    expect(AppStrings.consentTextVersion, isNotEmpty);
+    expect(AppStrings.consentTextVersion.length, lessThanOrEqualTo(32));
   });
 
   test('privacy text separates server storage from what the history shows', () {

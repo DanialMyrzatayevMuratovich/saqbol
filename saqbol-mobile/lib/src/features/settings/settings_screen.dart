@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +5,7 @@ import '../../core/providers.dart';
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
 import '../../shared/brand.dart';
+import '../../shared/confirm_dialog.dart';
 import '../../shared/theme_controller.dart';
 import '../auth/auth_controller.dart';
 import '../guard/guard_controller.dart';
@@ -20,8 +20,8 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBindingObserver {
-  /// SMS access and call screening exist on Android only.
-  bool get _android => defaultTargetPlatform == TargetPlatform.android;
+  /// True while the account is being deleted on the server.
+  bool _deleting = false;
 
   @override
   void initState() {
@@ -43,8 +43,32 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     if (state == AppLifecycleState.resumed) _refresh();
   }
 
+  /// Asks, then deletes the account and all its data (NFR-12). Success logs
+  /// out, and the app returns to the consent and login screens.
+  Future<void> _deleteAccount() async {
+    final strings = ref.read(stringsProvider);
+    final confirmed = await confirmDeletion(
+      context,
+      title: strings.deleteAccountTitle,
+      body: strings.deleteAccountBody,
+      confirm: strings.deleteAccountConfirm,
+      cancel: strings.cancel,
+    );
+    if (!confirmed || !mounted) return;
+    setState(() => _deleting = true);
+    try {
+      await ref.read(authControllerProvider.notifier).deleteAccount();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(strings.deleteAccountFailed)));
+      }
+    } finally {
+      if (mounted) setState(() => _deleting = false);
+    }
+  }
+
   void _refresh() {
-    if (!_android || !mounted) return;
+    if (!mounted || !ref.read(guardSupportedProvider)) return;
     final controller = ref.read(guardControllerProvider.notifier);
     controller.refreshPermission();
     controller.refreshCallGuard();
@@ -55,6 +79,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
     final strings = ref.watch(stringsProvider);
     final guard = ref.watch(guardControllerProvider);
     final controller = ref.read(guardControllerProvider.notifier);
+    // SMS access and call screening exist on Android only.
+    final android = ref.watch(guardSupportedProvider);
     final c = context.saq;
     final text = Theme.of(context).textTheme;
 
@@ -77,7 +103,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           ],
         ),
         _SectionTitle(strings.sectionProtection),
-        if (_android && guard.status == GuardStatus.needsPermission) ...[
+        if (!android) ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Gap.l),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _IconBubble(icon: Icons.info_rounded, color: c.accent),
+                  const SizedBox(width: Gap.l),
+                  Expanded(child: Text(strings.guardAndroidOnlyBody, style: text.bodyMedium)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: Gap.s),
+        ],
+        if (android && guard.status == GuardStatus.needsPermission) ...[
           _PermissionCard(
             strings: strings,
             onGrant: controller.requestPermission,
@@ -90,7 +132,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           title: strings.guardWatchTitle,
           subtitle: strings.guardWatchSubtitle,
           on: guard.watching,
-          available: _android,
+          available: android,
           strings: strings,
           // Once registered, the platform listener cannot be detached, so this
           // only ever turns on; it shows a badge instead of a locked switch.
@@ -102,11 +144,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
           title: strings.guardCallTitle,
           subtitle: strings.guardCallSubtitle,
           on: guard.callGuard,
-          available: _android,
+          available: android,
           strings: strings,
           onTurnOn: controller.enableCallGuard,
         ),
-        if (_android) ...[
+        if (android) ...[
           const SizedBox(height: Gap.s),
           Card(
             clipBehavior: Clip.antiAlias,
@@ -170,6 +212,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> with WidgetsBin
                 Expanded(child: Text(strings.privacyBody, style: text.bodyMedium)),
               ],
             ),
+          ),
+        ),
+        const SizedBox(height: Gap.s),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.xs),
+            leading: _IconBubble(icon: Icons.delete_forever_rounded, color: c.scam),
+            title: Text(strings.deleteAccount, style: TextStyle(color: c.scam, fontWeight: FontWeight.w600)),
+            trailing: _deleting ? const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.5)) : null,
+            onTap: _deleting ? null : _deleteAccount,
           ),
         ),
         _SectionTitle(strings.sectionAccount),

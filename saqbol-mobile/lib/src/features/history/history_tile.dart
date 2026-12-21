@@ -10,9 +10,13 @@ import 'history_models.dart';
 /// One check in a list, laid out like a bank transaction: who, what, when and
 /// a verdict badge. Tapping opens the full text.
 class HistoryTile extends ConsumerWidget {
-  const HistoryTile({super.key, required this.item});
+  const HistoryTile({super.key, required this.item, this.onDelete});
 
   final HistoryItem item;
+
+  /// When set, the full-text sheet offers to delete the check; the sheet
+  /// closes first, the caller asks for confirmation.
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -114,6 +118,21 @@ class HistoryTile extends ConsumerWidget {
                 Text(item.text, style: text.bodyLarge),
                 const SizedBox(height: Gap.m),
                 Text(DateFormat('dd.MM.yyyy HH:mm').format(item.createdAt.toLocal()), style: text.bodySmall),
+                if (onDelete != null) ...[
+                  const SizedBox(height: Gap.m),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(foregroundColor: context.saq.scam),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        onDelete!();
+                      },
+                      icon: const Icon(Icons.delete_outline_rounded),
+                      label: Text(strings.deleteMessage),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

@@ -1,0 +1,31 @@
+name: iOS build
+
+# Builds the Flutter app for the iOS simulator, without signing, so iPhone
+# breakage shows up in review. Only for changes to the mobile app.
+on:
+  pull_request:
+    paths:
+      - "saqbol-mobile/**"
+      - ".github/workflows/ios.yml"
+  push:
+    branches: [main]
+    paths:
+      - "saqbol-mobile/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: saqbol-mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # The Flutter version the team builds with.
+          flutter-version: 3.41.5
+      - run: flutter pub get
+      - run: flutter build ios --simulator --no-codesign --dart-define=API_BASE_URL=http://localhost:8080

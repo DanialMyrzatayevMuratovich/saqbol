@@ -48,6 +48,9 @@ class _Gate extends ConsumerWidget {
         // Stop listening to a call and drop the scan findings of this account.
         ref.invalidate(voiceControllerProvider);
         ref.read(guardControllerProvider.notifier).clearScan();
+        // A deleted account takes the consent with it: read it again, so the
+        // next account agrees before anything is sent.
+        ref.invalidate(onboardingControllerProvider);
       }
       // Every login starts clean: nothing from the previous account. Doing it
       // on logout instead would refetch the history without a token while

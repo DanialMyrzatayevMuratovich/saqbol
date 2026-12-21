@@ -192,6 +192,34 @@ class AppStrings {
   String modelVersion(String version) =>
       _t('Модель: $version', 'Модель: $version', 'Model: $version');
 
+  // --- Deleting data (NFR-12) ------------------------------------------------
+  String get cancel => _t('Отмена', 'Болдырмау', 'Cancel');
+  String get deleteMessage => _t('Удалить', 'Өшіру', 'Delete');
+  String get deleteMessageTitle => _t('Удалить сообщение?', 'Хабарламаны өшіру керек пе?', 'Delete this message?');
+  String get deleteMessageBody => _t(
+        'Сообщение, вердикт и ваш отзыв о нём удалятся с сервера SaqBol. Отменить это нельзя.',
+        'Хабарлама, оның шешімі және ол туралы пікіріңіз SaqBol серверінен өшіріледі. Мұны қайтару мүмкін емес.',
+        'The message, its verdict and your feedback on it are deleted from the SaqBol server. This cannot be undone.',
+      );
+  String get deleteMessageFailed => _t(
+        'Не удалось удалить сообщение. Проверьте подключение и попробуйте ещё раз.',
+        'Хабарламаны өшіру мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.',
+        'Could not delete the message. Check your connection and try again.',
+      );
+  String get deleteAccount => _t('Удалить аккаунт и данные', 'Аккаунт пен деректерді өшіру', 'Delete my account and data');
+  String get deleteAccountTitle => _t('Удалить аккаунт?', 'Аккаунтты өшіру керек пе?', 'Delete your account?');
+  String get deleteAccountBody => _t(
+        'С сервера SaqBol удалится всё, что хранится для вашего аккаунта: все проверенные сообщения, расшифровки звонков, ваши отзывы и записи о согласии. Вы выйдете из аккаунта. Отменить это нельзя.',
+        'SaqBol серверінен аккаунтыңызға қатысты барлық дерек өшіріледі: барлық тексерілген хабарламалар, қоңырау мәтіндері, пікірлеріңіз және келісім жазбалары. Аккаунттан шығасыз. Мұны қайтару мүмкін емес.',
+        'Everything SaqBol keeps for your account is deleted from the server: all checked messages, call transcripts, your feedback and your consent records. You are logged out. This cannot be undone.',
+      );
+  String get deleteAccountConfirm => _t('Удалить всё', 'Барлығын өшіру', 'Delete everything');
+  String get deleteAccountFailed => _t(
+        'Не удалось удалить аккаунт. Проверьте подключение и попробуйте ещё раз.',
+        'Аккаунтты өшіру мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.',
+        'Could not delete the account. Check your connection and try again.',
+      );
+
   // --- Navigation -----------------------------------------------------------
   String get tabHome => _t('Главная', 'Басты', 'Home');
   String get tabSettings => _t('Настройки', 'Баптаулар', 'Settings');
@@ -202,12 +230,12 @@ class AppStrings {
         'Алаяқтардан бір қадам алда болыңыз',
         'Stay one step ahead of scammers',
       );
-  // The call screen listens in Russian for the Russian and Kazakh interfaces
-  // and in English for the English one (VoiceController._startListening).
+  // The call screen listens in the interface language when the phone offers
+  // it, and the Kazakh interface falls back to Russian (pickSpeechLocale).
   String get onbBody1 => _t(
-        'SaqBol проверяет SMS на казахском и русском и объясняет, чем они опасны. Речь в звонке пока распознаётся только на русском: казахская речь ещё не поддерживается.',
-        'SaqBol қазақ және орыс тіліндегі SMS хабарламаларды тексеріп, неліктен қауіпті екенін түсіндіреді. Қоңыраудағы сөйлеу әзірге тек орыс тілінде танылады: қазақша сөйлеуді тану әлі жоқ.',
-        'SaqBol checks SMS in Kazakh and Russian and explains why they are dangerous. Call speech is recognised in Russian for now, or in English with the English interface. Kazakh speech recognition is not available yet.',
+        'SaqBol проверяет SMS на казахском и русском и объясняет, чем они опасны. Речь в звонке распознаёт телефон на языке интерфейса. Казахская речь зависит от телефона: если он её не распознаёт, используется русский.',
+        'SaqBol қазақ және орыс тіліндегі SMS хабарламаларды тексеріп, неліктен қауіпті екенін түсіндіреді. Қоңыраудағы сөйлеуді телефон интерфейс тілінде таниды. Қазақша сөйлеуді тану телефонға байланысты: телефон оны танымаса, орыс тілі қолданылады.',
+        'SaqBol checks SMS in Kazakh and Russian and explains why they are dangerous. The phone recognises call speech in the interface language. Kazakh speech depends on the phone: where it is not recognised, Russian is used.',
       );
   String get onbTitle2 => _t('Что умеет SaqBol', 'SaqBol не істей алады', 'What SaqBol does');
   String get onbFeature1Title => _t('Проверка SMS', 'SMS тексеру', 'SMS check');
@@ -229,10 +257,19 @@ class AppStrings {
         'Put the call on speaker and SaqBol warns you if someone is trying to trick you',
       );
   String get onbTitle3 => _t('Ваши данные', 'Сіздің деректеріңіз', 'Your data');
+
+  /// Version of the consent page: [onbTitle3], [onbBody3] and [onbConsent].
+  /// Bump it whenever that text changes: the app then asks again before going
+  /// on, and the server records the new version (NFR-13).
+  static const consentTextVersion = '2026-12-22';
+
+  // The phone's recogniser (Google, Apple) may send the audio to its own
+  // servers; SaqBol itself only ever receives the recognised text. The server
+  // deletes messages and call sessions after RETENTION_DAYS (365 by default).
   String get onbBody3 => _t(
-        'Чтобы проверить сообщение, SaqBol отправляет его текст на сервер SaqBol и сохраняет в вашей истории. Звонок SaqBol не записывает: речь в текст переводит система телефона, на сервер уходит и хранится там только текст. SaqBol не передаёт ваши данные третьим лицам.',
-        'Хабарламаны тексеру үшін SaqBol оның мәтінін SaqBol серверіне жіберіп, тарихыңызда сақтайды. SaqBol қоңырауды жазбайды: сөзді мәтінге телефон жүйесі айналдырады, серверге тек мәтін жіберіліп, сонда сақталады. SaqBol деректеріңізді үшінші тұлғаларға бермейді.',
-        'To check a message, SaqBol sends its text to the SaqBol server and keeps it in your history. SaqBol does not record calls: the phone turns speech into text, and only the text is sent to the server and stored there. SaqBol does not share your data with third parties.',
+        'Чтобы проверить сообщение, SaqBol отправляет его текст на сервер SaqBol и сохраняет в вашей истории. Звонок SaqBol не записывает: речь в текст переводит сервис распознавания телефона (он может обрабатывать звук на своих серверах, например Google или Apple), а на сервер SaqBol уходит и хранится там только текст. SaqBol не передаёт ваши данные третьим лицам. Сообщения и расшифровки звонков хранятся не дольше 12 месяцев, и в приложении можно в любой момент удалить сообщение или весь аккаунт.',
+        'Хабарламаны тексеру үшін SaqBol оның мәтінін SaqBol серверіне жіберіп, тарихыңызда сақтайды. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады (ол дыбысты өз серверлерінде өңдеуі мүмкін, мысалы Google немесе Apple), ал SaqBol серверіне тек мәтін жіберіліп, сонда сақталады. SaqBol деректеріңізді үшінші тұлғаларға бермейді. Хабарламалар мен қоңырау мәтіндері 12 айдан ұзақ сақталмайды, ал қолданбада кез келген уақытта хабарламаны немесе бүкіл аккаунтты өшіруге болады.',
+        "To check a message, SaqBol sends its text to the SaqBol server and keeps it in your history. SaqBol does not record calls: the phone's speech service turns speech into text (it may process the audio on its own servers, such as Google's or Apple's), and only the text is sent to the SaqBol server and stored there. SaqBol does not share your data with third parties. Messages and call transcripts are kept for at most 12 months, and you can delete a message or your whole account in the app at any time.",
       );
   String get onbConsent => _t(
         'Я согласен(на) на отправку текста сообщений и расшифровки звонков на проверку',
@@ -265,6 +302,14 @@ class AppStrings {
         'Включите автопроверку SMS и проверку звонков',
         'SMS автотексеруін және қоңырау тексеруін қосыңыз',
         'Turn on automatic SMS and call checks',
+      );
+  // iOS (and the web) give apps no SMS or call access: shown instead of the
+  // protection status, which could never become "on" there.
+  String get manualChecksTitle => _t('Проверка по запросу', 'Сұраныс бойынша тексеру', 'Checks on request');
+  String get guardAndroidOnlyBody => _t(
+        'Автопроверка SMS и звонков работает только на Android: iOS не даёт приложениям доступа к SMS и входящим звонкам. На iPhone вставьте подозрительное сообщение, чтобы проверить его, или проанализируйте звонок по громкой связи.',
+        'SMS пен қоңырауларды автотексеру тек Android-та жұмыс істейді: iOS қолданбаларға SMS пен кіріс қоңырауларға рұқсат бермейді. iPhone-да күдікті хабарламаны тексеру үшін оны қойыңыз немесе қоңырауды динамик арқылы талдаңыз.',
+        'Automatic SMS and call checks work on Android only: iOS gives apps no access to SMS or incoming calls. On iPhone, paste a suspicious message to check it, or analyse a call on speaker.',
       );
   String get turnOn => _t('Включить', 'Қосу', 'Turn on');
   String get statsTitle => _t('За 7 дней', 'Соңғы 7 күн', 'Last 7 days');
@@ -305,6 +350,24 @@ class AppStrings {
         'Динамикті қосып, батырманы басыңыз. SaqBol әңгімені тыңдап, алаяқтық туралы ескертеді.',
         'Put the call on speaker and tap the button. SaqBol listens and warns you about a scam.',
       );
+  // The phrase that completes speechLanguage and kazakhSpeechUnavailable;
+  // null is the phone's default recogniser.
+  String _speechIn(AppLocale? language) => switch (language) {
+        AppLocale.kk => _t('на казахском', 'қазақ тілінде', 'in Kazakh'),
+        AppLocale.ru => _t('на русском', 'орыс тілінде', 'in Russian'),
+        AppLocale.en => _t('на английском', 'ағылшын тілінде', 'in English'),
+        null => _t('на языке телефона по умолчанию', 'телефонның әдепкі тілінде', "in the phone's default language"),
+      };
+  String speechLanguage(AppLocale? language) => _t(
+        'Речь распознаётся ${_speechIn(language)}',
+        'Сөйлеу ${_speechIn(language)} танылады',
+        'Speech is recognised ${_speechIn(language)}',
+      );
+  String kazakhSpeechUnavailable(AppLocale? language) => _t(
+        'На этом телефоне нет распознавания казахской речи, поэтому разговор распознаётся ${_speechIn(language)}.',
+        'Бұл телефонда қазақша сөйлеуді тану жоқ, сондықтан әңгіме ${_speechIn(language)} танылады.',
+        'This phone cannot recognise Kazakh speech, so the conversation is recognised ${_speechIn(language)}.',
+      );
   String get alertTitle => _t('Возможно, это мошенник', 'Бұл алаяқ болуы мүмкін', 'This may be a scammer');
   String get alertReasons => _t('Что насторожило', 'Не күдік тудырды', 'What raised concern');
   String get endAnalysis => _t('Завершить анализ', 'Талдауды аяқтау', 'Stop analysis');
@@ -335,11 +398,11 @@ class AppStrings {
         'Find dangerous messages among the ones you already have',
       );
   // Calls are saved as call_sessions on the server; GET /history lists only
-  // checked messages.
+  // checked messages. The account can be deleted with the button under this text.
   String get privacyBody => _t(
-        'Текст проверяемых сообщений отправляется на сервер SaqBol, хранится там и показывается в вашей истории. Расшифровка разговора тоже хранится на сервере, но в истории пока не показывается. Запись звонка SaqBol не делает: речь в текст переводит система телефона.',
-        'Тексерілетін хабарламалардың мәтіні SaqBol серверіне жіберіледі, сонда сақталады және тарихыңызда көрсетіледі. Қоңыраудың мәтіні де серверде сақталады, бірақ тарихта әзірге көрсетілмейді. SaqBol қоңырауды жазбайды: сөзді мәтінге телефон жүйесі айналдырады.',
-        'The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone itself turns speech into text.',
+        'Текст проверяемых сообщений отправляется на сервер SaqBol, хранится там и показывается в вашей истории. Расшифровка разговора тоже хранится на сервере, но в истории пока не показывается. Запись звонка SaqBol не делает: речь в текст переводит сервис распознавания телефона, и он может обрабатывать звук на своих серверах (Google или Apple). SaqBol получает только текст. Сообщения и расшифровки звонков хранятся не дольше 12 месяцев. Сообщение можно удалить в истории, а аккаунт со всеми данными — кнопкой ниже.',
+        'Тексерілетін хабарламалардың мәтіні SaqBol серверіне жіберіледі, сонда сақталады және тарихыңызда көрсетіледі. Қоңыраудың мәтіні де серверде сақталады, бірақ тарихта әзірге көрсетілмейді. SaqBol қоңырауды жазбайды: сөзді мәтінге телефонның сөйлеуді тану қызметі айналдырады, ол дыбысты өз серверлерінде (Google немесе Apple) өңдеуі мүмкін. SaqBol тек мәтінді алады. Хабарламалар мен қоңырау мәтіндері 12 айдан ұзақ сақталмайды. Хабарламаны тарихта, ал аккаунтты барлық деректерімен төмендегі батырма арқылы өшіруге болады.',
+        "The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone's speech service turns speech into text and may process the audio on its own servers (Google's or Apple's). SaqBol receives only the text. Messages and call transcripts are kept for at most 12 months. You can delete a message in History; the button below deletes your account with all its data.",
       );
   String get androidOnly => _t('Только на Android', 'Тек Android-та', 'Android only');
   String get toggleTheme => _t('Сменить тему', 'Тақырыпты ауыстыру', 'Switch theme');
