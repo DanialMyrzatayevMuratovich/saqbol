@@ -53,6 +53,7 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
     });
 
     final status = state.active ? (state.listening ? strings.listening : strings.sessionActive) : strings.sessionInactive;
+    final recogniser = state.active ? state.recogniser : null;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
@@ -63,6 +64,33 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
         Center(child: _ListenButton(state: state, strings: strings, onTap: () => _toggle(state))),
         const SizedBox(height: Gap.l),
         Text(status, textAlign: TextAlign.center, style: text.titleMedium?.copyWith(color: state.active ? c.text : c.muted)),
+        if (recogniser != null) ...[
+          const SizedBox(height: Gap.xs),
+          // The locale id is shown too, so a device test can record which
+          // recogniser was actually requested.
+          Text(
+            [strings.speechLanguage(recogniser.language), if (recogniser.localeId != null) '(${recogniser.localeId})'].join(' '),
+            textAlign: TextAlign.center,
+            style: text.bodyMedium?.copyWith(color: c.muted),
+          ),
+          if (recogniser.kazakhUnavailable) ...[
+            const SizedBox(height: Gap.m),
+            Card(
+              color: c.suspicious.withValues(alpha: 0.12),
+              child: Padding(
+                padding: const EdgeInsets.all(Gap.l),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.translate_rounded, color: c.suspicious),
+                    const SizedBox(width: Gap.m),
+                    Expanded(child: Text(strings.kazakhSpeechUnavailable(recogniser.language), style: text.bodyMedium)),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
         if (state.error != null) ...[
           const SizedBox(height: Gap.s),
           Text(state.error!, textAlign: TextAlign.center, style: TextStyle(color: c.scam)),
