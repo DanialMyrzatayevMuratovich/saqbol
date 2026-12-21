@@ -91,8 +91,7 @@ def score(labels: np.ndarray, probabilities: np.ndarray, threshold: float) -> di
 
 
 def rule_probability(text: str) -> float:
-    _, triggers, _ = rules.match(text)
-    return rules.score(len(triggers))
+    return rules.score(rules.find(text).weight)
 
 
 def main() -> None:
