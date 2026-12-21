@@ -1,0 +1,42 @@
+# Redesign screenshots
+
+Screenshots of the redesigned mobile app (light and dark themes) and the web dashboard. Task
+SAQ-35. The older pre-redesign screenshots are in [docs/prototype](../docs/prototype/README.md).
+
+**When and from what:** captured on 2026-10-22, between about 18:05 and 18:40 (UTC+5), except
+`app-dark/17-scam-sms-notification.png` (about 22:10).
+
+- **Mobile app:** branch `SAQ-40-mobile-redesign` (PR #20) before it was merged. During the
+  capture the branch moved from `a995fdd` to `f2df092`. The exact commit was not recorded.
+- **Web dashboard:** `main` as of 2026-10-22.
+
+**Setup:** full stack on a MacBook. The mobile app ran on the Android emulator (API 36) with
+`API_BASE_URL=http://10.0.2.2:8080`, using the model `baseline-tfidf-logreg-v1`. Only demo
+accounts (`+7700000000x`) and invented sender numbers (`+7701555xxxx`) appear. No real user data
+is shown.
+
+## Differences from the current version
+
+These screens predate later changes merged into `main`:
+
+- **Onboarding (`app-dark/01`):** the welcome text now says that call speech is recognised only
+  in Russian (commit `17fca05`).
+- **Web Messages (`web/03`):** the User column now masks phone numbers (SAQ-62). This screenshot
+  shows them in full. They are demo accounts only.
+- **Web colours (`web/*`):** accents were later matched to the logo (SAQ-58).
+
+## Evidence notes
+
+- **Call screens (`app-dark/10`–`12`):** the screenshots do not show whether the transcript came
+  from speech recognition or from the manual demo fragment. Do not use them as evidence of speech
+  recognition.
+- **Model page (`web/04`):** the `real-only` metrics label refers to the legacy course/seed
+  cohort. See the [implementation and evidence record](../docs/implementation-evidence.md).
+
+## Files
+
+| Folder | Screens |
+|---|---|
+| `app-dark/` | 01–02 onboarding, 03 login, 04–05 home, 06–09 SMS check (Russian and Kazakh), 10–12 call analysis, 13 history, 14–15 settings, 16 inbox scan, 17 scam SMS notification |
+| `app-light/` | 01 home, 02–03 SMS check, 04 history, 05 settings |
+| `web/` | 01 login, 02 metrics dashboard, 03 flagged messages, 04 model versions |
