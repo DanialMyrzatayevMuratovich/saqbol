@@ -30,8 +30,9 @@ class ScamClassifier:
 
         normalized = normalize(text)
         model_probability = self.model.predict_proba(normalized.text)
-        category, rule_triggers, advice = rules.match(normalized.text)
-        rule_probability = rules.score(len(rule_triggers))
+        found = rules.find(normalized.text)
+        category, rule_triggers, advice = found.category, found.triggers, found.advice
+        rule_probability = rules.score(found.weight)
         probability = max(model_probability, rule_probability)
 
         verdict = VERDICT_SAFE
@@ -56,6 +57,7 @@ class ScamClassifier:
             triggers = list(dict.fromkeys(normalized.original_spelling(item) for item in triggers))
         if category is None:
             category = "other"
+            advice = rules.OTHER_ADVICE
 
         return ClassificationResult(
             verdict=verdict,

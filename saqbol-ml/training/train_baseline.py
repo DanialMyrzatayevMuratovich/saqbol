@@ -1,7 +1,7 @@
 import csv
 import json
 import os
-import re
+import sys
 from datetime import datetime, timezone
 
 import joblib
@@ -11,14 +11,24 @@ from sklearn.metrics import classification_report
 from sklearn.model_selection import GroupKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
+
+from app.classifier.links import typed_text  # noqa: E402
+# template_of is re-exported: evaluate_real.py and the tests import it from here.
+from families import template_families, template_of  # noqa: E402,F401
+
 DATA_PATH = os.getenv("SEED_DATA", "data/train.csv")
 MODEL_DIR = os.getenv("MODEL_DIR", "models")
 MODEL_VERSION = os.getenv("MODEL_VERSION", "baseline-tfidf-logreg-v1")
 
 
-def load_dataset(path: str) -> tuple[list[str], list[int]]:
+def load_dataset(path: str) -> tuple[list[str], list[int], list[str]]:
     texts: list[str] = []
     labels: list[int] = []
+    originals: list[str] = []
+    families: list[str] = []
     with open(path, encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         for row in reader:
@@ -27,35 +37,32 @@ def load_dataset(path: str) -> tuple[list[str], list[int]]:
             # surface through the mid probability band, which is where the
             # service's SUSPICIOUS_THRESHOLD picks them up.
             labels.append(1 if row["label"] == "scam" else 0)
-    return texts, labels
-
-
-def template_of(text: str) -> str:
-    """Collapse a message to the template it was generated from.
-
-    Most of the corpus is synthetic: many rows differ only in digits, so a
-    random split puts siblings on both sides and the score comes out far too
-    high. Grouping by template keeps a family inside one fold.
-    """
-    collapsed = re.sub(r"\d+", "#", text.lower())
-    collapsed = re.sub(r"[^\w\s#]", "", collapsed)
-    return re.sub(r"\s+", " ", collapsed).strip()
+            originals.append(row.get("translated_from") or "")
+            families.append(row.get("family") or "")
+    # Grouping only by the original's template let 99 English template families
+    # (839 rows) span folds; keeping only the first parent of a deduplicated
+    # English sentence let 28 original/translation pairs span folds. The
+    # `family` column written by merge_datasets.py closes the second gap.
+    return texts, labels, template_families(texts, originals, families)
 
 
 def build_pipeline() -> Pipeline:
     return Pipeline(
         steps=[
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=1, sublinear_tf=True)),
+            # typed_text lower-cases the text and replaces every link with the token
+            # of its kind (official, look-alike, shortener, other) plus the words of
+            # a look-alike or unknown host. The service imports the same function
+            # when it loads the saved model.
+            ("tfidf", TfidfVectorizer(preprocessor=typed_text, ngram_range=(1, 2), min_df=1, sublinear_tf=True)),
             ("clf", LogisticRegression(max_iter=1000, class_weight="balanced")),
         ]
     )
 
 
 def main() -> None:
-    texts, labels = load_dataset(DATA_PATH)
+    texts, labels, groups = load_dataset(DATA_PATH)
     pipeline = build_pipeline()
 
-    groups = [template_of(text) for text in texts]
     predictions = cross_val_predict(
         pipeline, texts, labels, cv=GroupKFold(n_splits=5), groups=groups
     )

@@ -3,9 +3,15 @@ import os
 import joblib
 import numpy as np
 
+from . import links
+
 STOPWORDS = {
     "из", "по", "на", "в", "и", "с", "для", "от", "до", "за", "у", "о", "а",
     "что", "как", "это", "не", "вы", "мы", "он", "но",
+    "the", "an", "to", "of", "in", "on", "at", "by", "for", "from", "with",
+    "and", "or", "is", "are", "was", "be", "been", "has", "have", "it", "its",
+    "this", "that", "you", "your", "we", "our", "us", "if", "not", "do", "will",
+    "as", "via", "here",
 }
 
 
@@ -48,10 +54,21 @@ class BaselineModel:
         contributions = features.multiply(coefficients).tocoo()
 
         names = vectorizer.get_feature_names_out()
-        scored = [
-            (names[col], value)
-            for col, value in zip(contributions.col, contributions.data)
-            if value > 0 and _is_informative(names[col])
-        ]
+        # The app highlights triggers in the message, so a feature is shown only
+        # if the message contains it: a link token becomes the link itself, and
+        # a pair such as `verify xyz` (from `halyk-verify.xyz`) is left out.
+        link_text = {}
+        for link in links.find(text):
+            link_text.setdefault(links.TOKENS[link.kind], link.text.lower())
+        lowered = text.lower()
+        scored = []
+        for col, value in zip(contributions.col, contributions.data):
+            name = names[col]
+            if value <= 0:
+                continue
+            if name in link_text:
+                scored.append((link_text[name], value))
+            elif name in lowered and _is_informative(name):
+                scored.append((name, value))
         scored.sort(key=lambda item: item[1], reverse=True)
-        return [name for name, _ in scored[:top_k]]
+        return list(dict.fromkeys(name for name, _ in scored))[:top_k]

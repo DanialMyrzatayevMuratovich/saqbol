@@ -1,7 +1,9 @@
 """Recall under text evasion, before and after normalisation.
 
-Every message is classified by a model that did not see its template family
-(GroupKFold over `template_of`). The corpus has no confirmed received SMS, so
+Every message is classified by a model that did not see its family: GroupKFold
+over the groups train_baseline.load_dataset builds from the template, the
+`translated_from` link and the `family` column, so a translation never sits in
+another fold than its original. The corpus has no confirmed received SMS, so
 the numbers compare two versions of the pipeline and are not real-world recall.
 """
 import argparse
@@ -21,7 +23,7 @@ from app.classifier import BaselineModel, ScamClassifier  # noqa: E402
 from app.classifier import pipeline as pipeline_module  # noqa: E402
 from app.classifier.base import VERDICT_SCAM  # noqa: E402
 from app.classifier.normalize import NormalizedText  # noqa: E402
-from training.train_baseline import build_pipeline, template_of  # noqa: E402
+from training.train_baseline import build_pipeline, load_dataset  # noqa: E402
 
 LOOKALIKE = str.maketrans("асеокрхуіАСЕОКРХУІВМНТ", "aceokpxyiACEOKPXYIBMHT")
 
@@ -76,10 +78,9 @@ def main() -> None:
 
     with open(args.data, encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    texts = [row["text"] for row in rows]
+    texts, _, groups = load_dataset(args.data)
     labels = [row["label"] == "scam" for row in rows]
     other = [not row["source"].startswith("synthetic") for row in rows]
-    groups = [template_of(text) for text in texts]
 
     flagged = {(attack, fixed): [False] * len(rows) for attack in ATTACKS for fixed in (False, True)}
     for train, test in GroupKFold(n_splits=5).split(texts, labels, groups):
