@@ -63,6 +63,19 @@ def test_prize_inside_a_domain_is_not_a_prize_scam():
 @pytest.mark.parametrize(
     "message",
     [
+        "Самолёт приземлился, встречай в зоне прилёта",
+        "Не говори маме про сюрприз",
+        "Don't worry, you won't be charged",
+        "You have wonderful neighbours",
+    ],
+)
+def test_prize_words_inside_other_words_do_not_count(message):
+    assert rules.find(message).weight == 0
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
         "kaspi.kz.secure-login.ru",
         "Ваша посылка задержана: qazpost.kz-delivery.com",
         "Подтвердите вход: kaspi-kz.top",

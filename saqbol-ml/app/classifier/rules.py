@@ -83,14 +83,20 @@ CATEGORY_RULES = [
         "advice": "Настоящие розыгрыши не требуют комиссию заранее. Не переводите деньги за «приз».",
         "triggers": [
             "вы выиграли", "поздравляем", "құттықтаймыз", "сыйлық", "ұтып алдыңыз",
-            "приз", "компенсация", "оплатите комиссию", "переведите комиссию",
+            "компенсация", "оплатите комиссию", "переведите комиссию",
             "выплата", "победитель",
             # Not a bare "prize": it is a substring of scam domains
             # (wb-kz-prize.shop) and would pull bank and delivery scams in here.
-            "you have won", "you've won", "you won", "congratulations",
+            "congratulations",
             "your prize", "a prize", "prize draw", "cash prize", "compensation",
             "pay the fee", "pay a fee", "pay the commission", "payout", "winner",
         ],
+        "patterns": _compile(
+            # The word «приз» in any case, not «сюрприз», «приземлился» or «признание».
+            r"(?<!\w)приз(?:а|у|ом|е|ы|ов|ам|ами|ах)?(?!\w)",
+            # "You won", not "you won't be charged" or "you wonder".
+            r"\byou(?:\s+have|'ve|’ve)?\s+won\b(?!['’]t)",
+        ),
     },
     {
         "name": "fake_police",
