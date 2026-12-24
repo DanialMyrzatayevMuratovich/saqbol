@@ -5,7 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
 import '../../shared/brand.dart';
+import '../../shared/family_illustration.dart';
 import '../../shared/locale_switcher.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_widgets.dart';
 import 'onboarding_controller.dart';
 
 /// Three steps: what SaqBol is, what it does, and consent to send message text
@@ -43,23 +46,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final strings = ref.watch(stringsProvider);
     final c = context.saq;
+    final last = _page == _last;
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.s, 0),
-              child: Row(
-                children: [
-                  const SaqLogo(size: 28),
-                  const SizedBox(width: Gap.s),
-                  Text('SaqBol', style: Theme.of(context).textTheme.titleMedium),
-                  const Spacer(),
-                  const LocaleSwitcher(),
-                  if (_page < _last)
-                    TextButton(onPressed: () => _goTo(_last), child: Text(strings.onbSkip)),
-                ],
+            const Padding(
+              padding: EdgeInsets.fromLTRB(Gap.screen, Gap.m, Gap.screen, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: Gap.m,
+                  runSpacing: Gap.m,
+                  children: [SaqWordmark(), LocaleSwitcher()],
+                ),
               ),
             ),
             Expanded(
@@ -78,31 +81,48 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(Gap.screen, Gap.s, Gap.screen, Gap.l),
+              child: Row(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i <= _last; i++)
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          width: i == _page ? 22 : 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: i == _page ? c.accent : c.border,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                    ],
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: last
+                          ? const SizedBox.shrink()
+                          : TextButton(
+                              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                              onPressed: () => _goTo(_last),
+                              child: FittedBox(fit: BoxFit.scaleDown, child: Text(strings.onbSkip)),
+                            ),
+                    ),
                   ),
-                  const SizedBox(height: Gap.xl),
-                  FilledButton(
-                    onPressed: _page < _last
-                        ? () => _goTo(_page + 1)
-                        : (_consent ? _finish : null),
-                    child: Text(_page < _last ? strings.onbNext : strings.onbStart),
+                  ExcludeSemantics(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i <= _last; i++)
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 250),
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            width: i == _page ? 24 : 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: i == _page ? c.brand : c.borderCard,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: Gap.xl)),
+                        onPressed: !last ? () => _goTo(_page + 1) : (_consent ? _finish : null),
+                        child: Text(!last ? strings.onbNext : strings.onbStart),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -122,25 +142,15 @@ class _HeroPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.saq;
     final text = Theme.of(context).textTheme;
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: Gap.xl),
+      padding: const EdgeInsets.fromLTRB(Gap.screen, Gap.screen, Gap.screen, Gap.screen),
       children: [
-        const SizedBox(height: Gap.xl),
-        Center(
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [BoxShadow(color: c.accent.withValues(alpha: 0.28), blurRadius: 80, spreadRadius: 4)],
-            ),
-            child: const SaqHeroShield(size: 230),
-          ),
-        ),
-        const SizedBox(height: Gap.xl),
-        Text(title, textAlign: TextAlign.center, style: text.displaySmall),
+        const FamilyIllustration(),
+        const SizedBox(height: Gap.screen),
+        Semantics(header: true, child: Text(title, style: text.title)),
         const SizedBox(height: Gap.m),
-        Text(body, textAlign: TextAlign.center, style: text.bodyLarge?.copyWith(color: c.muted)),
+        Text(body, style: text.body.copyWith(color: context.saq.textSecondary)),
       ],
     );
   }
@@ -153,64 +163,41 @@ class _FeaturesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    final features = [
-      (Icons.sms_rounded, strings.onbFeature1Title, strings.onbFeature1Body),
-      (Icons.shield_rounded, strings.onbFeature2Title, strings.onbFeature2Body),
-      (Icons.record_voice_over_rounded, strings.onbFeature3Title, strings.onbFeature3Body),
-    ];
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: Gap.xl),
-      children: [
-        const SizedBox(height: Gap.xl),
-        Text(strings.onbTitle2, style: text.displaySmall),
-        const SizedBox(height: Gap.xl),
-        for (final (icon, title, body) in features) ...[
-          _FeatureRow(icon: icon, title: title, body: body),
-          const SizedBox(height: Gap.l),
-        ],
-      ],
-    );
-  }
-}
-
-class _FeatureRow extends StatelessWidget {
-  const _FeatureRow({required this.icon, required this.title, required this.body});
-
-  final IconData icon;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
     final c = context.saq;
     final text = Theme.of(context).textTheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Gap.l),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
-              child: Icon(icon, color: c.accent),
+    final features = [
+      (SaqIcons.message, strings.onbFeature1Title, strings.onbFeature1Body),
+      (SaqIcons.shield, strings.onbFeature2Title, strings.onbFeature2Body),
+      (SaqIcons.phone, strings.onbFeature3Title, strings.onbFeature3Body),
+    ];
+    return ListView(
+      padding: const EdgeInsets.all(Gap.screen),
+      children: [
+        Semantics(header: true, child: Text(strings.onbTitle2, style: text.title)),
+        const SizedBox(height: Gap.screen),
+        for (final (icon, title, body) in features) ...[
+          SaqCard(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconCircle(icon: icon, background: c.brandTint, color: c.brand),
+                const SizedBox(width: Gap.m),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: text.bodyBold),
+                      const SizedBox(height: 2),
+                      Text(body, style: text.small.copyWith(color: c.textSecondary)),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: Gap.l),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: text.titleMedium),
-                  const SizedBox(height: Gap.xs),
-                  Text(body, style: text.bodyMedium?.copyWith(color: c.muted)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+          const SizedBox(height: Gap.m),
+        ],
+      ],
     );
   }
 }
@@ -227,30 +214,23 @@ class _ConsentPage extends StatelessWidget {
     final c = context.saq;
     final text = Theme.of(context).textTheme;
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: Gap.xl),
+      padding: const EdgeInsets.all(Gap.screen),
       children: [
-        const SizedBox(height: Gap.xl),
-        Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
-          child: Icon(Icons.lock_rounded, color: c.accent, size: 32),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: IconCircle(icon: SaqIcons.lock, background: c.brandTint, color: c.brand, size: 64, iconSize: 32),
         ),
-        const SizedBox(height: Gap.xl),
-        Text(strings.onbTitle3, style: text.displaySmall),
+        const SizedBox(height: Gap.screen),
+        Semantics(header: true, child: Text(strings.onbTitle3, style: text.title)),
         const SizedBox(height: Gap.m),
-        Text(strings.onbBody3, style: text.bodyLarge?.copyWith(color: c.muted)),
-        const SizedBox(height: Gap.xl),
-        Card(
-          child: CheckboxListTile(
-            value: consent,
-            onChanged: (value) => onChanged(value ?? false),
-            title: Text(strings.onbConsent, style: text.bodyLarge),
-            controlAffinity: ListTileControlAffinity.leading,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card)),
-            contentPadding: const EdgeInsets.symmetric(horizontal: Gap.s, vertical: Gap.xs),
-          ),
+        Text(strings.onbBody3, style: text.body.copyWith(color: c.textSecondary)),
+        const SizedBox(height: Gap.screen),
+        SaqCard(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.s),
+          child: SaqCheckbox(value: consent, onChanged: onChanged, label: strings.onbConsent),
         ),
+        const SizedBox(height: Gap.l),
+        const AiNote(),
       ],
     );
   }

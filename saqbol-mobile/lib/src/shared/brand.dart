@@ -1,35 +1,33 @@
 import 'package:flutter/material.dart';
 
-/// The flat shield logo (transparent background).
+import 'app_theme.dart';
+import 'saq_icons.dart';
+
+/// The outline shield in the brand colour.
 class SaqLogo extends StatelessWidget {
-  const SaqLogo({super.key, this.size = 32});
+  const SaqLogo({super.key, this.size = 28});
 
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/brand/saqbol-icon.png',
-      width: size,
-      height: size,
-      semanticLabel: 'SaqBol',
-    );
+    return Icon(SaqIcons.shield, size: size, color: context.saq.brand, semanticLabel: 'SaqBol');
   }
 }
 
-/// The glossy 3D shield used for large hero areas.
-class SaqHeroShield extends StatelessWidget {
-  const SaqHeroShield({super.key, this.size = 180});
-
-  final double size;
+/// The shield and the word «SaqBol» in the brand colour, on onboarding and login.
+class SaqWordmark extends StatelessWidget {
+  const SaqWordmark({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/brand/shield-3d.png',
-      width: size,
-      height: size,
-      excludeFromSemantics: true,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const ExcludeSemantics(child: SaqLogo(size: 28)),
+        const SizedBox(width: Gap.s),
+        Text('SaqBol', style: Theme.of(context).textTheme.verdict.copyWith(color: context.saq.brand)),
+      ],
     );
   }
 }

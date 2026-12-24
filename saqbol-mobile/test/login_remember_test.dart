@@ -6,6 +6,7 @@ import 'package:saqbol_mobile/src/core/locale_storage.dart';
 import 'package:saqbol_mobile/src/core/providers.dart';
 import 'package:saqbol_mobile/src/features/auth/auth_controller.dart';
 import 'package:saqbol_mobile/src/features/auth/login_screen.dart';
+import 'package:saqbol_mobile/src/shared/saq_widgets.dart';
 
 class _MemoryCredentials implements CredentialsStorage {
   SavedCredentials? saved;
@@ -53,14 +54,15 @@ Widget _app(_MemoryCredentials credentials) {
 }
 
 Future<void> _fillAndSubmit(WidgetTester tester, {required String password, required bool remember}) async {
-  await tester.enterText(find.widgetWithText(TextField, 'Телефон'), '+77000000001');
-  await tester.enterText(find.widgetWithText(TextField, 'Пароль'), password);
-  if (remember) await tester.tap(find.byType(CheckboxListTile));
+  // The field shows a fixed +7; a full number pasted into it still works.
+  await tester.enterText(find.byKey(const Key('phone')), '+77000000001');
+  await tester.enterText(find.byKey(const Key('password')), password);
+  if (remember) await tester.tap(find.byType(SaqCheckbox));
   await tester.tap(find.widgetWithText(FilledButton, 'Войти'));
   await tester.pumpAndSettle();
 }
 
-bool _ticked(WidgetTester tester) => tester.widget<CheckboxListTile>(find.byType(CheckboxListTile)).value ?? false;
+bool _ticked(WidgetTester tester) => tester.widget<SaqCheckbox>(find.byType(SaqCheckbox)).value;
 
 void main() {
   testWidgets('opting in saves the login after it succeeds', (tester) async {
@@ -89,10 +91,11 @@ void main() {
     await tester.pumpWidget(_app(credentials));
     await tester.pumpAndSettle();
     expect(_ticked(tester), isTrue);
-    expect(find.text('+77000000001'), findsOneWidget);
+    // After the fixed +7.
+    expect(find.text('7000000001'), findsOneWidget);
 
     // No login after unticking: the app could be closed right here.
-    await tester.tap(find.byType(CheckboxListTile));
+    await tester.tap(find.byType(SaqCheckbox));
     await tester.pumpAndSettle();
     expect(credentials.saved, isNull);
 
@@ -101,6 +104,15 @@ void main() {
     await tester.pumpWidget(_app(credentials));
     await tester.pumpAndSettle();
     expect(_ticked(tester), isFalse);
-    expect(find.text('+77000000001'), findsNothing);
+    expect(find.text('7000000001'), findsNothing);
+  });
+
+  test('the +7 field accepts the local part and full numbers in any common form', () {
+    expect(fullPhone('700 000 00 01'), '+77000000001');
+    expect(fullPhone('+7 700 000 00 01'), '+77000000001');
+    expect(fullPhone('87000000001'), '+77000000001');
+    expect(fullPhone(''), '');
+    expect(localPhone('+77000000001'), '7000000001');
+    expect(localPhone('87000000001'), '7000000001');
   });
 }
