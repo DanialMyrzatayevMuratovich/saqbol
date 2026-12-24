@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
+import '../../shared/formatting.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_widgets.dart';
 import 'history_providers.dart';
 import 'history_tile.dart';
 
@@ -21,14 +23,6 @@ class HistoryScreen extends ConsumerStatefulWidget {
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   String _verdict = '';
 
-  String _dayLabel(DateTime day, AppStrings strings) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    if (day == today) return strings.today;
-    if (day == today.subtract(const Duration(days: 1))) return strings.yesterday;
-    return DateFormat('dd.MM.yyyy').format(day);
-  }
-
   @override
   Widget build(BuildContext context) {
     final history = ref.watch(historyProvider);
@@ -36,59 +30,111 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final c = context.saq;
     final text = Theme.of(context).textTheme;
 
-    final filters = <Widget>[
-      // Wraps instead of scrolling sideways, so no filter hides off-screen.
-      Wrap(
-        spacing: Gap.s,
-        runSpacing: Gap.s,
-        children: [
-          for (final verdict in const ['', 'scam', 'suspicious', 'safe'])
-            ChoiceChip(
-              label: Text(verdict.isEmpty ? strings.filterAll : strings.verdictLabel(verdict)),
-              selected: _verdict == verdict,
-              onSelected: (_) => setState(() => _verdict = verdict),
-            ),
-        ],
-      ),
-      const SizedBox(height: Gap.s),
-    ];
-
     Widget message(IconData icon, String label) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 80),
+          padding: const EdgeInsets.symmetric(vertical: 64),
           child: Column(
             children: [
-              Icon(icon, size: 48, color: c.muted),
+              Icon(icon, size: 48, color: c.textSecondary),
               const SizedBox(height: Gap.m),
-              Text(label, textAlign: TextAlign.center, style: text.bodyLarge?.copyWith(color: c.muted)),
+              Text(label, textAlign: TextAlign.center, style: text.body.copyWith(color: c.textSecondary)),
             ],
           ),
         );
 
     final body = history.when(
       data: (items) {
-        if (items.isEmpty) return [message(Icons.inbox_rounded, strings.historyEmpty)];
+        if (items.isEmpty) return [message(SaqIcons.inbox, strings.historyEmpty)];
         final days = groupByDay(filterHistory(items, verdict: _verdict));
-        if (days.isEmpty) return [message(Icons.filter_alt_off_rounded, strings.nothingMatches)];
+        if (days.isEmpty) return [message(SaqIcons.filterOff, strings.nothingMatches)];
         return [
           for (final day in days) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Gap.xs, Gap.l, 0, Gap.s),
-              child: Text(_dayLabel(day.day, strings), style: text.titleSmall?.copyWith(color: c.muted)),
-            ),
-            for (final item in day.items) ...[HistoryTile(item: item), const SizedBox(height: Gap.s)],
+            const SizedBox(height: Gap.l),
+            SectionLabel(dayLabel(day.day, strings)),
+            const SizedBox(height: Gap.s),
+            HistoryGroupCard(items: day.items, relativeTime: false),
           ],
         ];
       },
       loading: () => [const Padding(padding: EdgeInsets.all(Gap.xxl), child: Center(child: CircularProgressIndicator()))],
-      error: (_, _) => [message(Icons.wifi_off_rounded, strings.historyLoadFailed)],
+      error: (_, _) => [message(SaqIcons.offline, strings.historyLoadFailed)],
     );
 
     return RefreshIndicator(
       onRefresh: () => ref.refresh(historyProvider.future),
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
-        children: [...filters, ...body],
+        padding: const EdgeInsets.fromLTRB(0, Gap.m, 0, Gap.xl),
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.screen),
+            child: ScreenTitle(strings.tabHistory),
+          ),
+          const SizedBox(height: Gap.l),
+          // Scrolls sideways; the page edges stay aligned with the content.
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: Gap.screen),
+            child: Row(
+              children: [
+                for (final verdict in const ['', 'scam', 'suspicious', 'safe']) ...[
+                  if (verdict.isNotEmpty) const SizedBox(width: Gap.s),
+                  _FilterChip(
+                    label: verdict.isEmpty ? strings.filterAll : strings.verdictLabel(verdict),
+                    selected: _verdict == verdict,
+                    onTap: () => setState(() => _verdict = verdict),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.screen),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: body),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Selected: brand/tint with a check mark. Otherwise a card with a field edge.
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({required this.label, required this.selected, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.saq;
+    final shape = StadiumBorder(side: BorderSide(color: selected ? c.brandTint : c.borderField));
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? c.brandTint : c.surfaceCard,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kMinTapTarget),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: Gap.s),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (selected) ...[Icon(SaqIcons.check, size: 16, color: c.brand), const SizedBox(width: 6)],
+                  Text(
+                    label,
+                    style: Theme.of(context).textTheme.smallBold.copyWith(color: selected ? c.brand : c.textPrimary),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

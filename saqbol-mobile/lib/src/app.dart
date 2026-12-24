@@ -81,7 +81,7 @@ class _Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.saq.background,
+      backgroundColor: context.saq.surfaceBackground,
       body: const Center(child: SaqLogo(size: 72)),
     );
   }

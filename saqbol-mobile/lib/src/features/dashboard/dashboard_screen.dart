@@ -3,15 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
-import '../../shared/brand.dart';
+import '../../shared/platform.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_widgets.dart';
 import '../guard/guard_controller.dart';
 import '../history/history_models.dart';
 import '../history/history_providers.dart';
 import '../history/history_tile.dart';
 import '../home/shell_tab.dart';
 
-/// Home: is protection on, what happened this week, and the shortest way to
-/// check a message. Every number here is counted by the server over the
+/// Home: how messages are protected, the two checks, what happened this week
+/// and the latest threats. Every number here is counted by the server over the
 /// user's whole history, not over the last page of it.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -22,74 +24,115 @@ class DashboardScreen extends ConsumerWidget {
     final guard = ref.watch(guardControllerProvider);
     final summary = ref.watch(historySummaryProvider);
     final text = Theme.of(context).textTheme;
+    void go(ShellTab tab) => ref.read(shellTabProvider.notifier).go(tab);
 
     return RefreshIndicator(
       onRefresh: () => ref.refresh(historySummaryProvider.future),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
+        padding: const EdgeInsets.fromLTRB(Gap.screen, Gap.m, Gap.screen, Gap.xl),
         children: [
-          _StatusHero(
-            smsOn: guard.watching,
-            callsOn: guard.callGuard,
-            strings: strings,
-            onTurnOn: () => ref.read(shellTabProvider.notifier).go(ShellTab.settings),
+          _Greeting(strings: strings),
+          const SizedBox(height: Gap.m),
+          // On iPhone nothing runs in the background: say so instead of
+          // reporting protection as off.
+          if (backgroundGuardAvailable)
+            _GuardStatus(
+              smsOn: guard.watching,
+              callsOn: guard.callGuard,
+              strings: strings,
+              onTurnOn: () => go(ShellTab.settings),
+            )
+          else
+            InfoBox(icon: SaqIcons.info, title: strings.onDemandTitle, child: Text(strings.onDemandBody)),
+          const SizedBox(height: Gap.m),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _ActionTile(
+                    icon: SaqIcons.message,
+                    title: strings.tileSmsTitle,
+                    body: strings.tileSmsBody,
+                    filled: true,
+                    onTap: () => go(ShellTab.check),
+                  ),
+                ),
+                const SizedBox(width: Gap.m),
+                Expanded(
+                  child: _ActionTile(
+                    icon: SaqIcons.phone,
+                    title: strings.tileCallTitle,
+                    body: strings.tileCallBody,
+                    filled: false,
+                    onTap: () => go(ShellTab.call),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: Gap.l),
-          Text(strings.statsTitle, style: text.titleSmall?.copyWith(color: context.saq.muted)),
+          SectionLabel(strings.statsTitle),
           const SizedBox(height: Gap.s),
-          summary.when(
-            data: (summary) => _StatsRow(stats: summary, strings: strings),
-            loading: () => const _StatsRow(stats: null, strings: null),
-            error: (_, _) => const _StatsRow(stats: null, strings: null),
-          ),
+          _StatsCard(stats: summary.valueOrNull, strings: strings),
           const SizedBox(height: Gap.l),
-          _CheckCta(strings: strings, onTap: () => ref.read(shellTabProvider.notifier).go(ShellTab.check)),
-          const SizedBox(height: Gap.xl),
           Row(
             children: [
-              Expanded(child: Text(strings.recentThreats, style: text.titleLarge)),
-              TextButton(
-                onPressed: () => ref.read(shellTabProvider.notifier).go(ShellTab.history),
-                child: Text(strings.seeAll),
-              ),
+              Expanded(child: Semantics(header: true, child: Text(strings.recentThreats, style: text.bodyBold))),
+              TextButton(onPressed: () => go(ShellTab.history), child: Text(strings.seeAll)),
             ],
           ),
-          const SizedBox(height: Gap.s),
-          ...summary.when(
+          const SizedBox(height: Gap.xs),
+          summary.when(
             data: (summary) => _threats(context, summary.threats, strings),
-            loading: () => const [Center(child: Padding(padding: EdgeInsets.all(Gap.xl), child: CircularProgressIndicator()))],
-            error: (_, _) => [Text(strings.historyLoadFailed, style: text.bodyMedium?.copyWith(color: context.saq.muted))],
+            loading: () => const Center(child: Padding(padding: EdgeInsets.all(Gap.xl), child: CircularProgressIndicator())),
+            error: (_, _) => Text(strings.historyLoadFailed, style: text.small.copyWith(color: context.saq.textSecondary)),
           ),
         ],
       ),
     );
   }
 
-  List<Widget> _threats(BuildContext context, List<HistoryItem> threats, AppStrings strings) {
+  Widget _threats(BuildContext context, List<HistoryItem> threats, AppStrings strings) {
+    final c = context.saq;
     if (threats.isEmpty) {
-      return [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.xl),
-            child: Row(
-              children: [
-                Icon(Icons.verified_user_rounded, color: context.saq.safe),
-                const SizedBox(width: Gap.m),
-                Expanded(child: Text(strings.noThreats, style: Theme.of(context).textTheme.bodyLarge)),
-              ],
-            ),
-          ),
+      return SaqCard(
+        padding: const EdgeInsets.all(Gap.screen),
+        child: Row(
+          children: [
+            IconCircle(icon: SaqIcons.safe, background: c.safeTint, color: c.safe, size: 40, iconSize: 22),
+            const SizedBox(width: Gap.m),
+            Expanded(child: Text(strings.noThreats, style: Theme.of(context).textTheme.body)),
+          ],
         ),
-      ];
+      );
     }
-    return [
-      for (final item in threats) ...[HistoryTile(item: item), const SizedBox(height: Gap.s)],
-    ];
+    return HistoryGroupCard(items: threats);
   }
 }
 
-class _StatusHero extends StatelessWidget {
-  const _StatusHero({required this.smsOn, required this.callsOn, required this.strings, required this.onTurnOn});
+class _Greeting extends StatelessWidget {
+  const _Greeting({required this.strings});
+
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.saq;
+    // The API does not return the user's name, so the greeting has none and
+    // the circle shows the shield instead of initials.
+    return Row(
+      children: [
+        Expanded(child: Semantics(header: true, child: Text(strings.greeting, style: Theme.of(context).textTheme.title))),
+        ExcludeSemantics(child: IconCircle(icon: SaqIcons.shield, background: c.brandTint, color: c.brand, size: 48)),
+      ],
+    );
+  }
+}
+
+/// Android: are background SMS checks and call screening on.
+class _GuardStatus extends StatelessWidget {
+  const _GuardStatus({required this.smsOn, required this.callsOn, required this.strings, required this.onTurnOn});
 
   final bool smsOn;
   final bool callsOn;
@@ -104,35 +147,119 @@ class _StatusHero extends StatelessWidget {
     final none = !smsOn && !callsOn;
     final title = full ? strings.protectedTitle : (none ? strings.offTitle : strings.partialTitle);
     final body = full ? strings.protectedBody : (none ? strings.offBody : strings.partialBody);
-    final statusColor = full ? c.safe : c.suspicious;
+    final color = full ? c.safe : c.suspicious;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(Gap.xl, Gap.xl, Gap.xl, Gap.xl),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [BoxShadow(color: (full ? c.accent : c.suspicious).withValues(alpha: 0.30), blurRadius: 60, spreadRadius: 2)],
-              ),
-              child: const SaqHeroShield(size: 150),
-            ),
-            const SizedBox(height: Gap.l),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(full ? Icons.check_circle_rounded : Icons.error_rounded, color: statusColor, size: 22),
-                const SizedBox(width: Gap.s),
-                Flexible(child: Text(title, textAlign: TextAlign.center, style: text.headlineSmall)),
-              ],
-            ),
-            const SizedBox(height: Gap.xs),
-            Text(body, textAlign: TextAlign.center, style: text.bodyMedium?.copyWith(color: c.muted)),
-            if (!full) ...[
-              const SizedBox(height: Gap.l),
-              FilledButton.icon(onPressed: onTurnOn, icon: const Icon(Icons.shield_rounded), label: Text(strings.turnOn)),
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: full ? c.safeTint : c.suspiciousTint,
+        borderRadius: BorderRadius.circular(Radii.card),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(full ? SaqIcons.safe : SaqIcons.suspicious, color: color, size: 22),
+              const SizedBox(width: Gap.s),
+              Expanded(child: Text(title, style: text.bodyBold)),
             ],
+          ),
+          const SizedBox(height: 6),
+          Text(body, style: text.small),
+          if (!full) ...[
+            const SizedBox(height: Gap.m),
+            SaqButton(label: strings.turnOn, icon: SaqIcons.shield, onPressed: onTurnOn, height: kButtonSecondaryHeight),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// One of the two big tiles: about 152 pt high, radius 20, a 44 pt icon circle
+/// on top, a two-line title and a hint. The SMS tile is filled with the brand
+/// colour, the call tile is a card.
+class _ActionTile extends StatelessWidget {
+  const _ActionTile({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.filled,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final bool filled;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.saq;
+    final text = Theme.of(context).textTheme;
+    final foreground = filled ? c.onBrand : c.textPrimary;
+    return Semantics(
+      button: true,
+      label: '${title.replaceAll('\n', ' ')}. $body',
+      excludeSemantics: true,
+      child: SaqCard(
+        radius: Radii.tile,
+        color: filled ? c.brand : c.surfaceCard,
+        borderColor: filled ? Colors.transparent : null,
+        padding: const EdgeInsets.all(14),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 152 - 28),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconCircle(
+                icon: icon,
+                background: filled ? c.brandPressed : c.brandTint,
+                color: filled ? c.onBrand : c.brand,
+              ),
+              const SizedBox(height: Gap.m),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: text.bodyBold.copyWith(color: foreground)),
+                  const SizedBox(height: Gap.xs),
+                  Text(body, style: text.small.copyWith(color: filled ? c.onBrand : c.textSecondary)),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «За 7 дней»: three numbers in one card, split by thin lines.
+class _StatsCard extends StatelessWidget {
+  const _StatsCard({required this.stats, required this.strings});
+
+  final HistorySummary? stats;
+  final AppStrings strings;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.saq;
+    final s = stats;
+    Widget divider() => Container(width: 1, color: c.borderCard);
+    return SaqCard(
+      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: Gap.m),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            _Stat(value: s?.checked, label: strings.statChecked, color: c.textPrimary),
+            divider(),
+            _Stat(value: s?.scam, label: strings.verdictLabel('scam'), color: c.scam),
+            divider(),
+            _Stat(value: s?.suspicious, label: strings.verdictLabel('suspicious'), color: c.suspicious),
           ],
         ),
       ),
@@ -140,34 +267,12 @@ class _StatusHero extends StatelessWidget {
   }
 }
 
-class _StatsRow extends StatelessWidget {
-  const _StatsRow({required this.stats, required this.strings});
+class _Stat extends StatelessWidget {
+  const _Stat({required this.value, required this.label, required this.color});
 
-  final HistorySummary? stats;
-  final AppStrings? strings;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.saq;
-    final s = stats;
-    final labels = strings;
-    return Row(
-      children: [
-        _StatTile(value: s?.checked, label: labels?.statChecked, color: c.accent),
-        const SizedBox(width: Gap.s),
-        _StatTile(value: s?.scam, label: labels?.verdictLabel('scam'), color: c.scam),
-        const SizedBox(width: Gap.s),
-        _StatTile(value: s?.suspicious, label: labels?.verdictLabel('suspicious'), color: c.suspicious),
-      ],
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({required this.value, required this.label, required this.color});
-
+  /// Null while the summary loads.
   final int? value;
-  final String? label;
+  final String label;
   final Color color;
 
   @override
@@ -175,78 +280,26 @@ class _StatTile extends StatelessWidget {
     final c = context.saq;
     final text = Theme.of(context).textTheme;
     return Expanded(
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.l),
-          child: value == null
-              // Skeleton while the history loads.
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(width: 36, height: 28, decoration: BoxDecoration(color: c.surfaceRaised, borderRadius: BorderRadius.circular(8))),
-                    const SizedBox(height: Gap.s),
-                    Container(width: 64, height: 12, decoration: BoxDecoration(color: c.surfaceRaised, borderRadius: BorderRadius.circular(6))),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('$value', style: text.headlineSmall?.copyWith(color: color, fontSize: 28)),
-                    const SizedBox(height: Gap.xs),
-                    // Shrinks rather than cuts long words like “Мошенничество”.
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(label ?? '', maxLines: 1, style: text.bodySmall),
-                    ),
-                  ],
-                ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CheckCta extends StatelessWidget {
-  const _CheckCta({required this.strings, required this.onTap});
-
-  final AppStrings strings;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.saq;
-    final text = Theme.of(context).textTheme;
-    return Material(
-      color: c.accent,
-      borderRadius: BorderRadius.circular(Radii.card),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.card),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.l),
-          child: Row(
-            children: [
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Column(
+          children: [
+            if (value == null)
               Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(color: c.onAccent.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-                child: Icon(Icons.content_paste_search_rounded, color: c.onAccent),
-              ),
-              const SizedBox(width: Gap.l),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(strings.checkMessageCta, style: text.titleMedium?.copyWith(color: c.onAccent)),
-                    const SizedBox(height: 2),
-                    Text(strings.checkMessageCtaBody, style: text.bodyMedium?.copyWith(color: c.onAccent.withValues(alpha: 0.85))),
-                  ],
-                ),
-              ),
-              Icon(Icons.arrow_forward_rounded, color: c.onAccent),
-            ],
-          ),
+                width: 36,
+                height: 30,
+                margin: const EdgeInsets.symmetric(vertical: 2),
+                decoration: BoxDecoration(color: c.borderCard, borderRadius: BorderRadius.circular(8)),
+              )
+            else
+              Text('$value', style: text.stat.copyWith(color: color)),
+            const SizedBox(height: 2),
+            // Shrinks rather than cuts long words like «Мошенничество».
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label, maxLines: 1, style: text.caption),
+            ),
+          ],
         ),
       ),
     );
