@@ -315,7 +315,7 @@ class AppStrings {
   String get tileSmsTitle => _t('Проверить\nSMS', 'SMS\nтексеру', 'Check\nan SMS');
   String get tileSmsBody => _t('Вставьте текст SMS', 'SMS мәтінін қойыңыз', 'Paste the SMS text');
   String get tileCallTitle => _t('Проверить\nзвонок', 'Қоңырауды\nтексеру', 'Check\na call');
-  String get tileCallBody => _t('По громкой связи', 'Динамик арқылы', 'On speakerphone');
+  String get tileCallBody => _t('По громкой связи', 'Динамик арқылы', 'On speaker');
   String get recentThreats => _t('Последние угрозы', 'Соңғы қауіптер', 'Recent threats');
   String get noThreats => _t(
         'Опасных сообщений пока не было',

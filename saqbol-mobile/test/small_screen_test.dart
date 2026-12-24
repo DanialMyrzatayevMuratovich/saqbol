@@ -89,6 +89,30 @@ void main() {
                 if (paragraph.didExceedMaxLines && !inRow(paragraph)) paragraph.text.toPlainText(),
             ];
             expect(cut, isEmpty, reason: 'cut with an ellipsis');
+            // And no line breaks inside a word («Проверит / ь»).
+            final letter = RegExp(r'[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]');
+            final broken = <String>[];
+            for (final paragraph in tester.allRenderObjects.whereType<RenderParagraph>()) {
+              final text = paragraph.text.toPlainText();
+              // The same layout as the paragraph, to read where its lines end.
+              final painter = TextPainter(
+                text: paragraph.text,
+                textDirection: paragraph.textDirection,
+                textScaler: paragraph.textScaler,
+                maxLines: paragraph.maxLines,
+                textWidthBasis: paragraph.textWidthBasis,
+                strutStyle: paragraph.strutStyle,
+              )..layout(maxWidth: paragraph.constraints.maxWidth);
+              final lines = painter.computeLineMetrics();
+              for (final line in lines.take(lines.length > 1 ? lines.length - 1 : 0)) {
+                final end = painter.getPositionForOffset(Offset(line.left + line.width + 1, line.baseline - line.ascent / 2)).offset;
+                if (end > 0 && end < text.length && letter.hasMatch(text[end - 1]) && letter.hasMatch(text[end])) {
+                  broken.add('${text.substring(0, end)} / ${text.substring(end)}');
+                }
+              }
+              painter.dispose();
+            }
+            expect(broken, isEmpty, reason: 'a word broken across lines');
             await tester.pumpWidget(const SizedBox());
             debugDefaultTargetPlatformOverride = null;
           });

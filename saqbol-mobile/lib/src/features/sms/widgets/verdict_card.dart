@@ -48,7 +48,11 @@ class VerdictCard extends ConsumerWidget {
                     Expanded(
                       child: Semantics(
                         header: true,
-                        child: Text(strings.verdictLabel(verdict), style: text.verdict.copyWith(color: style.color)),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(strings.verdictLabel(verdict), style: text.verdict.copyWith(color: style.color)),
+                        ),
                       ),
                     ),
                   ],

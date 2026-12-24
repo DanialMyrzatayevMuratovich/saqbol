@@ -294,10 +294,10 @@ class _SettingsRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: text.bodyBold),
+                WordSafeText(title, style: text.bodyBold),
                 if (subtitle != null) ...[
                   const SizedBox(height: 1),
-                  Text(subtitle!, style: text.small.copyWith(color: c.textSecondary)),
+                  WordSafeText(subtitle!, style: text.small.copyWith(color: c.textSecondary)),
                 ],
                 if (below != null) ...[const SizedBox(height: Gap.m), below!],
               ],

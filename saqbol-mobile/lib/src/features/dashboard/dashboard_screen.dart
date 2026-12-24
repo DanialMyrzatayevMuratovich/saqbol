@@ -123,7 +123,17 @@ class _Greeting extends StatelessWidget {
     // the circle shows the shield instead of initials.
     return Row(
       children: [
-        Expanded(child: Semantics(header: true, child: Text(strings.greeting, style: Theme.of(context).textTheme.title))),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(strings.greeting, style: Theme.of(context).textTheme.title),
+            ),
+          ),
+        ),
+        const SizedBox(width: Gap.m),
         ExcludeSemantics(child: IconCircle(icon: SaqIcons.shield, background: c.brandTint, color: c.brand, size: 48)),
       ],
     );
@@ -225,7 +235,13 @@ class _ActionTile extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: text.bodyBold.copyWith(color: foreground)),
+                  // Two lines by its \n; on a narrow phone with large text the
+                  // title shrinks rather than breaking «Проверить» mid-word.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(title, style: text.bodyBold.copyWith(color: foreground)),
+                  ),
                   const SizedBox(height: Gap.xs),
                   Text(body, style: text.small.copyWith(color: filled ? c.onBrand : c.textSecondary)),
                 ],

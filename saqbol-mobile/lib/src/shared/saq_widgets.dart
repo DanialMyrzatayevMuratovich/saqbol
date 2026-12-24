@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -104,7 +106,8 @@ class SaqButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[Icon(icon, size: h >= kButtonStopHeight ? 28 : 22), const SizedBox(width: 10)],
-              Flexible(child: Text(label, textAlign: TextAlign.center)),
+              // One line; shrinks rather than breaking a word on a narrow phone.
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, textAlign: TextAlign.center))),
             ],
           );
     final pressed = loading ? null : onPressed;
@@ -139,6 +142,38 @@ class SaqButton extends StatelessWidget {
           child: content,
         ),
     };
+  }
+}
+
+/// Text that wraps at spaces like any other, but when one word alone is wider
+/// than the line (large text on a 320 pt phone) it gets just small enough to
+/// fit, instead of being broken in the middle («Просканирова / ть»).
+class WordSafeText extends StatelessWidget {
+  const WordSafeText(this.text, {super.key, this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = DefaultTextStyle.of(context).style.merge(this.style);
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    return LayoutBuilder(builder: (context, constraints) {
+      if (!constraints.hasBoundedWidth) return Text(text, style: style);
+      var widest = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        if (word.isEmpty) continue;
+        final painter = TextPainter(text: TextSpan(text: word, style: style), textDirection: direction, textScaler: scaler)
+          ..layout();
+        widest = math.max(widest, painter.width);
+        painter.dispose();
+      }
+      if (widest <= constraints.maxWidth) return Text(text, style: style);
+      final size = style.fontSize ?? 14;
+      final factor = scaler.scale(size) / size * constraints.maxWidth / widest * 0.98;
+      return Text(text, style: style, textScaler: TextScaler.linear(factor));
+    });
   }
 }
 

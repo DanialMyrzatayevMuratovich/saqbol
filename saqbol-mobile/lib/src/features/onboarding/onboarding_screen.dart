@@ -120,7 +120,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       child: FilledButton(
                         style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: Gap.xl)),
                         onPressed: !last ? () => _goTo(_page + 1) : (_consent ? _finish : null),
-                        child: Text(!last ? strings.onbNext : strings.onbStart),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(!last ? strings.onbNext : strings.onbStart)),
                       ),
                     ),
                   ),
