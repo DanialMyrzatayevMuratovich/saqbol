@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saqbol_mobile/src/core/strings.dart';
 import 'package:saqbol_mobile/src/features/auth/login_screen.dart';
 import 'package:saqbol_mobile/src/features/dashboard/dashboard_screen.dart';
 import 'package:saqbol_mobile/src/features/history/history_screen.dart';
+import 'package:saqbol_mobile/src/features/history/history_tile.dart';
 import 'package:saqbol_mobile/src/features/home/home_screen.dart';
 import 'package:saqbol_mobile/src/features/onboarding/onboarding_screen.dart';
 import 'package:saqbol_mobile/src/features/settings/settings_screen.dart';
@@ -73,6 +75,20 @@ void main() {
 
             // An overflow would have been reported as an exception.
             expect(tester.takeException(), isNull);
+            // Nothing is cut with “…” either, except the one-line previews of
+            // History rows, which the mockup cuts on purpose.
+            final rows = find.byType(HistoryTile, skipOffstage: false).evaluate().map((e) => e.renderObject).toSet();
+            bool inRow(RenderObject object) {
+              for (RenderObject? node = object; node != null; node = node.parent) {
+                if (rows.contains(node)) return true;
+              }
+              return false;
+            }
+            final cut = [
+              for (final paragraph in tester.allRenderObjects.whereType<RenderParagraph>())
+                if (paragraph.didExceedMaxLines && !inRow(paragraph)) paragraph.text.toPlainText(),
+            ];
+            expect(cut, isEmpty, reason: 'cut with an ellipsis');
             await tester.pumpWidget(const SizedBox());
             debugDefaultTargetPlatformOverride = null;
           });

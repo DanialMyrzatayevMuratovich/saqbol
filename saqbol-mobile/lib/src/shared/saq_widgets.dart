@@ -362,14 +362,17 @@ class SaqSegmented<T> extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 38),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: EdgeInsets.symmetric(horizontal: expand ? 6 : 12, vertical: 8),
                 child: Center(
                   widthFactor: 1,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.smallBold.copyWith(color: on ? c.brand : c.textSecondary),
+                  // Shrinks rather than cuts a label on a narrow phone with large text.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: text.smallBold.copyWith(color: on ? c.brand : c.textSecondary),
+                    ),
                   ),
                 ),
               ),
