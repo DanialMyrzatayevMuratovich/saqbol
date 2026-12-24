@@ -39,25 +39,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Войти'), findsOneWidget);
-    expect(find.text('РУС'), findsOneWidget);
+    for (final code in ['ҚАЗ', 'РУС', 'ENG']) {
+      expect(find.text(code), findsOneWidget);
+    }
+    expect(_selected(tester), 'РУС');
 
-    await tester.tap(find.byType(LocaleSwitcher));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Русский'), findsOneWidget);
-    expect(find.text('Қазақша'), findsOneWidget);
-    expect(find.text('English'), findsOneWidget);
-
-    await tester.tap(find.text('English'));
+    await tester.tap(find.text('ENG'));
     await tester.pumpAndSettle();
 
     expect(find.text('Log in'), findsOneWidget);
-    expect(find.text('ENG'), findsOneWidget);
+    expect(_selected(tester), 'ENG');
     expect(storage.code, 'en');
 
-    await tester.tap(find.byType(LocaleSwitcher));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Қазақша'));
+    await tester.tap(find.text('ҚАЗ'));
     await tester.pumpAndSettle();
 
     expect(find.text('Кіру'), findsOneWidget);
@@ -69,6 +63,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Log in'), findsOneWidget);
-    expect(find.text('ENG'), findsOneWidget);
+    expect(_selected(tester), 'ENG');
   });
+}
+
+/// The segment marked as selected for screen readers.
+String _selected(WidgetTester tester) {
+  final selected = find.descendant(
+    of: find.byType(LocaleSwitcher),
+    matching: find.byWidgetPredicate((widget) => widget is Semantics && (widget.properties.selected ?? false)),
+  );
+  return tester.widget<Text>(find.descendant(of: selected, matching: find.byType(Text))).data!;
 }

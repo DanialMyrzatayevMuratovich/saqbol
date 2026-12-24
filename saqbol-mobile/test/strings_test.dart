@@ -20,7 +20,8 @@ void main() {
     expect(en.verdictLabel('scam'), 'Scam');
     expect(en.verdictLabel('anything else'), 'Safe');
 
-    expect(en.categoryLabel('fake_bank'), 'Fake bank');
+    expect(en.categoryLabel('fake_bank'), 'Posing as a bank');
+    expect(ru.categoryLabel('fake_police'), 'Под видом полиции');
     expect(en.categoryLabel('not_a_category'), 'not_a_category');
   });
 
@@ -66,7 +67,32 @@ void main() {
       en.protectedBody,
       en.partialBody,
       en.offBody,
-      en.checkMessageCtaBody,
+      en.greeting,
+      en.onDemandTitle,
+      en.onDemandBody,
+      en.tileSmsTitle,
+      en.tileSmsBody,
+      en.tileCallTitle,
+      en.tileCallBody,
+      en.copyHint,
+      en.passwordsHint,
+      en.markerCaption,
+      en.aiNote,
+      en.autoSmsTitle,
+      en.autoSmsIphone,
+      en.resultTitle,
+      en.riskTitle,
+      en.callScreenTitle,
+      en.callInProgress,
+      en.stopCheck,
+      en.scaleCalm,
+      en.scaleDanger,
+      en.speechLanguageNote,
+      en.feedbackScam,
+      en.feedbackScamOnSafe,
+      en.loginTitle,
+      en.showPassword,
+      en.hidePassword,
       en.noThreats,
       en.checkIntro,
       en.riskLabel(39),
