@@ -104,7 +104,7 @@ class SaqButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (icon != null) ...[Icon(icon, size: h >= kButtonStopHeight ? 28 : 22), const SizedBox(width: 10)],
-              Flexible(child: Text(label, textAlign: TextAlign.center, style: textStyle)),
+              Flexible(child: Text(label, textAlign: TextAlign.center)),
             ],
           );
     final pressed = loading ? null : onPressed;
@@ -115,13 +115,15 @@ class SaqButton extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             minimumSize: size,
             shape: shape,
+            padding: const EdgeInsets.symmetric(horizontal: Gap.s),
+            textStyle: textStyle,
             side: BorderSide(color: pressed == null ? c.borderField : c.brand, width: borderWidth ?? 1.5),
           ),
           child: content,
         ),
       SaqButtonKind.primary => FilledButton(
           onPressed: pressed,
-          style: FilledButton.styleFrom(minimumSize: size, shape: shape),
+          style: FilledButton.styleFrom(minimumSize: size, shape: shape, textStyle: textStyle),
           child: content,
         ),
       SaqButtonKind.danger => FilledButton(
@@ -129,6 +131,7 @@ class SaqButton extends StatelessWidget {
           style: ButtonStyle(
             minimumSize: WidgetStatePropertyAll(size),
             shape: WidgetStatePropertyAll(shape),
+            textStyle: textStyle == null ? null : WidgetStatePropertyAll(textStyle),
             backgroundColor: WidgetStatePropertyAll(c.scam),
             foregroundColor: WidgetStatePropertyAll(c.onVerdict),
             overlayColor: WidgetStatePropertyAll(c.onVerdict.withValues(alpha: 0.12)),

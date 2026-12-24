@@ -128,7 +128,14 @@ class _SmsCheckScreenState extends ConsumerState<SmsCheckScreen> {
                   minLines: 4,
                   maxLines: 10,
                   style: text.body,
-                  decoration: InputDecoration.collapsed(
+                  // The box around it is the field's edge.
+                  decoration: InputDecoration(
+                    isCollapsed: true,
+                    filled: false,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: EdgeInsets.zero,
                     hintText: strings.smsHint,
                     hintStyle: text.body.copyWith(color: c.textSecondary),
                   ),
