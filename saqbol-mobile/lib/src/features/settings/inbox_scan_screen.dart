@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_widgets.dart';
 import '../guard/guard_controller.dart';
 import '../sms/widgets/verdict_card.dart';
 
@@ -38,18 +40,16 @@ class _InboxScanScreenState extends ConsumerState<InboxScanScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(strings.guardScanButton)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl),
+        padding: const EdgeInsets.fromLTRB(Gap.screen, Gap.s, Gap.screen, Gap.xl),
         children: [
           if (state.status == GuardStatus.needsPermission)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(Gap.l),
-                child: Column(
+            SaqCard(
+              child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(strings.guardPermissionTitle, style: text.titleMedium),
+                    Text(strings.guardPermissionTitle, style: text.bodyBold),
                     const SizedBox(height: Gap.s),
-                    Text(strings.guardPermissionBody, style: text.bodyMedium),
+                    Text(strings.guardPermissionBody, style: text.small),
                     const SizedBox(height: Gap.m),
                     FilledButton(
                       onPressed: () async {
@@ -62,25 +62,22 @@ class _InboxScanScreenState extends ConsumerState<InboxScanScreen> {
                     ),
                   ],
                 ),
-              ),
             )
           else ...[
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(Gap.l),
-                child: Column(
+            SaqCard(
+              child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       children: [
                         switch (state.status) {
-                          GuardStatus.failed => Icon(Icons.error_outline_rounded, color: c.scam),
-                          GuardStatus.ready => Icon(Icons.task_alt_rounded, color: c.safe),
-                          _ => Icon(Icons.manage_search_rounded, color: c.accent),
+                          GuardStatus.failed => Icon(SaqIcons.scam, color: c.scam),
+                          GuardStatus.ready => Icon(SaqIcons.safe, color: c.safe),
+                          _ => Icon(SaqIcons.search, color: c.brand),
                         },
                         const SizedBox(width: Gap.m),
-                        Expanded(child: Text(strings.scanInboxSubtitle, style: text.bodyMedium)),
-                        Text('${state.scanned} / ${state.total}', style: text.titleSmall),
+                        Expanded(child: Text(strings.scanInboxSubtitle, style: text.small)),
+                        Text('${state.scanned} / ${state.total}', style: text.smallBold),
                       ],
                     ),
                     const SizedBox(height: Gap.m),
@@ -89,16 +86,15 @@ class _InboxScanScreenState extends ConsumerState<InboxScanScreen> {
                       child: LinearProgressIndicator(
                         minHeight: 8,
                         value: scanning && state.total == 0 ? null : (state.total == 0 ? 1 : state.scanned / state.total),
-                        backgroundColor: c.surfaceRaised,
+                        backgroundColor: c.brandTint,
                       ),
                     ),
                   ],
                 ),
-              ),
             ),
             if (state.status == GuardStatus.failed) ...[
               const SizedBox(height: Gap.m),
-              Text(state.error ?? strings.guardScanFailed, style: TextStyle(color: c.scam)),
+              Text(state.error ?? strings.guardScanFailed, style: text.small.copyWith(color: c.scam)),
             ],
             if (!scanning) ...[
               const SizedBox(height: Gap.s),
@@ -113,23 +109,21 @@ class _InboxScanScreenState extends ConsumerState<InboxScanScreen> {
             ],
             const SizedBox(height: Gap.s),
             if (state.status == GuardStatus.ready && state.findings.isEmpty)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(Gap.xl),
-                  child: Row(
-                    children: [
-                      Icon(Icons.verified_user_rounded, color: c.safe),
-                      const SizedBox(width: Gap.m),
-                      Expanded(child: Text(strings.guardNothingFound, style: text.bodyLarge)),
-                    ],
-                  ),
+              SaqCard(
+                padding: const EdgeInsets.all(Gap.screen),
+                child: Row(
+                  children: [
+                    IconCircle(icon: SaqIcons.safe, background: c.safeTint, color: c.safe, size: 40, iconSize: 22),
+                    const SizedBox(width: Gap.m),
+                    Expanded(child: Text(strings.guardNothingFound, style: text.body)),
+                  ],
                 ),
               )
             else
               for (final finding in state.findings)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: Gap.m),
-                  child: VerdictCard(result: finding),
+                  padding: const EdgeInsets.only(bottom: Gap.xl),
+                  child: VerdictResult(result: finding),
                 ),
           ],
         ],
