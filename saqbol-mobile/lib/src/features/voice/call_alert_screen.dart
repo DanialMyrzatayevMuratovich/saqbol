@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_widgets.dart';
 import 'voice_controller.dart';
 
 /// The trigger phrases worth showing in the alert: longest first, without
@@ -21,112 +24,128 @@ List<String> topAlertReasons(List<String> triggers, {int max = 4}) {
 }
 
 /// Full-screen warning shown the moment a live call crosses the scam threshold.
-/// Always dark red, whatever the theme: it has to stop the user mid-call.
+/// The top third is solid verdict/scam with the warning; a sheet below says
+/// what to do and holds the 72 pt button that ends the analysis.
 class CallAlertScreen extends ConsumerWidget {
   const CallAlertScreen({super.key});
-
-  static const _background = Color(0xFF2A0B0E);
-  static const _danger = Color(0xFFFF6B5E);
-  static const _ink = Color(0xFFFFF1EF);
-  static const _muted = Color(0xFFF2C4BE);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(voiceControllerProvider);
     final strings = ref.watch(stringsProvider);
+    final c = context.saq;
     final text = Theme.of(context).textTheme;
+    final media = MediaQuery.of(context);
     final advice = strings.advice(state.category, state.advice);
     final percent = (state.probability * 100).round();
     final reasons = topAlertReasons(state.triggers);
+    final onRed = c.onVerdict;
 
-    return Scaffold(
-      backgroundColor: _background,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: Gap.xl),
-              Center(
-                child: Container(
-                  width: 132,
-                  height: 132,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _danger.withValues(alpha: 0.16),
-                    boxShadow: [BoxShadow(color: _danger.withValues(alpha: 0.35), blurRadius: 60)],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      // Status bar icons in the colour of the text on red.
+      value: onRed.computeLuminance() > 0.5 ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: c.scam,
+        body: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: ConstrainedBox(
+                // The sheet starts at about 35 % of the screen, as on the mockup.
+                constraints: BoxConstraints(minHeight: media.size.height * 0.35),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(Gap.screen, media.padding.top + Gap.m, Gap.screen, Gap.xl + Gap.s),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(SaqIcons.scam, color: onRed, size: 64),
+                      const SizedBox(height: Gap.m),
+                      Semantics(
+                        liveRegion: true,
+                        header: true,
+                        child: Text(strings.alertTitle, style: text.title.copyWith(color: onRed)),
+                      ),
+                      const SizedBox(height: Gap.m),
+                      Text(
+                        [
+                          strings.riskLabel(percent),
+                          if (state.category.isNotEmpty) strings.categoryLabel(state.category),
+                        ].join(' · '),
+                        style: text.body.copyWith(color: onRed),
+                      ),
+                    ],
                   ),
-                  child: const Icon(Icons.gpp_bad_rounded, color: _danger, size: 76),
                 ),
               ),
-              const SizedBox(height: Gap.xl),
-              Text(strings.alertTitle, textAlign: TextAlign.center, style: text.displaySmall?.copyWith(color: _ink)),
-              const SizedBox(height: Gap.s),
-              Text(
-                [
-                  strings.riskLabel(percent),
-                  if (state.category.isNotEmpty) strings.categoryLabel(state.category),
-                ].join(' · '),
-                textAlign: TextAlign.center,
-                style: text.titleMedium?.copyWith(color: _muted),
-              ),
-              const SizedBox(height: Gap.xl),
-              Expanded(
-                child: ListView(
+            ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Container(
+                padding: EdgeInsets.fromLTRB(Gap.screen, Gap.xl, Gap.screen, Gap.s + media.padding.bottom),
+                decoration: BoxDecoration(
+                  color: c.surfaceCard,
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(Radii.sheet)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Text(strings.callScamWarning, style: text.lead),
                     if (reasons.isNotEmpty) ...[
-                      Text(strings.alertReasons, style: text.titleMedium?.copyWith(color: _ink)),
-                      const SizedBox(height: Gap.s),
+                      const SizedBox(height: Gap.m),
+                      SectionLabel(strings.alertReasons),
+                      const SizedBox(height: 6),
                       for (final trigger in reasons)
                         Padding(
-                          padding: const EdgeInsets.only(bottom: Gap.s),
+                          padding: const EdgeInsets.only(bottom: 6),
                           child: Row(
                             children: [
-                              const Icon(Icons.error_rounded, color: _danger, size: 20),
-                              const SizedBox(width: Gap.s),
-                              Expanded(child: Text('«$trigger»', style: text.bodyLarge?.copyWith(color: _ink))),
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(color: c.scam, shape: BoxShape.circle),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(child: Text('«$trigger»', style: text.body)),
                             ],
                           ),
                         ),
-                      const SizedBox(height: Gap.l),
                     ],
-                    Container(
-                      padding: const EdgeInsets.all(Gap.l),
-                      decoration: BoxDecoration(color: _danger.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(Radii.control)),
-                      child: Text(
-                        advice.isNotEmpty ? advice : strings.callScamWarning,
-                        style: text.bodyLarge?.copyWith(color: _ink, fontWeight: FontWeight.w600),
+                    if (advice.isNotEmpty) ...[
+                      const SizedBox(height: Gap.m),
+                      Container(
+                        padding: const EdgeInsets.all(Gap.l),
+                        decoration: BoxDecoration(color: c.scamTint, borderRadius: BorderRadius.circular(Radii.card)),
+                        child: Text(advice, style: text.body),
                       ),
+                    ],
+                    const SizedBox(height: Gap.xl),
+                    const Spacer(),
+                    SaqButton(
+                      kind: SaqButtonKind.danger,
+                      icon: SaqIcons.stop,
+                      label: strings.endAnalysis,
+                      height: kButtonAlertHeight,
+                      textStyle: text.lead,
+                      onPressed: () {
+                        ref.read(voiceControllerProvider.notifier).stop();
+                        Navigator.of(context).pop();
+                      },
                     ),
+                    const SizedBox(height: Gap.s),
+                    TextButton(
+                      style: TextButton.styleFrom(minimumSize: const Size.fromHeight(kMinTapTarget)),
+                      onPressed: () {
+                        ref.read(voiceControllerProvider.notifier).dismissAlert();
+                        Navigator.of(context).pop();
+                      },
+                      child: Text(strings.notScammer),
+                    ),
+                    const SizedBox(height: Gap.m),
+                    const AiNote(),
                   ],
                 ),
               ),
-              const SizedBox(height: Gap.l),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: _danger, foregroundColor: _background),
-                onPressed: () {
-                  ref.read(voiceControllerProvider.notifier).stop();
-                  Navigator.of(context).pop();
-                },
-                icon: const Icon(Icons.call_end_rounded),
-                label: Text(strings.endAnalysis),
-              ),
-              const SizedBox(height: Gap.s),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: _ink,
-                  side: const BorderSide(color: _muted),
-                  minimumSize: const Size.fromHeight(kButtonHeight),
-                ),
-                onPressed: () {
-                  ref.read(voiceControllerProvider.notifier).dismissAlert();
-                  Navigator.of(context).pop();
-                },
-                child: Text(strings.notScammer),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,28 +44,31 @@ class _MemoryLocaleStorage implements LocaleStorage {
   Future<void> save(String code) async {}
 }
 
-void main() {
-  testWidgets('protection that is on shows a badge, protection that is off a button', (tester) async {
-    final guard = _FakeGuard();
-    final themeStorage = _MemoryThemeStorage();
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          guardControllerProvider.overrideWith(() => guard),
-          themeStorageProvider.overrideWithValue(themeStorage),
-          localeStorageProvider.overrideWithValue(_MemoryLocaleStorage()),
-        ],
-        child: Consumer(
-          builder: (context, ref, _) => MaterialApp(
-            theme: buildAppTheme(Brightness.light),
-            darkTheme: buildAppTheme(Brightness.dark),
-            themeMode: ref.watch(themeControllerProvider),
-            home: const Scaffold(body: SettingsScreen()),
-          ),
+Widget _app(_FakeGuard guard, _MemoryThemeStorage themeStorage) => ProviderScope(
+      overrides: [
+        guardControllerProvider.overrideWith(() => guard),
+        themeStorageProvider.overrideWithValue(themeStorage),
+        localeStorageProvider.overrideWithValue(_MemoryLocaleStorage()),
+      ],
+      child: Consumer(
+        builder: (context, ref, _) => MaterialApp(
+          theme: buildAppTheme(Brightness.light),
+          darkTheme: buildAppTheme(Brightness.dark),
+          themeMode: ref.watch(themeControllerProvider),
+          home: const Scaffold(body: SettingsScreen()),
         ),
       ),
     );
+
+void main() {
+  testWidgets('Android: protection that is on shows a badge, protection that is off a button', (tester) async {
+    tester.view.physicalSize = const Size(786, 2600);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    final guard = _FakeGuard();
+    final themeStorage = _MemoryThemeStorage();
+
+    await tester.pumpWidget(_app(guard, themeStorage));
     await tester.pumpAndSettle();
 
     // SMS checks are on: a badge, and no switch that looks locked.
@@ -75,10 +79,26 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Включить'));
     expect(guard.callGuardRequests, 1);
 
-    // The theme can be chosen right here, and the choice is kept.
-    await tester.tap(find.text('Светлая'));
-    await tester.pumpAndSettle();
+    // Light by default; the theme is chosen right here, and the choice is kept.
     expect(Theme.of(tester.element(find.byType(SettingsScreen))).brightness, Brightness.light);
-    expect(themeStorage.name, 'light');
+    await tester.tap(find.text('Тёмная'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(SettingsScreen))).brightness, Brightness.dark);
+    expect(themeStorage.name, 'dark');
+  });
+
+  testWidgets('iPhone: an explanation instead of the Android-only switches', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    final guard = _FakeGuard();
+
+    await tester.pumpWidget(_app(guard, _MemoryThemeStorage()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Автопроверка SMS'), findsOneWidget);
+    expect(find.text('На iPhone недоступна: вставляйте сообщения вручную'), findsOneWidget);
+    expect(find.text('Включить'), findsNothing);
+    expect(find.text('Включено'), findsNothing);
+    expect(find.text('Проверка звонков'), findsNothing);
+    debugDefaultTargetPlatformOverride = null;
   });
 }

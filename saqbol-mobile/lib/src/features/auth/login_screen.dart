@@ -6,8 +6,26 @@ import '../../core/strings.dart';
 import '../../shared/app_theme.dart';
 import '../../shared/brand.dart';
 import '../../shared/locale_switcher.dart';
-import '../../shared/theme_toggle.dart';
+import '../../shared/platform.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_widgets.dart';
 import 'auth_controller.dart';
+
+/// The phone field shows a fixed «+7» and takes the rest of the number. A
+/// pasted or autofilled full number (+7…, 7…, 8…) is accepted too.
+String fullPhone(String local) {
+  var digits = local.replaceAll(RegExp(r'\D'), '');
+  if (digits.isEmpty) return '';
+  if (digits.length == 11 && (digits.startsWith('7') || digits.startsWith('8'))) digits = digits.substring(1);
+  return '+7$digits';
+}
+
+/// What goes after «+7» for a stored full number.
+String localPhone(String phone) {
+  if (phone.startsWith('+7')) return phone.substring(2);
+  if (phone.length == 11 && phone.startsWith('8')) return phone.substring(1);
+  return phone;
+}
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -22,6 +40,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _nameController = TextEditingController();
   bool _registerMode = false;
   bool _remember = false;
+  bool _showPassword = false;
   // Credentials of the in-flight submit, saved or cleared once it succeeds.
   String? _pendingPhone;
   String? _pendingPassword;
@@ -36,7 +55,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final saved = await ref.read(credentialsStorageProvider).read();
     if (saved == null || !mounted) return;
     setState(() {
-      _phoneController.text = saved.phone;
+      _phoneController.text = localPhone(saved.phone);
       _passwordController.text = saved.password;
       _remember = true;
     });
@@ -68,7 +87,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _submit() {
-    final phone = _phoneController.text.trim();
+    final phone = fullPhone(_phoneController.text);
     final password = _passwordController.text;
     if (phone.isEmpty || password.isEmpty) return;
     _pendingPhone = phone;
@@ -95,96 +114,130 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     });
 
+    Widget labelled(String label, Widget field) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(label, style: text.smallBold.copyWith(color: c.textSecondary)),
+            const SizedBox(height: 6),
+            field,
+          ],
+        );
+
     return Scaffold(
-      appBar: AppBar(
-        actions: const [LocaleSwitcher(), ThemeToggleButton(), SizedBox(width: Gap.s)],
-      ),
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(Gap.xl, 0, Gap.xl, Gap.xl),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Center(child: SaqHeroShield(size: 132)),
-                const SizedBox(height: Gap.l),
-                Text('SaqBol', textAlign: TextAlign.center, style: text.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-                const SizedBox(height: Gap.xs),
-                Text(strings.tagline, textAlign: TextAlign.center, style: text.bodyLarge?.copyWith(color: c.muted)),
-                const SizedBox(height: Gap.xxl),
-                if (_registerMode) ...[
+        child: AutofillGroup(
+          child: ScrollWithBottom(
+            items: [
+              const Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: Gap.m,
+                runSpacing: Gap.m,
+                children: [SaqWordmark(), LocaleSwitcher()],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(_registerMode ? strings.createAccount : strings.loginTitle, style: text.title),
+                  ),
+                  const SizedBox(height: Gap.xs),
+                  Text(strings.tagline, style: text.body.copyWith(color: c.textSecondary)),
+                ],
+              ),
+              if (_registerMode)
+                labelled(
+                  strings.name,
                   TextField(
+                    key: const Key('name'),
                     controller: _nameController,
                     textCapitalization: TextCapitalization.words,
-                    decoration: InputDecoration(
-                      labelText: strings.name,
-                      prefixIcon: const Icon(Icons.person_outline_rounded),
-                    ),
+                    autofillHints: const [AutofillHints.name],
+                    style: text.body,
                   ),
-                  const SizedBox(height: Gap.m),
-                ],
+                ),
+              labelled(
+                strings.phone,
                 TextField(
+                  key: const Key('phone'),
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
                   autofillHints: const [AutofillHints.telephoneNumber],
+                  style: text.body,
                   decoration: InputDecoration(
-                    labelText: strings.phone,
-                    hintText: '+7...',
-                    prefixIcon: const Icon(Icons.phone_rounded),
+                    hintText: 'XXX XXX XX XX',
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.only(left: Gap.l, right: 10),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('+7', style: text.bodyBold),
+                          const SizedBox(width: Gap.m),
+                          Container(width: 1, height: 24, color: c.borderCard),
+                        ],
+                      ),
+                    ),
+                    prefixIconConstraints: const BoxConstraints(minHeight: kMinTapTarget),
                   ),
                 ),
-                const SizedBox(height: Gap.m),
+              ),
+              labelled(
+                strings.password,
                 TextField(
+                  key: const Key('password'),
                   controller: _passwordController,
-                  obscureText: true,
+                  obscureText: !_showPassword,
                   autofillHints: const [AutofillHints.password],
                   onSubmitted: (_) => _submit(),
+                  style: text.body,
                   decoration: InputDecoration(
-                    labelText: strings.password,
-                    prefixIcon: const Icon(Icons.lock_outline_rounded),
-                  ),
-                ),
-                const SizedBox(height: Gap.xs),
-                CheckboxListTile(
-                  value: _remember,
-                  onChanged: (value) => _setRemember(value ?? false),
-                  title: Text(strings.rememberMe),
-                  controlAffinity: ListTileControlAffinity.leading,
-                  contentPadding: EdgeInsets.zero,
-                ),
-                if (state.error != null) ...[
-                  Container(
-                    padding: const EdgeInsets.all(Gap.m),
-                    decoration: BoxDecoration(
-                      color: c.scam.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(Radii.control),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(Icons.error_outline_rounded, color: c.scam),
-                        const SizedBox(width: Gap.s),
-                        Expanded(child: Text(state.error!, style: TextStyle(color: c.scam))),
-                      ],
+                    suffixIcon: IconButton(
+                      tooltip: _showPassword ? strings.hidePassword : strings.showPassword,
+                      icon: Icon(_showPassword ? SaqIcons.eyeOff : SaqIcons.eye, color: c.textSecondary),
+                      onPressed: () => setState(() => _showPassword = !_showPassword),
                     ),
                   ),
-                  const SizedBox(height: Gap.m),
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SaqCheckbox(value: _remember, onChanged: _setRemember, label: strings.rememberMe),
+                  if (isIPhone) ...[
+                    const SizedBox(height: Gap.xs),
+                    Text(strings.passwordsHint, style: text.small.copyWith(color: c.textSecondary)),
+                  ],
                 ],
-                const SizedBox(height: Gap.s),
-                FilledButton(
-                  onPressed: state.submitting ? null : _submit,
-                  child: state.submitting
-                      ? SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(strokeWidth: 2.5, color: c.onAccent),
-                        )
-                      : Text(_registerMode ? strings.register : strings.login),
+              ),
+              if (state.error != null)
+                Container(
+                  padding: const EdgeInsets.all(Gap.m),
+                  decoration: BoxDecoration(color: c.scamTint, borderRadius: BorderRadius.circular(Radii.field)),
+                  child: Row(
+                    children: [
+                      Icon(SaqIcons.scam, color: c.scam),
+                      const SizedBox(width: Gap.s),
+                      Expanded(child: Text(state.error!, style: text.small)),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: Gap.s),
-                TextButton(
+            ],
+            bottom: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SaqButton(
+                  label: _registerMode ? strings.register : strings.login,
+                  loading: state.submitting,
+                  onPressed: _submit,
+                ),
+                const SizedBox(height: Gap.m),
+                SaqButton(
+                  kind: SaqButtonKind.outline,
+                  height: kButtonHeight,
+                  radius: Radii.card,
+                  label: _registerMode ? strings.haveAccount : strings.createAccount,
                   onPressed: () => setState(() => _registerMode = !_registerMode),
-                  child: Text(_registerMode ? strings.haveAccount : strings.createAccount),
                 ),
               ],
             ),

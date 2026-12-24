@@ -2,55 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/strings.dart';
-import 'app_theme.dart';
+import 'saq_widgets.dart';
 
-/// App-bar language picker. Languages are listed under their own names so the
-/// right one can be found whatever the interface is currently set to.
+/// ҚАЗ / РУС / ENG at the top of onboarding and login. Each language is
+/// written in itself, so it can be found whatever the interface is set to.
 class LocaleSwitcher extends ConsumerWidget {
   const LocaleSwitcher({super.key});
 
-  static const _codes = {
-    AppLocale.ru: 'РУС',
+  static const codes = {
     AppLocale.kk: 'ҚАЗ',
+    AppLocale.ru: 'РУС',
     AppLocale.en: 'ENG',
-  };
-
-  static const _names = {
-    AppLocale.ru: 'Русский',
-    AppLocale.kk: 'Қазақша',
-    AppLocale.en: 'English',
   };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final current = ref.watch(localeControllerProvider);
-    final accent = context.saq.accent;
-
-    return PopupMenuButton<AppLocale>(
-      initialValue: current,
-      onSelected: (locale) =>
-          ref.read(localeControllerProvider.notifier).select(locale),
-      itemBuilder: (context) => [
-        for (final locale in AppLocale.values)
-          PopupMenuItem(value: locale, child: Text(_names[locale]!)),
-      ],
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.language, size: 18, color: accent),
-            const SizedBox(width: 6),
-            Text(
-              _codes[current]!,
-              style: TextStyle(
-                color: accent,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return SaqSegmented<AppLocale>(
+      options: [for (final entry in codes.entries) (entry.key, entry.value)],
+      selected: ref.watch(localeControllerProvider),
+      onChanged: (locale) => ref.read(localeControllerProvider.notifier).select(locale),
     );
   }
 }

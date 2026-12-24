@@ -38,6 +38,16 @@ class AppStrings {
   String get phone => _t('Телефон', 'Телефон', 'Phone');
   String get password => _t('Пароль', 'Құпия сөз', 'Password');
   String get rememberMe => _t('Запомнить меня', 'Есте сақтау', 'Remember me');
+  // --- Design v2 (login). kk: a native speaker should check every Kazakh text
+  // in this block.
+  String get loginTitle => _t('Вход', 'Кіру', 'Log in');
+  String get passwordsHint => _t(
+        'Телефон и пароль можно сохранить в приложении «Пароли» на iPhone',
+        'Телефон мен құпия сөзді iPhone-дағы «Құпия сөздер» қолданбасында сақтауға болады',
+        'You can save the phone and password in the Passwords app on iPhone',
+      );
+  String get showPassword => _t('Показать пароль', 'Құпия сөзді көрсету', 'Show password');
+  String get hidePassword => _t('Скрыть пароль', 'Құпия сөзді жасыру', 'Hide password');
   String get name => _t('Имя', 'Аты', 'Name');
   String get logout => _t('Выйти', 'Шығу', 'Log out');
   String get requestFailed => _t(
@@ -142,9 +152,27 @@ class AppStrings {
         );
 
   String get callTitle => _t('Звонок', 'Қоңырау', 'Call');
+  // kk: design v2 text, a native speaker should check it.
+  String get callScreenTitle => _t('Проверка звонка', 'Қоңырауды тексеру', 'Call check');
+  // Same rule as VoiceController._startListening: English for the English
+  // interface, Russian for the Russian and the Kazakh one.
+  // kk: design v2 text, a native speaker should check it.
+  String get speechLanguageNote => _t(
+        'Речь распознаётся на русском',
+        'Сөйлеу орыс тілінде танылады',
+        'Speech is recognised in English',
+      );
   String get startListening =>
       _t('Начать прослушивание', 'Тыңдауды бастау', 'Start listening');
   String get stopListening => _t('Остановить', 'Тоқтату', 'Stop');
+  // kk: design v2 text, a native speaker should check it.
+  String get stopCheck => _t('Остановить проверку', 'Тексеруді тоқтату', 'Stop checking');
+  // kk: design v2 text, a native speaker should check it.
+  String get callInProgress => _t('Идёт проверка звонка', 'Қоңырау тексерілуде', 'Checking the call');
+  // kk: design v2 text, a native speaker should check it.
+  String get scaleCalm => _t('Спокойно', 'Тыныш', 'Calm');
+  // kk: design v2 text, a native speaker should check it.
+  String get scaleDanger => _t('Опасно', 'Қауіпті', 'Danger');
   String get sessionInactive =>
       _t('Сессия не запущена', 'Сессия басталмаған', 'Session not started');
   String get sessionActive =>
@@ -156,13 +184,15 @@ class AppStrings {
       );
   String get noSession =>
       _t('Нет активной сессии', 'Белсенді сессия жоқ', 'No active session');
+  /// The first thing the call alert says, in bold under the red header.
   String get callScamWarning => _t(
-        'Возможно мошенник! Не диктуйте коды и не переводите деньги.',
-        'Алаяқ болуы мүмкін! Кодтарды айтпаңыз және ақша аудармаңыз.',
-        'Possible scammer! Do not share codes or transfer money.',
+        'Не называйте коды и не переводите деньги. Лучше положите трубку.',
+        'Кодтарды айтпаңыз және ақша аудармаңыз. Қоңырауды аяқтаған дұрыс.',
+        'Do not share codes or transfer money. It is better to hang up.',
       );
   String get triggers => _t('Триггеры', 'Триггерлер', 'Triggers');
-  String get transcript => _t('Транскрипт', 'Транскрипт', 'Transcript');
+  // kk: design v2 text, a native speaker should check it.
+  String get transcript => _t('Текст разговора', 'Әңгіме мәтіні', 'Conversation text');
   String get manualFragment => _t(
         'Фрагмент вручную (демо)',
         'Үзіндіні қолмен енгізу (демо)',
@@ -176,7 +206,11 @@ class AppStrings {
         'Could not load the history. Pull down to refresh.',
       );
 
-  String get feedbackScam => _t('Это скам', 'Бұл алаяқтық', 'This is a scam');
+  // kk: design v2 text, a native speaker should check it.
+  String get feedbackScam => _t('Да, это мошенники', 'Иә, бұл алаяқтар', 'Yes, it is a scam');
+  /// The only feedback button under a safe verdict.
+  // kk: design v2 text, a native speaker should check it.
+  String get feedbackScamOnSafe => _t('Это мошенники', 'Бұл алаяқтар', 'It is a scam');
   String get feedbackFalse =>
       _t('Ложная тревога', 'Жалған дабыл', 'False alarm');
   String get feedbackThanks => _t(
@@ -269,12 +303,19 @@ class AppStrings {
   String get turnOn => _t('Включить', 'Қосу', 'Turn on');
   String get statsTitle => _t('За 7 дней', 'Соңғы 7 күн', 'Last 7 days');
   String get statChecked => _t('Проверено', 'Тексерілді', 'Checked');
-  String get checkMessageCta => _t('Проверить сообщение', 'Хабарламаны тексеру', 'Check a message');
-  String get checkMessageCtaBody => _t(
-        'Вставьте текст подозрительного SMS',
-        'Күдікті SMS мәтінін қойыңыз',
-        'Paste the text of a suspicious SMS',
+  // --- Design v2 (Home on iPhone, tiles, hints). kk: a native speaker should
+  // check every Kazakh text in this block.
+  String get greeting => _t('Здравствуйте!', 'Сәлеметсіз бе!', 'Hello!');
+  String get onDemandTitle => _t('Проверка по запросу', 'Сұрау бойынша тексеру', 'Checks on request');
+  String get onDemandBody => _t(
+        'На iPhone SMS не проверяются сами. Вставьте сообщение или проверьте звонок.',
+        'iPhone-да SMS өздігінен тексерілмейді. Хабарламаны қойыңыз немесе қоңырауды тексеріңіз.',
+        'On iPhone, SMS are not checked on their own. Paste a message or check a call.',
       );
+  String get tileSmsTitle => _t('Проверить\nSMS', 'SMS\nтексеру', 'Check\nan SMS');
+  String get tileSmsBody => _t('Вставьте текст SMS', 'SMS мәтінін қойыңыз', 'Paste the SMS text');
+  String get tileCallTitle => _t('Проверить\nзвонок', 'Қоңырауды\nтексеру', 'Check\na call');
+  String get tileCallBody => _t('По громкой связи', 'Динамик арқылы', 'On speaker');
   String get recentThreats => _t('Последние угрозы', 'Соңғы қауіптер', 'Recent threats');
   String get noThreats => _t(
         'Опасных сообщений пока не было',
@@ -297,6 +338,26 @@ class AppStrings {
         'Scam risk: $percent%',
       );
   String get whyTitle => _t('Почему', 'Неліктен', 'Why');
+  // --- Design v2 (check, result). kk: a native speaker should check every
+  // Kazakh text in this block.
+  String get copyHint => _t(
+        'Как скопировать SMS: нажмите на сообщение и подержите, затем выберите «Скопировать».',
+        'SMS-ті қалай көшіруге болады: хабарламаны басып, ұстап тұрыңыз, содан кейін «Көшіру» тармағын таңдаңыз.',
+        'How to copy an SMS: press and hold the message, then choose “Copy”.',
+      );
+  String get resultTitle => _t('Результат', 'Нәтиже', 'Result');
+  String get riskTitle => _t('Риск мошенничества', 'Алаяқтық қаупі', 'Scam risk');
+  String get markerCaption => _t(
+        'Жёлтым выделено то, что насторожило',
+        'Күдік тудырған сөздер сары түспен белгіленген',
+        'What raised concern is marked in yellow',
+      );
+  // The Kazakh text is the one on mockup 09.
+  String get aiNote => _t(
+        'Вердикт выносит ИИ автоматически, он может ошибаться',
+        'Шешімді жасанды интеллект автоматты түрде шығарады, ол қателесуі мүмкін',
+        'The verdict is made automatically by AI and can be wrong',
+      );
   String get whatToDo => _t('Что делать', 'Не істеу керек', 'What to do');
 
   // --- Call -----------------------------------------------------------------
@@ -342,7 +403,14 @@ class AppStrings {
         'The text of checked messages is sent to the SaqBol server, stored there and shown in your history. Call transcripts are stored on the server too, but are not shown in the history yet. SaqBol does not record calls: the phone itself turns speech into text.',
       );
   String get androidOnly => _t('Только на Android', 'Тек Android-та', 'Android only');
-  String get toggleTheme => _t('Сменить тему', 'Тақырыпты ауыстыру', 'Switch theme');
+  // kk: design v2 text, a native speaker should check it.
+  String get autoSmsTitle => _t('Автопроверка SMS', 'SMS автотексеру', 'Automatic SMS check');
+  // kk: design v2 text, a native speaker should check it.
+  String get autoSmsIphone => _t(
+        'На iPhone недоступна: вставляйте сообщения вручную',
+        'iPhone-да қолжетімсіз: хабарламаларды қолмен қойыңыз',
+        'Not available on iPhone: paste messages yourself',
+      );
 
   String verdictLabel(String verdict) => switch (verdict) {
         'scam' => _t('Мошенничество', 'Алаяқтық', 'Scam'),
@@ -351,10 +419,11 @@ class AppStrings {
       };
 
   String categoryLabel(String category) => switch (category) {
-        'fake_bank' => _t('Фейк-банк', 'Жалған банк', 'Fake bank'),
+        // Design v2 wording; the Kazakh is the one on mockup 09.
+        'fake_bank' => _t('Под видом банка', 'Банк атынан', 'Posing as a bank'),
         'phishing' => _t('Фишинг', 'Фишинг', 'Phishing'),
         'fake_prize' => _t('Фейк-приз', 'Жалған ұтыс', 'Fake prize'),
-        'fake_police' => _t('Фейк-полиция', 'Жалған полиция', 'Fake police'),
+        'fake_police' => _t('Под видом полиции', 'Полиция атынан', 'Posing as the police'),
         'kaspi_scam' => _t('Kaspi-скам', 'Kaspi-алаяқтық', 'Kaspi scam'),
         'other' => _t('Другое', 'Басқа', 'Other'),
         _ => category,

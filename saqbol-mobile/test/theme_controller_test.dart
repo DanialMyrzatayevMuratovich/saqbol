@@ -26,26 +26,26 @@ ProviderContainer _container(_MemoryThemeStorage storage) {
 }
 
 void main() {
-  test('stored names map back to modes, anything else is dark', () {
+  test('stored names map back to modes, anything else is light', () {
     expect(themeModeFromName('light'), ThemeMode.light);
     expect(themeModeFromName('system'), ThemeMode.system);
     expect(themeModeFromName('dark'), ThemeMode.dark);
-    expect(themeModeFromName(null), ThemeMode.dark);
-    expect(themeModeFromName('sepia'), ThemeMode.dark);
+    expect(themeModeFromName(null), ThemeMode.light);
+    expect(themeModeFromName('sepia'), ThemeMode.light);
   });
 
-  test('starts dark when nothing is stored', () async {
+  test('starts light when nothing is stored (design v2)', () async {
     final container = _container(_MemoryThemeStorage());
-    expect(container.read(themeControllerProvider), ThemeMode.dark);
-    await pumpEventQueue();
-    expect(container.read(themeControllerProvider), ThemeMode.dark);
-  });
-
-  test('restores the theme chosen last time', () async {
-    final container = _container(_MemoryThemeStorage('light'));
-    container.read(themeControllerProvider);
+    expect(container.read(themeControllerProvider), ThemeMode.light);
     await pumpEventQueue();
     expect(container.read(themeControllerProvider), ThemeMode.light);
+  });
+
+  test('restores the theme chosen last time, dark included', () async {
+    final container = _container(_MemoryThemeStorage('dark'));
+    container.read(themeControllerProvider);
+    await pumpEventQueue();
+    expect(container.read(themeControllerProvider), ThemeMode.dark);
   });
 
   test('a choice is applied at once and saved', () async {
@@ -59,9 +59,9 @@ void main() {
   });
 
   test('a choice made before the stored theme is read is not overwritten', () async {
-    final container = _container(_MemoryThemeStorage('light'));
-    container.read(themeControllerProvider.notifier).select(ThemeMode.dark);
+    final container = _container(_MemoryThemeStorage('dark'));
+    container.read(themeControllerProvider.notifier).select(ThemeMode.system);
     await pumpEventQueue();
-    expect(container.read(themeControllerProvider), ThemeMode.dark);
+    expect(container.read(themeControllerProvider), ThemeMode.system);
   });
 }

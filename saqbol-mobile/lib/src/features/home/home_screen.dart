@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/strings.dart';
-import '../../shared/brand.dart';
-import '../../shared/theme_toggle.dart';
+import '../../shared/saq_icons.dart';
+import '../../shared/saq_tab_bar.dart';
 import '../dashboard/dashboard_screen.dart';
 import '../guard/guard_controller.dart';
 import '../history/history_providers.dart';
@@ -14,7 +14,8 @@ import '../sms/sms_check_screen.dart';
 import '../voice/voice_screen.dart';
 import 'shell_tab.dart';
 
-/// The main screen: five tabs that keep their state while switching.
+/// The main screen: five tabs that keep their state while switching. Each tab
+/// draws its own large title, so there is no app bar.
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -47,44 +48,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final strings = ref.watch(stringsProvider);
     final tab = ref.watch(shellTabProvider);
 
-    final titles = {
-      ShellTab.home: 'SaqBol',
-      ShellTab.check: strings.smsTitle,
-      ShellTab.call: strings.callTitle,
-      ShellTab.history: strings.tabHistory,
-      ShellTab.settings: strings.tabSettings,
-    };
-
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 20,
-        title: Row(
-          children: [
-            if (tab == ShellTab.home) ...[const SaqLogo(size: 30), const SizedBox(width: 10)],
-            Text(titles[tab]!),
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: tab.index,
+          children: const [
+            DashboardScreen(),
+            SmsCheckScreen(),
+            VoiceScreen(),
+            HistoryScreen(),
+            SettingsScreen(),
           ],
         ),
-        actions: const [ThemeToggleButton(), SizedBox(width: 8)],
       ),
-      body: IndexedStack(
-        index: tab.index,
-        children: const [
-          DashboardScreen(),
-          SmsCheckScreen(),
-          VoiceScreen(),
-          HistoryScreen(),
-          SettingsScreen(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: tab.index,
-        onDestinationSelected: (index) => _select(ShellTab.values[index]),
-        destinations: [
-          NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home_rounded), label: strings.tabHome),
-          NavigationDestination(icon: const Icon(Icons.sms_outlined), selectedIcon: const Icon(Icons.sms_rounded), label: strings.tabSms),
-          NavigationDestination(icon: const Icon(Icons.mic_none_rounded), selectedIcon: const Icon(Icons.mic_rounded), label: strings.tabCall),
-          NavigationDestination(icon: const Icon(Icons.history_rounded), selectedIcon: const Icon(Icons.history_rounded), label: strings.tabHistory),
-          NavigationDestination(icon: const Icon(Icons.settings_outlined), selectedIcon: const Icon(Icons.settings_rounded), label: strings.tabSettings),
+      bottomNavigationBar: SaqTabBar(
+        selected: tab.index,
+        onSelected: (index) => _select(ShellTab.values[index]),
+        tabs: [
+          SaqTab(icon: SaqIcons.home, label: strings.tabHome),
+          SaqTab(icon: SaqIcons.message, label: strings.tabSms),
+          SaqTab(icon: SaqIcons.phone, label: strings.tabCall),
+          SaqTab(icon: SaqIcons.history, label: strings.tabHistory),
+          SaqTab(icon: SaqIcons.settings, label: strings.tabSettings),
         ],
       ),
     );

@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/providers.dart';
 
-/// Maps a stored theme name back to a mode. Dark is the SaqBol default.
+/// Maps a stored theme name back to a mode. Light is the SaqBol default
+/// (design v2); a theme the user chose earlier is kept.
 ThemeMode themeModeFromName(String? name) =>
-    ThemeMode.values.asNameMap()[name] ?? ThemeMode.dark;
+    ThemeMode.values.asNameMap()[name] ?? ThemeMode.light;
 
 class ThemeController extends Notifier<ThemeMode> {
   bool _selected = false;
@@ -13,7 +14,7 @@ class ThemeController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
     _restore();
-    return ThemeMode.dark;
+    return ThemeMode.light;
   }
 
   Future<void> _restore() async {
