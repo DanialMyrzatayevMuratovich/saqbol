@@ -382,7 +382,9 @@ class SaqSegmented<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.saq;
     final text = Theme.of(context).textTheme;
-    Widget segment((T, String) option) {
+    final scaler = MediaQuery.textScalerOf(context);
+
+    Widget segment((T, String) option, TextScaler labelScaler) {
       final (value, label) = option;
       final on = value == selected;
       final child = Semantics(
@@ -400,14 +402,12 @@ class SaqSegmented<T> extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: expand ? 6 : 12, vertical: 8),
                 child: Center(
                   widthFactor: 1,
-                  // Shrinks rather than cuts a label on a narrow phone with large text.
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      style: text.smallBold.copyWith(color: on ? c.brand : c.textSecondary),
-                    ),
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    textScaler: labelScaler,
+                    style: text.smallBold.copyWith(color: on ? c.brand : c.textSecondary),
                   ),
                 ),
               ),
@@ -418,23 +418,43 @@ class SaqSegmented<T> extends StatelessWidget {
       return expand ? Expanded(child: child) : child;
     }
 
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: background ?? c.surfaceCard,
-        borderRadius: BorderRadius.circular(13),
-        border: Border.all(color: c.borderCard),
-      ),
-      child: Row(
-        mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-        children: [
-          for (var i = 0; i < options.length; i++) ...[
-            if (i > 0) const SizedBox(width: 2),
-            segment(options[i]),
-          ],
-        ],
-      ),
-    );
+    Widget bar(TextScaler labelScaler) => Container(
+          padding: const EdgeInsets.all(3),
+          decoration: BoxDecoration(
+            color: background ?? c.surfaceCard,
+            borderRadius: BorderRadius.circular(13),
+            border: Border.all(color: c.borderCard),
+          ),
+          child: Row(
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+            children: [
+              for (var i = 0; i < options.length; i++) ...[
+                if (i > 0) const SizedBox(width: 2),
+                segment(options[i], labelScaler),
+              ],
+            ],
+          ),
+        );
+
+    if (!expand) return bar(scaler);
+    // Equal parts: on a narrow phone with large text every label shrinks by
+    // the same amount, just enough for the longest one, instead of being cut.
+    return LayoutBuilder(builder: (context, constraints) {
+      final slot = (constraints.maxWidth - 8 - 2 * (options.length - 1)) / options.length - 12;
+      var fit = 1.0;
+      for (final (_, label) in options) {
+        final painter = TextPainter(
+          text: TextSpan(text: label, style: text.smallBold),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        if (painter.width > slot) fit = math.min(fit, slot / painter.width);
+        painter.dispose();
+      }
+      final size = text.smallBold.fontSize ?? 15;
+      return bar(fit < 1 ? TextScaler.linear(scaler.scale(size) / size * fit * 0.98) : scaler);
+    });
   }
 }
 
